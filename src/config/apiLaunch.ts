@@ -10,8 +10,8 @@ export const API_KEYS_URL = "https://app.NoteDoctor.AI/auth/login";
 // The developer platform page in this site.
 export const DEVELOPERS_URL = "/developers";
 
-// TODO: repoint at the developer docs once they are published.
-export const DOCS_URL = "/#contact";
+// The developer API docs, served by the app.
+export const DOCS_URL = "https://app.notedoctor.ai/api/v1/docs";
 
 // The MCP server's streamable-HTTP endpoint. MCP clients are configured with
 // this URL plus an `Authorization: Bearer <key>` header — the same key the
