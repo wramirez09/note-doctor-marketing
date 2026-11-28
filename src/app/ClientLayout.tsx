@@ -34,7 +34,11 @@ export default function ClientLayout({
 }
 
 function Site({ children }: { children: React.ReactNode }) {
-  const theme = createTheme({});
+  const theme = createTheme({
+    fontFamily: "var(--font-dm-sans), sans-serif",
+    fontFamilyMonospace: "var(--font-dm-mono), ui-monospace, monospace",
+    headings: { fontFamily: "var(--font-dm-sans), sans-serif" },
+  });
   const { resolvedTheme } = useTheme();
 
   return (

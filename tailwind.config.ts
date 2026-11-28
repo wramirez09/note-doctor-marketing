@@ -11,6 +11,11 @@ const config: Config = {
     extend: {
       // Theme-aware colors backed by the tokens in styles/index.css, so one
       // class works in both Classic and Midnight.
+      // DM Sans / DM Mono, matching omlx.ai (loaded with next/font in app/layout.tsx).
+      fontFamily: {
+        sans: ["var(--font-dm-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-dm-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      },
       colors: {
         ink: "rgb(var(--ink-rgb) / <alpha-value>)",
         accent: "var(--blue-mid)",

@@ -1,4 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
+/* Fonts (DM Sans / DM Mono) are loaded with next/font in app/layout.tsx, which
+   sets --font-dm-sans and --font-dm-mono. A CSS @import here would land mid-bundle
+   and be ignored by the browser. */
 
 @tailwind base;
 @tailwind components;
@@ -150,7 +152,7 @@ html {
 }
 
 body {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   background-color: var(--bg) !important;
   color: var(--text) !important;
   -webkit-font-smoothing: antialiased;

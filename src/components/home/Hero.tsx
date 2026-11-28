@@ -32,6 +32,9 @@ export default function Hero() {
           <span className="bg-gradient-to-br from-[var(--red-from)] to-[var(--red-to)] bg-clip-text text-transparent">
             Cut the Red Tape.
           </span>{" "}
+          {/* Keep the two clauses on separate lines on wider screens (DM Sans is
+              narrow enough that "Deliver" would otherwise join the first line). */}
+          <br className="hidden sm:block" />
           <span className="bg-gradient-to-br from-[var(--grad-from)] to-[var(--grad-to)] bg-clip-text text-transparent">
             Deliver Care Without Delays.
           </span>
