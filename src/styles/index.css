@@ -8,38 +8,58 @@
    next-themes puts the class on <html>, so Tailwind's dark: variant follows too.
    .midnight re-applies the Midnight tokens to one subtree, for panels that stay
    dark in every theme (code samples, the contact and CTA feature panels). */
+/* Classic is monochrome: warm near-black ink on white, warm grays for secondary
+   text and lines, and no hue except the small ok/warn status colors. The "blue"
+   token names are kept so components don't change; on Classic they resolve to ink. */
 :root {
   color-scheme: light;
-  --bg:        #f6f8fc;
-  --bg2:       #eef2f9;
+  --bg:        #ffffff;
+  --bg2:       #f7f6f3;
   --bg-card:   #ffffff;
-  --border:    rgba(15, 23, 42, 0.1);
-  --blue:      #2563eb;
-  --blue-mid:  #2563eb;
-  --blue-glow: rgba(37, 99, 235, 0.14);
-  --blue-dim:  rgba(37, 99, 235, 0.08);
-  --text:      #0b1220;
-  --muted:     rgba(11, 18, 32, 0.62);
-  --faint:     rgba(11, 18, 32, 0.42);
+  --border:    rgba(20, 19, 18, 0.11);
+  --blue:      #141312;
+  --blue-mid:  #5a5750;
+  --blue-hover: #2a2825;
+  --blue-glow: rgba(20, 19, 18, 0.06);
+  --blue-dim:  rgba(20, 19, 18, 0.045);
+  --text:      #141312;
+  --muted:     #5a5750;
+  --faint:     #8c8981;
   /* channels for Tailwind's ink color, so ink/50 etc. keep their alpha */
-  --ink-rgb:   11 18 32;
-  --grad-from: #3b82f6;
-  --grad-to:   #1d4ed8;
-  --red-from:  #ef4444;
-  --red-to:    #b91c1c;
-  --surface:   rgba(15, 23, 42, 0.03);
-  --surface-strong: rgba(15, 23, 42, 0.06);
+  --ink-rgb:   20 19 18;
+  /* hero two-tone: first line ink, accent line gray */
+  --grad-from: #8c8981;
+  --grad-to:   #8c8981;
+  --red-from:  #141312;
+  --red-to:    #141312;
+  --surface:   rgba(20, 19, 18, 0.03);
+  --surface-strong: rgba(20, 19, 18, 0.06);
   --header-bg: rgba(255, 255, 255, 0.92);
   --menu-bg:   #ffffff;
-  --menu-border: rgba(15, 23, 42, 0.12);
-  --dot:       rgba(37, 99, 235, 0.09);
+  --menu-border: rgba(20, 19, 18, 0.12);
+  --dot:       rgba(20, 19, 18, 0.05);
   --code-bg:   #0b0f19;
-  --ok:        #15803d;
-  --ok-dim:    rgba(21, 128, 61, 0.1);
-  --warn:      #b45309;
-  --warn-dim:  rgba(180, 83, 9, 0.1);
-  --shadow-lift: 0 24px 60px rgba(15, 23, 42, 0.12);
-  --featured-bg: linear-gradient(145deg, #eaf1ff 0%, #ffffff 100%);
+  --ok:        #1d7a4a;
+  --ok-dim:    rgba(29, 122, 74, 0.08);
+  --warn:      #8a5a12;
+  --warn-dim:  rgba(138, 90, 18, 0.08);
+  --shadow-lift: 0 24px 60px rgba(20, 19, 18, 0.08);
+  --featured-bg: linear-gradient(145deg, #f7f6f3 0%, #ffffff 100%);
+
+  /* Accent glows, tints and borders written as rgb(var(--accent-rgb) / calc(a * var(--accent-a))).
+     On Classic they become soft gray at about a third of the strength; on Midnight they stay the original blue. */
+  --accent-rgb: 20 19 18;
+  --accent-a:   0.35;
+  /* Tailwind blue-400/500/600 and the template's primary/secondary colors. */
+  --tw-blue-400-rgb: 140 137 129;
+  --tw-blue-500-rgb: 20 19 18;
+  --tw-blue-600-rgb: 42 40 37;
+  --primary-rgb:     20 19 18;
+  --primary-solid:   #141312;
+  --secondary:       #141312;
+  --cta-hover:       #2a2825;
+  --button-primary-bg: #141312;
+  --banner-bg:       #141312;
 }
 
 .dark,
@@ -74,6 +94,20 @@
   --warn-dim:  rgba(251, 191, 36, 0.12);
   --shadow-lift: 0 24px 60px rgba(0, 0, 0, 0.4);
   --featured-bg: linear-gradient(145deg, #131d35 0%, #0f1522 100%);
+  --blue-hover: #2563eb;
+
+  /* Midnight keeps the original blue accents. */
+  --accent-rgb: 59 130 246;
+  --accent-a:   1;
+  --tw-blue-400-rgb: 96 165 250;
+  --tw-blue-500-rgb: 59 130 246;
+  --tw-blue-600-rgb: 37 99 235;
+  --primary-rgb:     55 88 249;
+  --primary-solid:   #061729;
+  --secondary:       #228dd2;
+  --cta-hover:       #5ab1ff;
+  --button-primary-bg: var(--mantine-primary-color-filled);
+  --banner-bg:       linear-gradient(90deg, #2f86d5, #238dd2 60%, #1c79b8);
 }
 
 /* Inherited text color was resolved at <body>, so a scoped panel resets it. */
@@ -85,6 +119,28 @@
    the panel sits on white, so give it the opaque color it renders as on Midnight. */
 :root:not(.dark) .midnight {
   --code-bg: #0b0f19;
+}
+
+/* Contact-form side panel. Classic: a near-black ink gradient with gray accents.
+   Midnight keeps the original navy gradient and blue accents. --panel-bg is set on
+   :root and .dark only (not .midnight), so the panel picks up the page theme. */
+:root {
+  --panel-bg: linear-gradient(135deg, #1f1e1c 0%, #141312 100%);
+}
+.dark {
+  --panel-bg: linear-gradient(135deg, #0d1a3a 0%, #0c1020 100%);
+}
+:root:not(.dark) .mono-panel {
+  --blue-mid: #b5b2ab;
+  --accent-rgb: 255 255 255;
+  --accent-a: 0.35;
+}
+
+/* The logo files are single-color blue marks. On Classic, render them as ink
+   (brightness(0) makes them solid black, the opacity softens that to near-black)
+   so the brand stays monochrome; Midnight keeps the original blue. */
+:root:not(.dark) .header-logo {
+  filter: brightness(0) opacity(0.92);
 }
 
 /* Jump links land below the fixed header. --api-banner-h is set by ApiBanner
@@ -185,32 +241,32 @@ body::before {
 }
 
 .bg-primary {
-  background-color: #061729;
+  background-color: var(--primary-solid);
 }
 
 .bg-secondary {
-  background-color: #228dd2;
+  background-color: var(--secondary);
 }
 
 .text-secondary {
-  color: #228dd2 !important;
+  color: var(--secondary) !important;
 }
 
 .border-secondary {
   --tw-border-opacity: 1;
-  border-color: #228dd2;
+  border-color: var(--secondary);
 }
 
 .bg-hover-cta {
-  background-color: #5ab1ff;
+  background-color: var(--cta-hover);
 }
 
 .primary-cta:hover {
-  background-color: #5ab1ff;
+  background-color: var(--cta-hover);
 }
 
 .\!text-primary {
-  color: #228dd2 !important;
+  color: var(--secondary) !important;
 }
 
 .dark\:hover\:text-secondary:hover:is(.dark *),
@@ -237,7 +293,7 @@ footer {
 }
 
 .button-primary {
-  background-color: var(--mantine-primary-color-filled) !important;
+  background-color: var(--button-primary-bg) !important;
   color: var(--mantine-color-white) !important;
 }
 

@@ -29,14 +29,14 @@ export default function ApiAnnouncement() {
     <section className="relative px-6 py-16 border-y overflow-hidden" style={{ background: "var(--bg2)", borderColor: "var(--border)" }}>
       <div
         className="pointer-events-none absolute -top-24 left-1/4 w-[700px] h-[400px]"
-        style={{ background: "radial-gradient(ellipse at 50% 50%, rgba(59,130,246,0.16) 0%, transparent 70%)" }}
+        style={{ background: "radial-gradient(ellipse at 50% 50%, rgb(var(--accent-rgb)/calc(0.16*var(--accent-a))) 0%, transparent 70%)" }}
       />
 
       <div className="relative max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-14 items-center">
         <Reveal>
           <div
             className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[.12em] uppercase rounded-full px-4 py-1.5 border"
-            style={{ color: "var(--blue-mid)", background: "var(--blue-dim)", borderColor: "rgba(59,130,246,0.2)" }}
+            style={{ color: "var(--blue-mid)", background: "var(--blue-dim)", borderColor: "rgb(var(--accent-rgb)/calc(0.2*var(--accent-a)))" }}
           >
             <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--blue)", boxShadow: "0 0 6px var(--blue)" }} />
             New · Public beta
@@ -80,7 +80,7 @@ export default function ApiAnnouncement() {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center h-[46px] px-[22px] rounded-[9px] text-[15px] font-semibold text-white no-underline border border-transparent transition-all hover:-translate-y-0.5"
-              style={{ background: "var(--blue)", boxShadow: "0 0 32px rgba(59,130,246,0.35)" }}
+              style={{ background: "var(--blue)", boxShadow: "0 0 32px rgb(var(--accent-rgb)/calc(0.35*var(--accent-a)))" }}
             >
               Get an API key
             </a>
@@ -105,7 +105,7 @@ export default function ApiAnnouncement() {
               >
                 <span
                   className="w-[38px] h-[38px] rounded-[10px] grid place-items-center shrink-0 border"
-                  style={{ background: "var(--blue-dim)", borderColor: "rgba(59,130,246,0.25)", color: "var(--blue-mid)" }}
+                  style={{ background: "var(--blue-dim)", borderColor: "rgb(var(--accent-rgb)/calc(0.25*var(--accent-a)))", color: "var(--blue-mid)" }}
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="w-[19px] h-[19px]">
                     {api.icon}

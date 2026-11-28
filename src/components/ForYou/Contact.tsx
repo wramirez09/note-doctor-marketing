@@ -62,9 +62,9 @@ export default function Contact() {
   return (
     <section className="py-20 px-6" id="contact">
       <Reveal y={40} className="max-w-[1100px] mx-auto rounded-3xl overflow-hidden border border-ink/[0.07] grid grid-cols-1 md:grid-cols-2">
-        <div className="midnight relative px-14 py-16 overflow-hidden"
-          style={{ background: "linear-gradient(135deg, #0d1a3a 0%, #0c1020 100%)" }}>
-          <div className="pointer-events-none absolute -top-24 -left-24 w-[400px] h-[400px] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.18),transparent_70%)]" />
+        <div className="midnight mono-panel relative px-14 py-16 overflow-hidden"
+          style={{ background: "var(--panel-bg)" }}>
+          <div className="pointer-events-none absolute -top-24 -left-24 w-[400px] h-[400px] rounded-full bg-[radial-gradient(circle,rgb(var(--accent-rgb)/calc(0.18*var(--accent-a))),transparent_70%)]" />
           <div className="relative z-10">
             <p className="text-xs font-semibold tracking-[.12em] uppercase text-accent mb-4">Let&apos;s Talk</p>
             <h2 className="text-[clamp(22px,2.5vw,32px)] font-extrabold tracking-[-0.025em] leading-[1.15] mb-3.5">Start a Conversation</h2>

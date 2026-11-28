@@ -65,7 +65,7 @@ export default function HowItHelps() {
             {steps.map((s) => (
               <RevealItem key={s.num} className="flex gap-5 items-start">
                 <div className="shrink-0 w-9 h-9 rounded-[10px] flex items-center justify-center text-[13px] font-bold border"
-                  style={{ background: "var(--blue-dim)", borderColor: "rgba(59,130,246,0.25)", color: "var(--blue-mid)" }}>
+                  style={{ background: "var(--blue-dim)", borderColor: "rgb(var(--accent-rgb)/calc(0.25*var(--accent-a)))", color: "var(--blue-mid)" }}>
                   {s.num}
                 </div>
                 <div>
@@ -80,7 +80,7 @@ export default function HowItHelps() {
         <Reveal delay={0.15} className="relative rounded-2xl p-9 border overflow-hidden"
           style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
           <div className="pointer-events-none absolute -bottom-20 -right-20 w-64 h-64 rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(59,130,246,0.15), transparent 70%)" }} />
+            style={{ background: "radial-gradient(circle, rgb(var(--accent-rgb)/calc(0.15*var(--accent-a))), transparent 70%)" }} />
           <Screenshot />
         </Reveal>
       </div>

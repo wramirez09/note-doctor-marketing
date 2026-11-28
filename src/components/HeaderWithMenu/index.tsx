@@ -153,7 +153,7 @@ export function HeaderWithMenu() {
                         styles={{
                           item: {
                             background: isActiveLink(item.href)
-                              ? "rgba(59,130,246,0.14)"
+                              ? "rgb(var(--accent-rgb)/calc(0.14*var(--accent-a)))"
                               : "transparent",
                           },
                         }}
@@ -190,7 +190,7 @@ export function HeaderWithMenu() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-white text-[13px] font-semibold px-6 py-1.5 rounded-[9px] transition-all hover:-translate-y-0.5 inline-block"
-                    style={{ background: "var(--blue)", boxShadow: "0 0 32px rgba(59,130,246,0.35)" }}
+                    style={{ background: "var(--blue)", boxShadow: "0 0 32px rgb(var(--accent-rgb)/calc(0.35*var(--accent-a)))" }}
                   >
                     Subscribe
                   </a>
@@ -299,7 +299,7 @@ export function HeaderWithMenu() {
               target="_blank"
               rel="noopener noreferrer"
               className="text-white text-[15px] font-semibold px-8 py-3.5 rounded-[9px] transition-all hover:-translate-y-0.5 inline-block"
-              style={{ background: "var(--blue)", boxShadow: "0 0 32px rgba(59,130,246,0.35)" }}
+              style={{ background: "var(--blue)", boxShadow: "0 0 32px rgb(var(--accent-rgb)/calc(0.35*var(--accent-a)))" }}
             >
               Subscribe
             </a>

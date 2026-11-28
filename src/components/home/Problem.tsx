@@ -54,7 +54,7 @@ export default function Problem() {
           {cards.map((c) => (
             <div key={c.title} className="p-11" style={{ background: "var(--bg-card)" }}>
               <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 border"
-                style={{ background: "var(--blue-dim)", borderColor: "rgba(59,130,246,0.2)" }}>
+                style={{ background: "var(--blue-dim)", borderColor: "rgb(var(--accent-rgb)/calc(0.2*var(--accent-a)))" }}>
                 {c.icon}
               </div>
               <h3 className="text-[18px] font-bold tracking-[-0.01em] mb-3">{c.title}</h3>

@@ -243,7 +243,7 @@ export default function PricingPage() {
         .nd-feature-list li span { color: var(--nd-text); }
         .nd-check {
           width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px;
-          background: rgba(59,130,246,0.15);
+          background: rgb(var(--accent-rgb)/calc(0.15*var(--accent-a)));
           border-radius: 50%;
           display: inline-flex; align-items: center; justify-content: center;
         }
@@ -257,7 +257,7 @@ export default function PricingPage() {
           text-decoration: none; border: none; cursor: pointer;
           transition: background .2s, transform .15s;
         }
-        .nd-btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+        .nd-btn-primary:hover { background: var(--blue-hover); transform: translateY(-1px); }
         .nd-btn-ghost {
           display: block; width: 100%; text-align: center;
           background: transparent; color: var(--nd-text);

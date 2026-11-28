@@ -51,7 +51,7 @@ export default function Contact() {
     }
   };
 
-  const inputClass = "w-full bg-ink/[0.04] border rounded-lg text-[14px] px-3.5 py-2.5 outline-none transition-colors focus:border-[#3b82f6] placeholder:text-[var(--faint)]";
+  const inputClass = "w-full bg-ink/[0.04] border rounded-lg text-[14px] px-3.5 py-2.5 outline-none transition-colors focus:border-blue-500 placeholder:text-[var(--faint)]";
   const inputStyle = { borderColor: "var(--border)", color: "var(--text)" };
 
   return (
@@ -60,10 +60,10 @@ export default function Contact() {
         style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
 
         {/* Left */}
-        <div className="midnight relative px-14 py-16 overflow-hidden"
-          style={{ background: "linear-gradient(135deg, #0d1a3a 0%, #0c1020 100%)" }}>
+        <div className="midnight mono-panel relative px-14 py-16 overflow-hidden"
+          style={{ background: "var(--panel-bg)" }}>
           <div className="pointer-events-none absolute -top-24 -left-24 w-[400px] h-[400px] rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(59,130,246,0.18), transparent 70%)" }} />
+            style={{ background: "radial-gradient(circle, rgb(var(--accent-rgb)/calc(0.18*var(--accent-a))), transparent 70%)" }} />
           <div className="relative z-10">
             <p className="text-[12px] font-semibold tracking-[.12em] uppercase mb-4" style={{ color: "var(--blue-mid)" }}>
               Let&apos;s Talk

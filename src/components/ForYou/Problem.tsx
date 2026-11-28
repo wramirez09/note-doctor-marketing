@@ -95,7 +95,7 @@ export default function Problem() {
           </Reveal>
 
           <Reveal className="relative bg-surface border border-ink/[0.07] rounded-2xl px-14 py-14 overflow-hidden">
-            <div className="pointer-events-none absolute -top-20 -right-20 w-80 h-80 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.12),transparent_70%)]" />
+            <div className="pointer-events-none absolute -top-20 -right-20 w-80 h-80 rounded-full bg-[radial-gradient(circle,rgb(var(--accent-rgb)/calc(0.12*var(--accent-a))),transparent_70%)]" />
             <blockquote className="relative z-10 text-xl font-semibold leading-[1.55] max-w-[680px] mb-5">
               Insurers claim success by cutting costs, but often at the expense of care. A 2023 investigation revealed{" "}
               <span className="text-accent">AI-driven instant claim rejections — more than 300,000 denials in two months</span>{" "}

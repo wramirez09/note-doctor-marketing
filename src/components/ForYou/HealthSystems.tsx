@@ -135,7 +135,7 @@ export default function HealthSystems() {
           </div>
           <div className="flex gap-3 shrink-0">
             <Link href="#contact"
-              className="inline-block bg-blue-500 text-white text-[15px] font-semibold px-8 py-3.5 rounded-[9px] shadow-[0_0_28px_rgba(59,130,246,0.3)] hover:bg-blue-600 hover:-translate-y-0.5 transition-all no-underline whitespace-nowrap">
+              className="inline-block bg-blue-500 text-white text-[15px] font-semibold px-8 py-3.5 rounded-[9px] shadow-[0_0_28px_rgb(var(--accent-rgb)/calc(0.3*var(--accent-a)))] hover:bg-blue-600 hover:-translate-y-0.5 transition-all no-underline whitespace-nowrap">
               Request a Consultation
             </Link>
             <Link href="/pricing"

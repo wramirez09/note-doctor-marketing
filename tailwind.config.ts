@@ -16,6 +16,13 @@ const config: Config = {
         accent: "var(--blue-mid)",
         surface: "var(--bg-card)",
         canvas: { DEFAULT: "var(--bg)", alt: "var(--bg2)" },
+        // Theme-aware so Classic renders them as ink/gray and Midnight keeps the blues.
+        primary: "rgb(var(--primary-rgb) / <alpha-value>)",
+        blue: {
+          400: "rgb(var(--tw-blue-400-rgb) / <alpha-value>)",
+          500: "rgb(var(--tw-blue-500-rgb) / <alpha-value>)",
+          600: "rgb(var(--tw-blue-600-rgb) / <alpha-value>)",
+        },
       },
     },
   },

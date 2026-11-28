@@ -39,7 +39,7 @@ function Button({
     "inline-flex items-center justify-center gap-2 h-[46px] px-[22px] rounded-[9px] text-[15px] font-semibold no-underline border transition-all hover:-translate-y-0.5";
   const style =
     variant === "primary"
-      ? { background: "var(--blue)", color: "#fff", borderColor: "transparent", boxShadow: "0 0 32px rgba(59,130,246,0.35)" }
+      ? { background: "var(--blue)", color: "#fff", borderColor: "transparent", boxShadow: "0 0 32px rgb(var(--accent-rgb)/calc(0.35*var(--accent-a)))" }
       : { background: "var(--surface)", color: "var(--text)", borderColor: "var(--border)" };
 
   return href.startsWith("http") ? (
@@ -297,13 +297,13 @@ export default function DevelopersPage() {
       <section className="relative px-6 pt-28 pb-20 overflow-hidden" id="api">
         <div
           className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-[900px] h-[500px]"
-          style={{ background: "radial-gradient(ellipse at 50% 30%, rgba(59,130,246,0.18) 0%, transparent 70%)" }}
+          style={{ background: "radial-gradient(ellipse at 50% 30%, rgb(var(--accent-rgb)/calc(0.18*var(--accent-a))) 0%, transparent 70%)" }}
         />
         <div className="relative max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center">
           <Reveal immediate>
             <div
               className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[.12em] uppercase rounded-full px-4 py-1.5 border"
-              style={{ color: "var(--blue-mid)", background: "var(--blue-dim)", borderColor: "rgba(59,130,246,0.2)" }}
+              style={{ color: "var(--blue-mid)", background: "var(--blue-dim)", borderColor: "rgb(var(--accent-rgb)/calc(0.2*var(--accent-a)))" }}
             >
               <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--blue)", boxShadow: "0 0 6px var(--blue)" }} />
               Public beta
@@ -321,7 +321,7 @@ export default function DevelopersPage() {
 
             <div
               className="flex gap-3 items-start mt-6 px-4 py-3.5 rounded-lg border text-[14px] leading-[1.55] max-w-[58ch]"
-              style={{ background: "var(--blue-dim)", borderColor: "rgba(59,130,246,0.25)", color: "var(--text)" }}
+              style={{ background: "var(--blue-dim)", borderColor: "rgb(var(--accent-rgb)/calc(0.25*var(--accent-a)))", color: "var(--text)" }}
             >
               <span style={{ color: "var(--blue-mid)" }}>
                 <CheckCircleIcon />
@@ -372,7 +372,7 @@ export default function DevelopersPage() {
                 <div className="flex items-center gap-3">
                   <span
                     className="w-[38px] h-[38px] rounded-[10px] grid place-items-center shrink-0 border"
-                    style={{ background: "var(--blue-dim)", borderColor: "rgba(59,130,246,0.25)", color: "var(--blue-mid)" }}
+                    style={{ background: "var(--blue-dim)", borderColor: "rgb(var(--accent-rgb)/calc(0.25*var(--accent-a)))", color: "var(--blue-mid)" }}
                   >
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="w-[19px] h-[19px]">
                       {api.icon}
@@ -495,7 +495,7 @@ export default function DevelopersPage() {
                         className="w-[22px] h-[22px] rounded-full grid place-items-center shrink-0 mt-px border"
                         style={{
                           background: "var(--blue-dim)",
-                          borderColor: "rgba(59,130,246,0.3)",
+                          borderColor: "rgb(var(--accent-rgb)/calc(0.3*var(--accent-a)))",
                           color: "var(--blue-mid)",
                         }}
                       >
@@ -537,7 +537,7 @@ export default function DevelopersPage() {
 
           <RevealGroup className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-9">
             {steps.map((step) => (
-              <RevealItem key={step.num} className="pt-5 border-t-2" style={{ borderColor: "rgba(59,130,246,0.3)" }}>
+              <RevealItem key={step.num} className="pt-5 border-t-2" style={{ borderColor: "rgb(var(--accent-rgb)/calc(0.3*var(--accent-a)))" }}>
                 <div className="font-mono text-[12px] font-bold tracking-[.06em]" style={{ color: "var(--blue-mid)" }}>
                   {step.num}
                 </div>
@@ -658,7 +658,7 @@ export default function DevelopersPage() {
               <RevealItem key={t.title} className="rounded-2xl border p-[22px]" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
                 <span
                   className="w-[34px] h-[34px] rounded-[9px] grid place-items-center border mb-3.5"
-                  style={{ background: "var(--blue-dim)", borderColor: "rgba(59,130,246,0.25)", color: "var(--blue-mid)" }}
+                  style={{ background: "var(--blue-dim)", borderColor: "rgb(var(--accent-rgb)/calc(0.25*var(--accent-a)))", color: "var(--blue-mid)" }}
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="w-[17px] h-[17px]">
                     {t.icon}
@@ -692,11 +692,11 @@ export default function DevelopersPage() {
       <section className="px-6 pb-24">
         <Reveal
           className="midnight relative max-w-[1100px] mx-auto rounded-3xl border text-center px-6 py-16 overflow-hidden"
-          style={{ background: "linear-gradient(160deg, #131d35 0%, #0f1522 100%)", borderColor: "rgba(59,130,246,0.25)" }}
+          style={{ background: "linear-gradient(160deg, #131d35 0%, #0f1522 100%)", borderColor: "rgb(var(--accent-rgb)/calc(0.25*var(--accent-a)))" }}
         >
           <div
             className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[400px]"
-            style={{ background: "radial-gradient(ellipse at 50% 50%, rgba(59,130,246,0.22) 0%, transparent 70%)" }}
+            style={{ background: "radial-gradient(ellipse at 50% 50%, rgb(var(--accent-rgb)/calc(0.22*var(--accent-a))) 0%, transparent 70%)" }}
           />
           <div className="relative">
             <h2 className="text-[clamp(26px,3.6vw,36px)] font-bold tracking-[-0.028em] mb-3">

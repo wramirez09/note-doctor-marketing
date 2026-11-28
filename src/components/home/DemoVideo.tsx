@@ -77,7 +77,7 @@ export default function DemoVideo({ publicId, cloudName }: DemoVideoProps) {
           className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[600px]"
           style={{
             background:
-              "radial-gradient(ellipse at 50% 30%, rgba(59,130,246,0.18) 0%, transparent 70%)",
+              "radial-gradient(ellipse at 50% 30%, rgb(var(--accent-rgb)/calc(0.18*var(--accent-a))) 0%, transparent 70%)",
           }}
         />
 
@@ -88,7 +88,7 @@ export default function DemoVideo({ publicId, cloudName }: DemoVideoProps) {
               style={{
                 color: "var(--blue-mid)",
                 background: "var(--blue-dim)",
-                borderColor: "rgba(59,130,246,0.2)",
+                borderColor: "rgb(var(--accent-rgb)/calc(0.2*var(--accent-a)))",
               }}
             >
               <span
@@ -122,7 +122,7 @@ export default function DemoVideo({ publicId, cloudName }: DemoVideoProps) {
               maxWidth: "960px",
               borderColor: "var(--border)",
               background: "var(--bg-card)",
-              boxShadow: "0 0 60px rgba(59,130,246,0.15)",
+              boxShadow: "0 0 60px rgb(var(--accent-rgb)/calc(0.15*var(--accent-a)))",
             }}
           >
             <video
@@ -138,7 +138,7 @@ export default function DemoVideo({ publicId, cloudName }: DemoVideoProps) {
               className="inline-block text-white text-[15px] font-semibold px-8 py-3.5 rounded-[9px] transition-all hover:-translate-y-0.5"
               style={{
                 background: "var(--blue)",
-                boxShadow: "0 0 32px rgba(59,130,246,0.35)",
+                boxShadow: "0 0 32px rgb(var(--accent-rgb)/calc(0.35*var(--accent-a)))",
               }}
             >
               Get Started Today
