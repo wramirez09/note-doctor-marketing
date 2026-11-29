@@ -39,7 +39,7 @@ function Button({
     "inline-flex items-center justify-center gap-2 h-[46px] px-[22px] rounded-[9px] text-[15px] font-semibold no-underline border transition-all hover:-translate-y-0.5";
   const style =
     variant === "primary"
-      ? { background: "var(--blue)", color: "#fff", borderColor: "transparent", boxShadow: "0 0 32px rgb(var(--accent-rgb)/calc(0.35*var(--accent-a)))" }
+      ? { background: "var(--btn-primary-bg, var(--blue))", color: "var(--btn-primary-fg, #fff)", borderColor: "transparent", boxShadow: "0 0 32px rgb(var(--accent-rgb)/calc(0.35*var(--accent-a)))" }
       : { background: "var(--surface)", color: "var(--text)", borderColor: "var(--border)" };
 
   return href.startsWith("http") ? (
@@ -687,8 +687,8 @@ export default function DevelopersPage() {
       {/* ── CTA ── */}
       <section className="px-6 pb-24">
         <Reveal
-          className="midnight relative max-w-[1100px] mx-auto rounded-3xl border text-center px-6 py-16 overflow-hidden"
-          style={{ background: "linear-gradient(160deg, #131d35 0%, #0f1522 100%)", borderColor: "rgb(var(--accent-rgb)/calc(0.25*var(--accent-a)))" }}
+          className="midnight mono-panel relative max-w-[1100px] mx-auto rounded-3xl border text-center px-6 py-16 overflow-hidden"
+          style={{ background: "var(--cta-panel-bg)", borderColor: "rgb(var(--accent-rgb)/calc(0.25*var(--accent-a)))" }}
         >
           <div
             className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[400px]"

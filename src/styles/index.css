@@ -128,15 +128,21 @@
    :root and .dark only (not .midnight), so the panel picks up the page theme. */
 :root {
   --panel-bg: linear-gradient(135deg, #1f1e1c 0%, #141312 100%);
+  --cta-panel-bg: linear-gradient(160deg, #1f1e1c 0%, #141312 100%);
 }
 .dark {
   --panel-bg: linear-gradient(135deg, #0d1a3a 0%, #0c1020 100%);
+  --cta-panel-bg: linear-gradient(160deg, #131d35 0%, #0f1522 100%);
 }
+/* Dark feature panels on Classic: gray/white accents, and a white primary
+   button with ink text so it stands out on the near-black background. */
 :root:not(.dark) .mono-panel {
   --blue-mid: #b5b2ab;
   --accent-rgb: 255 255 255;
   --accent-a: 0.35;
   --check-rgb: 255 255 255;
+  --btn-primary-bg: #ffffff;
+  --btn-primary-fg: #141312;
 }
 
 /* Check marks in the contact panel's list. Midnight keeps the original green;

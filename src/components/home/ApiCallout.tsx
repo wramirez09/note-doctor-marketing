@@ -9,8 +9,8 @@ export default function ApiCallout() {
   return (
     <section className="px-6 py-14">
       <div
-        className="relative max-w-[1100px] mx-auto rounded-2xl border overflow-hidden grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-11 items-center px-8 py-11 sm:px-12"
-        style={{ background: "linear-gradient(160deg, #131d35 0%, #0f1522 100%)", borderColor: "rgb(var(--accent-rgb)/calc(0.25*var(--accent-a)))" }}
+        className="midnight mono-panel relative max-w-[1100px] mx-auto rounded-2xl border overflow-hidden grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-11 items-center px-8 py-11 sm:px-12"
+        style={{ background: "var(--cta-panel-bg)", borderColor: "rgb(var(--accent-rgb)/calc(0.25*var(--accent-a)))" }}
       >
         <div
           className="pointer-events-none absolute -top-32 -left-16 w-[600px] h-[400px]"
@@ -36,8 +36,8 @@ export default function ApiCallout() {
               href={API_KEYS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center h-[46px] px-[22px] rounded-[9px] text-[15px] font-semibold text-white no-underline border border-transparent transition-all hover:-translate-y-0.5"
-              style={{ background: "var(--blue)", boxShadow: "0 0 32px rgb(var(--accent-rgb)/calc(0.35*var(--accent-a)))" }}
+              className="inline-flex items-center justify-center h-[46px] px-[22px] rounded-[9px] text-[15px] font-semibold no-underline border border-transparent transition-all hover:-translate-y-0.5"
+              style={{ background: "var(--btn-primary-bg, var(--blue))", color: "var(--btn-primary-fg, #fff)", boxShadow: "0 0 32px rgb(var(--accent-rgb)/calc(0.35*var(--accent-a)))" }}
             >
               Get an API key
             </a>
