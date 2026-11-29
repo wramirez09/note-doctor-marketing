@@ -78,9 +78,9 @@ export default function Contact() {
               {trustPoints.map((point) => (
                 <li key={point} className="flex items-center gap-3 text-[13.5px]" style={{ color: "var(--muted)" }}>
                   <span className="shrink-0 w-4 h-4 rounded-full border flex items-center justify-center"
-                    style={{ background: "rgba(74,222,128,0.15)", borderColor: "rgba(74,222,128,0.3)" }}>
+                    style={{ background: "rgb(var(--check-rgb) / 0.15)", borderColor: "rgb(var(--check-rgb) / 0.3)" }}>
                     <svg viewBox="0 0 16 16" width="16" height="16" fill="none">
-                      <polyline points="3,8 6.5,11.5 13,5" stroke="#4ade80" strokeWidth="1.8"
+                      <polyline points="3,8 6.5,11.5 13,5" stroke="rgb(var(--check-rgb))" strokeWidth="1.8"
                         strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </span>

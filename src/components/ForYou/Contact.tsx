@@ -72,9 +72,9 @@ export default function Contact() {
             <ul className="flex flex-col gap-3 list-none">
               {trustPoints.map((point) => (
                 <li key={point} className="flex items-center gap-3 text-[13.5px] text-[var(--muted)]">
-                  <span className="shrink-0 w-[18px] h-[18px] rounded-full flex items-center justify-center bg-green-400/[0.12] border border-green-400/30">
+                  <span className="shrink-0 w-[18px] h-[18px] rounded-full flex items-center justify-center border bg-[rgb(var(--check-rgb)/0.12)] border-[rgb(var(--check-rgb)/0.3)]">
                     <svg viewBox="0 0 10 10" width="10" height="10" fill="none">
-                      <polyline points="1.5,5 4,7.5 8.5,2.5" stroke="#4ade80" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                      <polyline points="1.5,5 4,7.5 8.5,2.5" stroke="rgb(var(--check-rgb))" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </span>
                   {point}

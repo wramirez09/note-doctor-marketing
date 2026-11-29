@@ -136,6 +136,13 @@
   --blue-mid: #b5b2ab;
   --accent-rgb: 255 255 255;
   --accent-a: 0.35;
+  --check-rgb: 255 255 255;
+}
+
+/* Check marks in the contact panel's list. Midnight keeps the original green;
+   on Classic the .mono-panel rule above turns them white to stay monochrome. */
+:root {
+  --check-rgb: 74 222 128;
 }
 
 /* The logo files are single-color blue marks. On Classic, render them as ink
