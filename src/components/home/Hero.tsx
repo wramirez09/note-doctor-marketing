@@ -16,15 +16,13 @@ export default function Hero() {
 
       {/* eyebrow */}
       <Reveal immediate>
-        <div className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[.12em] uppercase rounded-full px-4 py-1.5 mb-7 border"
-          style={{ color: "var(--blue-mid)", background: "var(--blue-dim)", borderColor: "rgb(var(--accent-rgb)/calc(0.2*var(--accent-a)))" }}>
-          <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--blue)", boxShadow: "0 0 6px var(--blue)" }} />
+        <div className="text-[12px] font-semibold tracking-[.12em] uppercase mb-7" style={{ color: "var(--blue-mid)" }}>
           AI-Powered Prior Authorization
         </div>
       </Reveal>
 
       <Reveal immediate delay={0.12}>
-        <h1 className="text-[clamp(40px,5.5vw,72px)] font-extrabold leading-[1.08] tracking-[-0.03em] max-w-[820px] mx-auto mb-6">
+        <h1 className="text-[clamp(40px,5.5vw,72px)] font-extrabold leading-[1.08] tracking-[-0.03em] max-w-[920px] mx-auto mb-6">
           {/* Same gradient treatment and step as the blue below, in red — so the
               two halves read as one device. The whole clause carries it, so the
               ramp runs the length of the sentence rather than restarting on two
@@ -33,7 +31,8 @@ export default function Hero() {
             Cut the Red Tape.
           </span>{" "}
           {/* Keep the two clauses on separate lines on wider screens (DM Sans is
-              narrow enough that "Deliver" would otherwise join the first line). */}
+              narrow enough that "Deliver" would otherwise join the first line).
+              The 920px max width fits the second clause at the 72px top size (~871px). */}
           <br className="hidden sm:block" />
           <span className="bg-gradient-to-br from-[var(--grad-from)] to-[var(--grad-to)] bg-clip-text text-transparent">
             Deliver Care Without Delays.

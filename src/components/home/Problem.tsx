@@ -50,9 +50,10 @@ export default function Problem() {
           </p>
         </Reveal>
 
-        <Reveal className="grid grid-cols-1 md:grid-cols-3 gap-px rounded-2xl overflow-hidden" style={{ background: "var(--border)" }}>
+        {/* Separate cards with a gap between them, filling the container width. */}
+        <Reveal className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
           {cards.map((c) => (
-            <div key={c.title} className="p-11" style={{ background: "var(--bg-card)" }}>
+            <div key={c.title} className="p-11 rounded-2xl border" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
               <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 border"
                 style={{ background: "var(--blue-dim)", borderColor: "rgb(var(--accent-rgb)/calc(0.2*var(--accent-a)))" }}>
                 {c.icon}

@@ -301,11 +301,7 @@ export default function DevelopersPage() {
         />
         <div className="relative max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center">
           <Reveal immediate>
-            <div
-              className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[.12em] uppercase rounded-full px-4 py-1.5 border"
-              style={{ color: "var(--blue-mid)", background: "var(--blue-dim)", borderColor: "rgb(var(--accent-rgb)/calc(0.2*var(--accent-a)))" }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--blue)", boxShadow: "0 0 6px var(--blue)" }} />
+            <div className="text-[12px] font-semibold tracking-[.12em] uppercase" style={{ color: "var(--blue-mid)" }}>
               Public beta
             </div>
 

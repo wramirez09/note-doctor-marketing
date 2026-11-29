@@ -22,8 +22,7 @@ export default function ForYouPage() {
         <div className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-[900px] h-[480px] bg-[radial-gradient(ellipse_at_50%_30%,rgb(var(--accent-rgb)/calc(0.2*var(--accent-a)))_0%,transparent_70%)]" />
 
         <Reveal immediate>
-          <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-[.12em] uppercase rounded-full px-4 py-1.5 mb-7 border border-blue-500/20 bg-blue-500/10 text-accent">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_6px_rgb(var(--tw-blue-500-rgb))]" />
+          <div className="text-xs font-semibold tracking-[.12em] uppercase mb-7 text-accent">
             Built for Every Stakeholder
           </div>
         </Reveal>
