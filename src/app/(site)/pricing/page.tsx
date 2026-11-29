@@ -1,7 +1,6 @@
 // app/pricing/page.tsx  (or pages/pricing.tsx for Pages Router)
 // Drop this file into your Next.js project.
 // Requires: Tailwind CSS is NOT needed — styles are inline/CSS Modules via <style jsx global>
-// For Google Fonts, add  { family: 'Inter', weights: [300,400,500,600,700] } to next/font or your _document.
 'use client';
 
 import React from "react";
@@ -88,8 +87,6 @@ export default function PricingPage() {
   return (
     <>
       <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
         /* Aliases of the sitewide theme tokens (styles/index.css), so the page
            follows Classic / Midnight. Set on .nd-root rather than :root so they
            resolve against the active theme class. */
@@ -107,7 +104,7 @@ export default function PricingPage() {
         }
 
         .nd-root {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-dm-sans), sans-serif;
           background: var(--nd-bg);
           color: var(--nd-text);
           min-height: 100vh;
@@ -243,7 +240,7 @@ export default function PricingPage() {
         .nd-feature-list li span { color: var(--nd-text); }
         .nd-check {
           width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px;
-          background: rgba(59,130,246,0.15);
+          background: rgb(var(--accent-rgb)/calc(0.15*var(--accent-a)));
           border-radius: 50%;
           display: inline-flex; align-items: center; justify-content: center;
         }
@@ -257,7 +254,7 @@ export default function PricingPage() {
           text-decoration: none; border: none; cursor: pointer;
           transition: background .2s, transform .15s;
         }
-        .nd-btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+        .nd-btn-primary:hover { background: var(--blue-hover); transform: translateY(-1px); }
         .nd-btn-ghost {
           display: block; width: 100%; text-align: center;
           background: transparent; color: var(--nd-text);

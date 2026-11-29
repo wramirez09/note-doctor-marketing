@@ -16,11 +16,7 @@ export default function McpAnnouncement() {
     <section className="relative px-6 py-16 overflow-hidden">
       <div className="relative max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-14 items-center">
         <Reveal>
-          <div
-            className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[.12em] uppercase rounded-full px-4 py-1.5 border"
-            style={{ color: "var(--blue-mid)", background: "var(--blue-dim)", borderColor: "rgba(59,130,246,0.2)" }}
-          >
-            <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--blue)", boxShadow: "0 0 6px var(--blue)" }} />
+          <div className="text-[12px] font-semibold tracking-[.12em] uppercase" style={{ color: "var(--blue-mid)" }}>
             Model Context Protocol
           </div>
 
@@ -53,7 +49,7 @@ export default function McpAnnouncement() {
             <Link
               href={MCP_GUIDE_URL}
               className="inline-flex items-center justify-center h-[46px] px-[22px] rounded-[9px] text-[15px] font-semibold text-white no-underline border border-transparent transition-all hover:-translate-y-0.5"
-              style={{ background: "var(--blue)", boxShadow: "0 0 32px rgba(59,130,246,0.35)" }}
+              style={{ background: "var(--blue)", boxShadow: "0 0 32px rgb(var(--accent-rgb)/calc(0.35*var(--accent-a)))" }}
             >
               How to leverage it
             </Link>

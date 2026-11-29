@@ -3,17 +3,14 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 
 const steps = [
   {
-    num: "01",
     title: "Clarifying requirements upfront",
     body: "NoteDoctor.AI reads payer policies in real time and surfaces exactly what clinical documentation is needed — before you submit. No more back-and-forth.",
   },
   {
-    num: "02",
     title: "Cutting through bureaucracy",
     body: "Our AI screens each authorization against live payer criteria — flagging denial risks before submission so your team can act, not react.",
   },
   {
-    num: "03",
     title: "Protecting physicians",
     body: "By automating documentation checks and reducing rework, NoteDoctor.AI gives physicians hours back each week — and patients move faster.",
   },
@@ -63,15 +60,9 @@ export default function HowItHelps() {
           </Reveal>
           <RevealGroup className="flex flex-col gap-8">
             {steps.map((s) => (
-              <RevealItem key={s.num} className="flex gap-5 items-start">
-                <div className="shrink-0 w-9 h-9 rounded-[10px] flex items-center justify-center text-[13px] font-bold border"
-                  style={{ background: "var(--blue-dim)", borderColor: "rgba(59,130,246,0.25)", color: "var(--blue-mid)" }}>
-                  {s.num}
-                </div>
-                <div>
-                  <h3 className="text-[16px] font-bold tracking-[-0.01em] mb-1.5">{s.title}</h3>
-                  <p className="text-[14px] leading-[1.65]" style={{ color: "var(--muted)" }}>{s.body}</p>
-                </div>
+              <RevealItem key={s.title}>
+                <h3 className="text-[16px] font-bold tracking-[-0.01em] mb-1.5">{s.title}</h3>
+                <p className="text-[14px] leading-[1.65]" style={{ color: "var(--muted)" }}>{s.body}</p>
               </RevealItem>
             ))}
           </RevealGroup>
@@ -80,7 +71,7 @@ export default function HowItHelps() {
         <Reveal delay={0.15} className="relative rounded-2xl p-9 border overflow-hidden"
           style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
           <div className="pointer-events-none absolute -bottom-20 -right-20 w-64 h-64 rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(59,130,246,0.15), transparent 70%)" }} />
+            style={{ background: "radial-gradient(circle, rgb(var(--accent-rgb)/calc(0.15*var(--accent-a))), transparent 70%)" }} />
           <Screenshot />
         </Reveal>
       </div>

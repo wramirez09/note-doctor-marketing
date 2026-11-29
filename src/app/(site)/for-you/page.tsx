@@ -19,11 +19,10 @@ export default function ForYouPage() {
   return (
     <main className="relative z-10">
       <section className="relative text-center px-6 pt-24 pb-12 overflow-hidden">
-        <div className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-[900px] h-[480px] bg-[radial-gradient(ellipse_at_50%_30%,rgba(59,130,246,0.2)_0%,transparent_70%)]" />
+        <div className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-[900px] h-[480px] bg-[radial-gradient(ellipse_at_50%_30%,rgb(var(--accent-rgb)/calc(0.2*var(--accent-a)))_0%,transparent_70%)]" />
 
         <Reveal immediate>
-          <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-[.12em] uppercase rounded-full px-4 py-1.5 mb-7 border border-blue-500/20 bg-blue-500/10 text-accent">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_6px_#3b82f6]" />
+          <div className="text-xs font-semibold tracking-[.12em] uppercase mb-7 text-accent">
             Built for Every Stakeholder
           </div>
         </Reveal>
@@ -51,7 +50,7 @@ export default function ForYouPage() {
                 onClick={() => setActive(t.id)}
                 className={`px-6 py-2.5 rounded-[9px] text-sm font-medium transition-all cursor-pointer border-none font-sans
                   ${active === t.id
-                    ? "bg-blue-500 text-white font-semibold shadow-[0_4px_20px_rgba(59,130,246,0.3)]"
+                    ? "bg-blue-500 text-white font-semibold shadow-[0_4px_20px_rgb(var(--accent-rgb)/calc(0.3*var(--accent-a)))]"
                     : "bg-transparent text-[var(--muted)] hover:text-ink"}`}
               >
                 {t.label}

@@ -4,7 +4,14 @@ import { Metadata } from "next";
 import "../styles/index.css";
 import "../styles/prism-vsc-dark-plus.css";
 import Script from "next/script";
+import { DM_Mono, DM_Sans } from "next/font/google";
 import ClientLayout from "./ClientLayout";
+
+// Site fonts, matching omlx.ai: DM Sans for text, DM Mono for code and small labels.
+// next/font self-hosts them at build time and exposes CSS variables used in
+// styles/index.css, tailwind.config.ts and the Mantine theme.
+const dmSans = DM_Sans({ subsets: ["latin"], axes: ["opsz"], variable: "--font-dm-sans", display: "swap" });
+const dmMono = DM_Mono({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-dm-mono", display: "swap" });
 
 // Google Analytics 4 — NoteDoctor.AI_Marketing account/property (G-XR7VW0E6ZF).
 // Loaded only in production so local dev doesn't pollute the property.
@@ -39,7 +46,7 @@ export default function RootLayout({
 }) {
   return (
     // scroll-padding-top lives in index.css so it can track the ApiBanner height
-    <html suppressHydrationWarning={true} className="!scroll-smooth" lang="en">
+    <html suppressHydrationWarning={true} className={`!scroll-smooth ${dmSans.variable} ${dmMono.variable}`} lang="en">
       <head>
         <ColorSchemeScript />
         {isProduction && (

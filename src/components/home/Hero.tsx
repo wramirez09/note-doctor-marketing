@@ -12,19 +12,17 @@ export default function Hero() {
     <section className="relative text-center px-6 pt-28 pb-24 overflow-hidden">
       {/* glow */}
       <div className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-[900px] h-[500px]"
-        style={{ background: "radial-gradient(ellipse at 50% 30%, rgba(59,130,246,0.22) 0%, transparent 70%)" }} />
+        style={{ background: "radial-gradient(ellipse at 50% 30%, rgb(var(--accent-rgb)/calc(0.22*var(--accent-a))) 0%, transparent 70%)" }} />
 
       {/* eyebrow */}
       <Reveal immediate>
-        <div className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[.12em] uppercase rounded-full px-4 py-1.5 mb-7 border"
-          style={{ color: "var(--blue-mid)", background: "var(--blue-dim)", borderColor: "rgba(59,130,246,0.2)" }}>
-          <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--blue)", boxShadow: "0 0 6px var(--blue)" }} />
+        <div className="text-[12px] font-semibold tracking-[.12em] uppercase mb-7" style={{ color: "var(--blue-mid)" }}>
           AI-Powered Prior Authorization
         </div>
       </Reveal>
 
       <Reveal immediate delay={0.12}>
-        <h1 className="text-[clamp(40px,5.5vw,72px)] font-extrabold leading-[1.08] tracking-[-0.03em] max-w-[820px] mx-auto mb-6">
+        <h1 className="text-[clamp(40px,5.5vw,72px)] font-extrabold leading-[1.08] tracking-[-0.03em] max-w-[920px] mx-auto mb-6">
           {/* Same gradient treatment and step as the blue below, in red — so the
               two halves read as one device. The whole clause carries it, so the
               ramp runs the length of the sentence rather than restarting on two
@@ -32,6 +30,10 @@ export default function Hero() {
           <span className="bg-gradient-to-br from-[var(--red-from)] to-[var(--red-to)] bg-clip-text text-transparent">
             Cut the Red Tape.
           </span>{" "}
+          {/* Keep the two clauses on separate lines on wider screens (DM Sans is
+              narrow enough that "Deliver" would otherwise join the first line).
+              The 920px max width fits the second clause at the 72px top size (~871px). */}
+          <br className="hidden sm:block" />
           <span className="bg-gradient-to-br from-[var(--grad-from)] to-[var(--grad-to)] bg-clip-text text-transparent">
             Deliver Care Without Delays.
           </span>
@@ -47,7 +49,7 @@ export default function Hero() {
       <Reveal immediate delay={0.36} className="flex items-center justify-center gap-4 flex-wrap">
         <Link href="#contact"
           className="text-white text-[15px] font-semibold px-8 py-3.5 rounded-[9px] transition-all hover:-translate-y-0.5"
-          style={{ background: "var(--blue)", boxShadow: "0 0 32px rgba(59,130,246,0.35)" }}>
+          style={{ background: "var(--blue)", boxShadow: "0 0 32px rgb(var(--accent-rgb)/calc(0.35*var(--accent-a)))" }}>
           Get Started Today
         </Link>
         <Link href="#how"

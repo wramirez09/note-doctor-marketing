@@ -9,20 +9,16 @@ export default function ApiCallout() {
   return (
     <section className="px-6 py-14">
       <div
-        className="relative max-w-[1100px] mx-auto rounded-2xl border overflow-hidden grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-11 items-center px-8 py-11 sm:px-12"
-        style={{ background: "linear-gradient(160deg, #131d35 0%, #0f1522 100%)", borderColor: "rgba(59,130,246,0.25)" }}
+        className="midnight mono-panel relative max-w-[1100px] mx-auto rounded-2xl border overflow-hidden grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-11 items-center px-8 py-11 sm:px-12"
+        style={{ background: "var(--cta-panel-bg)", borderColor: "rgb(var(--accent-rgb)/calc(0.25*var(--accent-a)))" }}
       >
         <div
           className="pointer-events-none absolute -top-32 -left-16 w-[600px] h-[400px]"
-          style={{ background: "radial-gradient(ellipse at 50% 50%, rgba(59,130,246,0.2) 0%, transparent 70%)" }}
+          style={{ background: "radial-gradient(ellipse at 50% 50%, rgb(var(--accent-rgb)/calc(0.2*var(--accent-a))) 0%, transparent 70%)" }}
         />
 
         <div className="relative">
-          <div
-            className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[.12em] uppercase rounded-full px-4 py-1.5 border"
-            style={{ color: "var(--blue-mid)", background: "var(--blue-dim)", borderColor: "rgba(59,130,246,0.2)" }}
-          >
-            <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--blue)", boxShadow: "0 0 6px var(--blue)" }} />
+          <div className="text-[12px] font-semibold tracking-[.12em] uppercase" style={{ color: "var(--blue-mid)" }}>
             New · Public beta
           </div>
 
@@ -40,8 +36,8 @@ export default function ApiCallout() {
               href={API_KEYS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center h-[46px] px-[22px] rounded-[9px] text-[15px] font-semibold text-white no-underline border border-transparent transition-all hover:-translate-y-0.5"
-              style={{ background: "var(--blue)", boxShadow: "0 0 32px rgba(59,130,246,0.35)" }}
+              className="inline-flex items-center justify-center h-[46px] px-[22px] rounded-[9px] text-[15px] font-semibold no-underline border border-transparent transition-all hover:-translate-y-0.5"
+              style={{ background: "var(--btn-primary-bg, var(--blue))", color: "var(--btn-primary-fg, #fff)", boxShadow: "0 0 32px rgb(var(--accent-rgb)/calc(0.35*var(--accent-a)))" }}
             >
               Get an API key
             </a>

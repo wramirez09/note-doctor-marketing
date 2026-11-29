@@ -32,7 +32,7 @@ function Button({
     "inline-flex items-center justify-center gap-2 h-[46px] px-[22px] rounded-[9px] text-[15px] font-semibold no-underline border transition-all hover:-translate-y-0.5";
   const style =
     variant === "primary"
-      ? { background: "var(--blue)", color: "#fff", borderColor: "transparent", boxShadow: "0 0 32px rgba(59,130,246,0.35)" }
+      ? { background: "var(--btn-primary-bg, var(--blue))", color: "var(--btn-primary-fg, #fff)", borderColor: "transparent", boxShadow: "0 0 32px rgb(var(--accent-rgb)/calc(0.35*var(--accent-a)))" }
       : { background: "var(--surface)", color: "var(--text)", borderColor: "var(--border)" };
 
   return href.startsWith("http") ? (
@@ -180,7 +180,7 @@ export default function McpGuidePage() {
       <section className="relative px-6 pt-28 pb-14 overflow-hidden">
         <div
           className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-[900px] h-[440px]"
-          style={{ background: "radial-gradient(ellipse at 50% 30%, rgba(59,130,246,0.16) 0%, transparent 70%)" }}
+          style={{ background: "radial-gradient(ellipse at 50% 30%, rgb(var(--accent-rgb)/calc(0.16*var(--accent-a))) 0%, transparent 70%)" }}
         />
         <div className="relative max-w-[820px] mx-auto">
           <Reveal immediate>
@@ -299,7 +299,7 @@ claude mcp add --transport http <span style={{ color: C.k }}>notedoctor</span> \
 
           <div
             className="flex gap-3 items-start rounded-lg border px-4 py-3.5 my-5 text-[13.5px] leading-[1.6]"
-            style={{ background: "var(--blue-dim)", borderColor: "rgba(59,130,246,0.25)" }}
+            style={{ background: "var(--blue-dim)", borderColor: "rgb(var(--accent-rgb)/calc(0.25*var(--accent-a)))" }}
           >
             <span style={{ color: "var(--blue-mid)" }}>
               <CheckIcon />
@@ -437,12 +437,12 @@ claude mcp add --transport http <span style={{ color: C.k }}>notedoctor</span> \
 
           {/* CTA */}
           <Reveal
-            className="midnight relative rounded-3xl border text-center px-6 py-14 mt-16 overflow-hidden"
-            style={{ background: "linear-gradient(160deg, #131d35 0%, #0f1522 100%)", borderColor: "rgba(59,130,246,0.25)" }}
+            className="midnight mono-panel relative rounded-3xl border text-center px-6 py-14 mt-16 overflow-hidden"
+            style={{ background: "var(--cta-panel-bg)", borderColor: "rgb(var(--accent-rgb)/calc(0.25*var(--accent-a)))" }}
           >
             <div
               className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[360px]"
-              style={{ background: "radial-gradient(ellipse at 50% 50%, rgba(59,130,246,0.2) 0%, transparent 70%)" }}
+              style={{ background: "radial-gradient(ellipse at 50% 50%, rgb(var(--accent-rgb)/calc(0.2*var(--accent-a))) 0%, transparent 70%)" }}
             />
             <div className="relative">
               <h2 className="text-[clamp(24px,3.2vw,32px)] font-bold tracking-[-0.028em] mb-3">
