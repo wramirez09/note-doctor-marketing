@@ -1,62 +1,21 @@
+import { pageMetadata } from "@/config/seo";
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import Contact from "@/components/Contact";
-import { Metadata } from "next";
-import { NewsletterSignUp } from "../../../components/NewsletterSignUp/index";
-import { StructuredData } from "@/components/StructuredData";
 
-export const metadata: Metadata = {
-  title:
-    "Contact NoteDoctor.AI | Get in Touch for Support & Partnerships",
+export const metadata = pageMetadata({
+  title: "Contact NoteDoctor.AI | Sales, Support & Partnerships",
   description:
-    "Reach out to the NoteDoctor.AI team for support, media inquiries, or partnership opportunities. We’re here to help you explore AI-driven health insights.",
-  openGraph: {
-    type: "website",
-    url: "https://NoteDoctor.AI/contact",
-    title:
-      "Contact NoteDoctor.AI | Get in Touch for Support & Partnerships",
-    description:
-      "Reach out to the NoteDoctor.AI team for support, media inquiries, or partnership opportunities. We’re here to help you explore AI-driven health insights.",
-    images: [
-      {
-        url: "https://NoteDoctor.AI/opengraph-image.jpg",
-        width: 1200,
-        height: 630,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title:
-      "Contact NoteDoctor.AI | Get in Touch for Support & Partnerships",
-    description:
-      "Reach out to the NoteDoctor.AI team for support, media inquiries, or partnership opportunities. We’re here to help you explore AI-driven health insights.",
-    images: ["https://NoteDoctor.AI/opengraph-image.jpg"],
-  },
-};
+    "Talk to the NoteDoctor.AI team about prior authorization screening for your practice or health system, support, or partnerships.",
+  path: "/contact/",
+});
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "contact page",
-  headline: metadata.title,
-  description: metadata.description,
-  author: [
-    {
-      "@type": "Person",
-      name: "Mitesh Patel",
-    },
-  ],
-  datePublished: "2022-09-14T09:00:00.000Z",
-};
 const ContactPage = () => {
   return (
-    <>
-      <StructuredData data={structuredData} />
-      <div style={{ backgroundColor: "var(--bg2)" }}>
-        <Breadcrumb pageName="Contact Page" />
+    <div style={{ backgroundColor: "var(--bg2)" }}>
+      <Breadcrumb pageName="Contact Page" />
 
-        <Contact showNewsLetterSignUp={false} />
-      </div>
-    </>
+      <Contact showNewsLetterSignUp={false} />
+    </div>
   );
 };
 

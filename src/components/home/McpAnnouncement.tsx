@@ -17,10 +17,9 @@ export default function McpAnnouncement() {
       <div className="relative max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-14 items-center">
         <Reveal>
           <div
-            className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[.12em] uppercase rounded-full px-4 py-1.5 border"
-            style={{ color: "var(--blue-mid)", background: "var(--blue-dim)", borderColor: "rgba(59,130,246,0.2)" }}
+            className="inline-block text-[12px] font-semibold tracking-[.12em] uppercase underline decoration-2 underline-offset-[6px]"
+            style={{ color: "var(--blue-mid)", textDecorationColor: "rgba(59,130,246,0.45)" }}
           >
-            <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--blue)", boxShadow: "0 0 6px var(--blue)" }} />
             Model Context Protocol
           </div>
 
@@ -79,7 +78,7 @@ export default function McpAnnouncement() {
 <span style={{ color: "#64748b" }}># Connect once — remote server, nothing to install</span>{"\n"}
 claude mcp add --transport http <span style={{ color: "var(--blue-mid)" }}>notedoctor</span> \{"\n"}
 {"  "}{MCP_ENDPOINT_URL} \{"\n"}
-{"  "}--header <span style={{ color: "#4ade80" }}>&quot;Authorization: Bearer $ND_API_KEY&quot;</span>{"\n\n"}
+{"  "}--header <span style={{ color: "#4ade80" }}>&quot;Authorization: Bearer $NOTEDOCTOR_API_KEY&quot;</span>{"\n\n"}
 <span style={{ color: "rgba(240,244,255,0.45)" }}>&gt;</span> Does BCBS TX require prior auth for a lumbar MRI{"\n"}
 {"  "}after 6 weeks of failed conservative therapy?{"\n\n"}
 <span style={{ color: "#64748b" }}># =&gt; determination · criteria · codes · documentation</span>

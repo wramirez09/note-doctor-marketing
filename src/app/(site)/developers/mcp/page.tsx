@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import Link from "next/link";
 import { API_KEYS_URL, DEVELOPERS_URL, MCP_ENDPOINT_URL } from "@/config/apiLaunch";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 
-export const metadata: Metadata = {
-  title: "NoteDoctor.AI | Leveraging the MCP Server",
+export const metadata = pageMetadata({
+  title: "Prior Auth MCP Server for Claude & Cursor | NoteDoctor.AI",
   description:
-    "Connect Claude Code, Claude Desktop, Cursor or any MCP client to NoteDoctor.AI's coverage research and prior authorization screening. What the tools do, when to reach for each, and what to send.",
-};
+    "Connect Claude Code, Claude Desktop, Cursor or any MCP client to NoteDoctor.AI coverage research and prior authorization screening.",
+  path: "/developers/mcp/",
+});
 
 /* ── Primitives, matching /developers ─────────────────────────────────────── */
 
@@ -276,7 +277,7 @@ export default function McpGuidePage() {
 <span style={{ color: C.c }}># One command, then it is available in every session</span>{"\n"}
 claude mcp add --transport http <span style={{ color: C.k }}>notedoctor</span> \{"\n"}
 {"  "}{MCP_ENDPOINT_URL} \{"\n"}
-{"  "}--header <span style={{ color: C.s }}>&quot;Authorization: Bearer $ND_API_KEY&quot;</span>
+{"  "}--header <span style={{ color: C.s }}>&quot;Authorization: Bearer $NOTEDOCTOR_API_KEY&quot;</span>
           </Code>
 
           <P>
@@ -409,8 +410,8 @@ claude mcp add --transport http <span style={{ color: C.k }}>notedoctor</span> \
             same monthly total — so <Mono>usage</Mono> reports MCP and REST consumption together.
           </P>
           <P>
-            Test keys behave identically against the sandbox. Build and explore on a test key, then swap the header when
-            you want live results.
+            Test keys behave identically to live keys. The environment is a label, so you can tell test and live
+            traffic apart in <Mono>usage</Mono>.
           </P>
 
           {/* ── 07 ── */}
@@ -429,10 +430,9 @@ claude mcp add --transport http <span style={{ color: C.k }}>notedoctor</span> \
             </span>
           </div>
           <P>
-            This is stricter than the REST API for a structural reason. A REST call goes from your server to ours, both
-            covered by your BAA. An MCP tool call passes through your MCP client and into a third party&apos;s model
-            context on the way — and that hop is outside our agreement with you. Coverage determinations do not need
-            identifiers to be correct, so leave them out.
+            Coverage determinations do not need identifiers to be correct, so leave them out of every request, REST or
+            MCP. NoteDoctor.AI is not a HIPAA business associate and does not sign BAAs. An MCP tool call also passes
+            through your MCP client and into a third party&apos;s model context on the way.
           </P>
 
           {/* CTA */}

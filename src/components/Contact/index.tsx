@@ -74,9 +74,9 @@ const Contact: React.FC<{ showNewsLetterSignUp?: boolean }> = ({
                 data-wow-delay=".15s
               "
               >
-                <h2 className="mb-3 text-2xl font-bold text-black dark:text-white sm:text-3xl lg:text-2xl xl:text-3xl">
+                <h1 className="mb-3 text-2xl font-bold text-black dark:text-white sm:text-3xl lg:text-2xl xl:text-3xl">
                   Let’s Start a Conversation!
-                </h2>
+                </h1>
                 <p className="mb-12 text-base font-medium text-body-color">
                   We’d love to hear from you! Whether you have questions about
                   our services, need assistance with a project, or want to

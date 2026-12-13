@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 
 const CalendarTimeIcon = () => (
@@ -38,7 +39,7 @@ const ClockExclamationIcon = () => (
 const challenges = [
   { icon: CalendarTimeIcon, title: "A Heavy Weekly Burden", body: "Average 39 prior auths per week, consuming 13 hours of physician time — hours that should be spent with patients.", source: { text: "AMA Prior Authorization Physician Survey", href: "https://www.ama-assn.org/system/files/prior-authorization-survey.pdf" } },
   { icon: UsersGroupIcon, title: "Staff Dedicated Just to Paperwork", body: "40% of practices employ staff solely for prior authorization — an operational cost that grows year over year." },
-  { icon: FlameIcon, title: "Fueling Physician Burnout", body: "89% of physicians say prior auth drives burnout. The mental load of administrative overhead is unsustainable." },
+  { icon: FlameIcon, title: "Fueling Physician Burnout", body: "94% of physicians say prior auth contributes to burnout. The mental load of administrative overhead is unsustainable." },
   { icon: ClockExclamationIcon, title: "Delays in Patient Care", body: "Physician and staff spend 13 hours per week completing PAs — time that compounds into weeks of patient wait time." },
 ];
 
@@ -55,11 +56,13 @@ const metrics = [
   { num: "$0.02", label: "per AI screening call", sub: "Less than the cost of a stamp. Starts at $25/mo flat." },
 ];
 
-export default function Physicians() {
+/** `tabs` is the For You role switcher, shown at the top of this section. */
+export default function Physicians({ tabs }: { tabs?: ReactNode }) {
   return (
     <>
       <section className="py-20 px-6 bg-canvas-alt">
         <div className="max-w-[1100px] mx-auto">
+          {tabs && <div className="mb-12">{tabs}</div>}
           <Reveal>
             <p className="text-xs font-semibold tracking-[.12em] uppercase text-accent mb-3.5">Challenges Physicians Face</p>
             <h2 className="text-[clamp(26px,3vw,42px)] font-extrabold tracking-[-0.025em] leading-[1.12] mb-3">Less Paperwork.<br />More Patient Care.</h2>

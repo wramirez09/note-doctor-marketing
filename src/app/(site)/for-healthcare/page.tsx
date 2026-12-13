@@ -1,68 +1,23 @@
-import Breadcrumb from "@/components/Common/Breadcrumb";
-import HowItWorksSection from "@/components/HowItWorksSection";
-import { StructuredData } from "@/components/StructuredData";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-import { Metadata } from "next";
-
+// This page was folded into /for-you's tabs. public/_redirects asks Cloudflare
+// for a 301, but that rule isn't applied on every deploy, so the exported page
+// also redirects with an instant meta refresh (React hoists it into <head>).
+// That works without JavaScript, on any host. Next's redirect() doesn't: in a
+// static export it only redirects from the client-side JavaScript payload.
 export const metadata: Metadata = {
-  title:
-    "AI Clinical Insights for Physicians | NoteDoctor.AI for Physicians",
-  description:
-    "Empower your practice with NoteDoctor.AI: analyze patient records, discover relevant clinical trials, streamline diagnosis support, and enhance evidence-based care. Trusted, secure, practitioner-focused.",
-  openGraph: {
-    type: "website",
-    url: "https://NoteDoctor.AI/for-healthcare",
-    title:
-      "AI Clinical Insights for Physicians | NoteDoctor.AI for Physicians",
-    description:
-      "Empower your practice with NoteDoctor.AI: analyze patient records, discover relevant clinical trials, streamline diagnosis support, and enhance evidence-based care. Trusted, secure, practitioner-focused.",
-    images: [
-      {
-        url: "https://NoteDoctor.AI/opengraph-image.jpg",
-        width: 1200,
-        height: 630,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title:
-      "How NoteDoctor.AI Works | AI-Driven Medical Coding for Healthcare Efficiency",
-    description:
-      "Discover how NoteDoctor.AI's advanced AI technology revolutionizes medical coding. Learn how our solutions drive efficiency, accuracy, and profitability for healthcare organizations globally.",
-    images: ["https://NoteDoctor.AI/opengraph-image.jpg"],
-  },
+  alternates: { canonical: "/for-you/" },
+  robots: { index: false, follow: true },
 };
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "how it works page",
-  headline: metadata.title,
-  description: metadata.description,
-  author: [
-    {
-      "@type": "Person",
-      name: "Mitesh Patel",
-    },
-  ],
-  datePublished: "2022-09-14T09:00:00.000Z",
-};
-const HowItWorks = () => {
+export default function Page() {
   return (
-    <>
-      <StructuredData data={structuredData} />
-      <section className="container relative z-20 overflow-hidden bg-white pb-8 dark:bg-dark lg:pb-[50px]">
-        <div className="container md:px-12 mb-[60px]">
-          <Breadcrumb pageName="For Healthcare" />
-          <HowItWorksSection
-            headline="The Bigger Picture: "
-            subHeadline="Why This Matters"
-            desc=" Insurers claim success by cutting costs, but often at the expense of care. A 2023 investigation revealed AI-driven instant claim rejections — more than 300,000 denials in two months — without patient files ever being reviewed.This isn’t efficiency. This is harm disguised as savings."
-          />
-        </div>
-      </section>
-    </>
+    <main className="px-6 py-32 text-center">
+      <meta httpEquiv="refresh" content="0;url=/for-you/" />
+      <p>
+        This page has moved to <Link href="/for-you/">For You</Link>.
+      </p>
+    </main>
   );
-};
-
-export default HowItWorks;
+}

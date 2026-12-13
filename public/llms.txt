@@ -1,0 +1,50 @@
+# NoteDoctor.AI
+
+> AI prior authorization screening for physicians, practice staff and health
+> systems. NoteDoctor.AI checks a case against Medicare and commercial payer
+> requirements before it is submitted, flags denial risk, and lists the
+> clinical documentation that is missing.
+
+## What it does
+- Prior authorization screening against Medicare coverage policy (NCDs, LCDs and LCAs) and commercial payer guidelines
+- Denial risk flagging before submission
+- Clinical documentation gap detection
+- PDF export of screening results
+- A REST API and an MCP server, so the same screening runs from an EHR, internal tools, or an AI assistant
+
+## Who it is for
+- Physicians and practice staff who prepare prior authorization requests
+- Health systems that want screening built into their own workflows
+- Developers building on the API or connecting an MCP client
+
+## Pricing (USD)
+- Pro: $25 a month, plus $0.02 per AI screening call. Includes API and MCP access. Cancel anytime.
+- Enterprise: everything in Pro, with higher rate limits and usage caps for high-volume teams. Contact sales.
+- Details: https://notedoctor.ai/pricing/
+
+## Patient data
+- Coverage checks need clinical details (service, diagnosis, payer, history), not patient identifiers.
+- NoteDoctor.AI is not a HIPAA business associate and does not sign Business Associate Agreements. Do not send patient names, dates of birth, member IDs or other identifiers.
+
+## API
+- REST over HTTPS. Base URL: https://app.notedoctor.ai/api/v1
+- Reference: https://app.notedoctor.ai/api/v1/docs
+- Endpoints: POST /api/v1/agents (structured determination), POST /api/v1/chat (markdown answer), GET /api/v1/me, GET /api/v1/usage
+- Scoped API keys (agents, chat). Each key is a live or test key; both are handled identically.
+- Public beta, open to existing NoteDoctor.AI organizations.
+- Overview: https://notedoctor.ai/developers/
+
+## MCP server
+- Endpoint: https://app.notedoctor.ai/api/mcp
+- Works with Claude Code, Claude Desktop, Cursor and other MCP clients.
+- Send clinical details only (service, diagnosis, payer, history). Do not send patient names, dates of birth, member IDs or other identifiers.
+- Setup guide: https://notedoctor.ai/developers/mcp/
+
+## Key pages
+- Home: https://notedoctor.ai/
+- For physicians and health systems: https://notedoctor.ai/for-you/
+- Pricing: https://notedoctor.ai/pricing/
+- Developers: https://notedoctor.ai/developers/
+- MCP setup: https://notedoctor.ai/developers/mcp/
+- Contact: https://notedoctor.ai/contact/
+- Sign up: https://app.notedoctor.ai/auth/sign-up

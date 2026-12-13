@@ -3,62 +3,7 @@
 import { useState } from "react";
 import React from "react";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
-
-const faqs: { q: string; a: React.ReactNode }[] = [
-  {
-    q: "What is prior authorization?",
-    a: "Prior authorization is a review process used by health plans and insurance companies to determine whether a requested medical service, procedure, or medication is medically necessary and appropriate based on established clinical guidelines.",
-  },
-  {
-    q: "How is medical necessity determined?",
-    a: "Medical necessity is determined using evidence-based clinical guidelines and standards of care. These guidelines help ensure that treatments are safe, effective, and appropriate for a patient's condition.",
-  },
-  {
-    q: "Which medical necessity guidelines do insurance companies use?",
-    a: (
-      <>
-        Insurance plans may use one or more of the following guideline sources:
-        <ul className="list-disc pl-5 mt-2 space-y-1">
-          <li><strong>Medicare guidelines</strong>, including National Coverage Determinations (NCDs), Local Coverage Determinations (LCDs), and Medicare policies.</li>
-          <li><strong>Internal health plan or insurance company policies</strong></li>
-          <li><strong>Third-party clinical guidelines</strong> from MCG, Evolent, Carelon, EviCore, InterQual, and NCCN.</li>
-        </ul>
-      </>
-    ),
-  },
-  {
-    q: "How do insurance plans decide which guideline to use?",
-    a: (
-      <>
-        Insurance companies follow a guideline hierarchy that varies by plan type.
-        <br /><br />
-        <strong>Medicare and Medicare Advantage plans</strong> typically use: NCDs → LCDs → Medicare policies → Internal policies → Third-party guidelines → Professional society guidelines.
-        <br /><br />
-        <strong>Commercial insurance plans</strong> typically use: Internal policies → Third-party guidelines → Professional society guidelines.
-      </>
-    ),
-  },
-  {
-    q: "How does out-of-network coverage affect prior authorization?",
-    a: (
-      <>
-        Health plans have <strong>in-network providers</strong> contracted with the insurance company. Members are encouraged to use these providers whenever possible.
-        <br /><br />
-        Out-of-network services are a common reason for <strong>prior authorization denials</strong>, especially for referrals — denials often occur when the requested provider is not contracted or considered out-of-network.
-      </>
-    ),
-  },
-  {
-    q: "How can providers access prior authorization guidelines?",
-    a: (
-      <>
-        Providers—including physicians, hospitals, clinics, and advanced practice providers (NPs and PAs)—can access guidelines through individual insurance or health plan websites.
-        <br /><br />
-        <strong>Common challenge:</strong> Guidelines are often published as large PDF documents, making them difficult to search, interpret, and apply efficiently in clinical workflows.
-      </>
-    ),
-  },
-];
+import { faqs } from "./faqs";
 
 export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0);

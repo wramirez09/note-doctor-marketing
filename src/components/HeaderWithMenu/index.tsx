@@ -12,7 +12,8 @@ import {
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { DEVELOPERS_URL, MCP_GUIDE_URL } from "@/config/apiLaunch";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 import classes from "./index.module.css";
@@ -56,7 +57,6 @@ export function HeaderWithMenu() {
   const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] =
     useDisclosure(false);
   const pathUrl = usePathname();
-  const router = useRouter();
 
   const isActiveLink = (path: string) => pathUrl === path;
   // Either developer page lights the parent up.
@@ -80,13 +80,10 @@ export function HeaderWithMenu() {
               className={`${classes.group} w-full`}
             >
               {/* Logo + brand name */}
-              <div
-                className="flex items-center gap-2 cursor-pointer py-4"
-                onClick={() => router.push("/")}
-              >
+              <Link href="/" className="flex items-center gap-2 cursor-pointer py-4">
                 <Image
                   src="/images/logo/nd_logo.svg"
-                  alt="logo"
+                  alt=""
                   width={35}
                   height={35}
                   className="header-logo"
@@ -94,7 +91,7 @@ export function HeaderWithMenu() {
                 <span className="text-sm font-semibold tracking-tight" style={{ color: "var(--text)" }}>
                   NoteDoctor.AI
                 </span>
-              </div>
+              </Link>
 
               {/* Centered nav links */}
               <Group
@@ -103,24 +100,26 @@ export function HeaderWithMenu() {
                 visibleFrom="lg"
                 className="absolute left-1/2 -translate-x-1/2"
               >
-                <div
+                {/* Real links, not click handlers: crawlers only follow an
+                    <a href>, and these are the only links to /for-you. */}
+                <Link
+                  href="/"
                   className={`${classes.link} ${isActiveLink("/") ? classes.activeLink : ""}`}
-                  onClick={() => router.push("/")}
                 >
                   Home
-                </div>
-                <div
+                </Link>
+                <Link
+                  href="/for-you"
                   className={`${classes.link} ${isActiveLink("/for-you") ? classes.activeLink : ""}`}
-                  onClick={() => router.push("/for-you")}
                 >
                   For You
-                </div>
-                <div
+                </Link>
+                <Link
+                  href="/pricing"
                   className={`${classes.link} ${isActiveLink("/pricing") ? classes.activeLink : ""}`}
-                  onClick={() => router.push("/pricing")}
                 >
                   Pricing
-                </div>
+                </Link>
                 <Menu
                   trigger="click-hover"
                   openDelay={80}
@@ -149,7 +148,8 @@ export function HeaderWithMenu() {
                     {DEVELOPER_LINKS.map((item) => (
                       <Menu.Item
                         key={item.href}
-                        onClick={() => router.push(item.href)}
+                        component={Link}
+                        href={item.href}
                         styles={{
                           item: {
                             background: isActiveLink(item.href)
@@ -164,12 +164,9 @@ export function HeaderWithMenu() {
                     ))}
                   </Menu.Dropdown>
                 </Menu>
-                <div
-                  className={`${classes.link}`}
-                  onClick={() => router.push("/#contact")}
-                >
+                <Link href="/#contact" className={classes.link}>
                   Contact Us
-                </div>
+                </Link>
               </Group>
 
               {/* Right side */}
@@ -177,7 +174,7 @@ export function HeaderWithMenu() {
                 <div className="hidden lg:flex items-center gap-3">
                   <ThemeSwitcher />
                   <a
-                    href="https://app.NoteDoctor.AI/auth/login"
+                    href="https://app.notedoctor.ai/auth/login"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[13px] font-semibold px-6 py-1.5 rounded-[9px] transition-all hover:-translate-y-0.5 inline-block"
@@ -186,7 +183,7 @@ export function HeaderWithMenu() {
                     Login
                   </a>
                   <a
-                    href="https://app.NoteDoctor.AI/auth/sign-up"
+                    href="https://app.notedoctor.ai/auth/sign-up"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-white text-[13px] font-semibold px-6 py-1.5 rounded-[9px] transition-all hover:-translate-y-0.5 inline-block"
@@ -222,33 +219,27 @@ export function HeaderWithMenu() {
         <ScrollArea h={`calc(100vh - ${rem(80)})`} mx="-lg">
           <Divider my="lg" />
 
-          <div
+          <Link
+            href="/"
             className={`${classes.link} ${isActiveLink("/") ? classes.activeLink : ""}`}
-            onClick={() => {
-              router.push("/");
-              closeDrawer();
-            }}
+            onClick={closeDrawer}
           >
             Home
-          </div>
-          <div
+          </Link>
+          <Link
+            href="/for-you"
             className={`${classes.link} ${isActiveLink("/for-you") ? classes.activeLink : ""}`}
-            onClick={() => {
-              router.push("/for-you");
-              closeDrawer();
-            }}
+            onClick={closeDrawer}
           >
             For You
-          </div>
-          <div
+          </Link>
+          <Link
+            href="/pricing"
             className={`${classes.link} ${isActiveLink("/pricing") ? classes.activeLink : ""}`}
-            onClick={() => {
-              router.push("/pricing");
-              closeDrawer();
-            }}
+            onClick={closeDrawer}
           >
             Pricing
-          </div>
+          </Link>
           {/* No dropdown in the drawer: there is room to just show both, and a
               tap-to-expand would hide the MCP page behind an extra tap. */}
           <div
@@ -257,26 +248,18 @@ export function HeaderWithMenu() {
             Developers
           </div>
           {DEVELOPER_LINKS.map((item) => (
-            <div
+            <Link
               key={item.href}
+              href={item.href}
               className={`${classes.link} ${isActiveLink(item.href) ? classes.activeLink : ""} !pl-8 !py-2 !text-[13px]`}
-              onClick={() => {
-                router.push(item.href);
-                closeDrawer();
-              }}
+              onClick={closeDrawer}
             >
               {item.label}
-            </div>
+            </Link>
           ))}
-          <div
-            className={`${classes.link}`}
-            onClick={() => {
-              router.push("/#contact");
-              closeDrawer();
-            }}
-          >
+          <Link href="/#contact" className={classes.link} onClick={closeDrawer}>
             Contact Us
-          </div>
+          </Link>
 
           <Divider my="lg" />
 
@@ -286,7 +269,7 @@ export function HeaderWithMenu() {
 
           <Group justify="center" pb="xl" px="lg">
             <a
-              href="https://app.NoteDoctor.AI/auth/login"
+              href="https://app.notedoctor.ai/auth/login"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[15px] font-semibold px-8 py-3.5 rounded-[9px] transition-all hover:-translate-y-0.5 inline-block"
@@ -295,7 +278,7 @@ export function HeaderWithMenu() {
               Login
             </a>
             <a
-              href="https://app.NoteDoctor.AI/auth/sign-up"
+              href="https://app.notedoctor.ai/auth/sign-up"
               target="_blank"
               rel="noopener noreferrer"
               className="text-white text-[15px] font-semibold px-8 py-3.5 rounded-[9px] transition-all hover:-translate-y-0.5 inline-block"

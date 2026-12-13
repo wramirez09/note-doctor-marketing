@@ -1,34 +1,23 @@
 "use client";
 
 import ApiBanner from "@/components/ApiBanner";
-import PreLoader from "@/components/Common/PreLoader";
 import Footer from "@/components/home/Footer";
 import { HeaderWithMenu } from "@/components/HeaderWithMenu";
 import ScrollToTop from "@/components/ScrollToTop";
 import { createTheme, MantineProvider } from "@mantine/core";
-import { MotionConfig } from "framer-motion";
 import { ThemeProvider, useTheme } from "next-themes";
-import { useEffect, useState } from "react";
 
 export default function ClientLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [loading, setLoading] = useState<boolean>(true);
-
-  useEffect(() => {
-    setTimeout(() => setLoading(false), 1000);
-  }, []);
-
-  // ThemeProvider wraps the preloader too, so its blocking script sets the
-  // theme class before first paint instead of after the loader finishes.
+  // No preloader: the page is in the exported HTML and shows as soon as it
+  // arrives. ThemeProvider's blocking script sets the theme class before first
+  // paint, so there's no flash of the wrong theme to cover up.
   return (
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
-      {/* "user" drops movement (keeps fades) when the OS asks for reduced motion. */}
-      <MotionConfig reducedMotion="user">
-        {loading ? <PreLoader /> : <Site>{children}</Site>}
-      </MotionConfig>
+      <Site>{children}</Site>
     </ThemeProvider>
   );
 }

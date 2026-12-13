@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import Link from "next/link";
 import { API_KEYS_URL, DOCS_URL, MCP_ENDPOINT_URL, MCP_GUIDE_URL } from "@/config/apiLaunch";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 
-export const metadata: Metadata = {
-  title: "NoteDoctor.AI | Developer Platform — Screening API",
+export const metadata = pageMetadata({
+  title: "Prior Authorization Screening API | NoteDoctor.AI",
   description:
-    "Send a case from your EHR or internal tools and get an authorization-readiness determination back over HTTPS, with scoped keys and a full sandbox. Connect Claude, Cursor or any MCP client to the same engine. Included with your NoteDoctor.AI plan.",
-};
+    "Send a case from your EHR or internal tools and get a structured prior authorization determination back over HTTPS. Scoped API keys and MCP access.",
+  path: "/developers/",
+});
 
 function CheckCircleIcon() {
   return (
@@ -80,22 +81,25 @@ function CodeSample() {
         ))}
       </div>
       <pre className="m-0 p-[18px] font-mono text-[12.7px] leading-[1.75] overflow-x-auto tracking-[-0.01em]" style={{ color: "var(--text)" }}>
-<span style={{ color: C.c }}># Screen a case for authorization readiness</span>{"\n"}
-curl https://api.notedoctor.ai/v1/<span style={{ color: C.k }}>agents</span>/runs \{"\n"}
-{"  "}-H <span style={{ color: C.s }}>&quot;Authorization: Bearer $ND_API_KEY&quot;</span> \{"\n"}
+<span style={{ color: C.c }}># Screen a case for prior authorization</span>{"\n"}
+{/* Mirrors the documented request and response at DOCS_URL (POST /api/v1/agents). Keep the two in step. */}
+curl https://app.notedoctor.ai/api/v1/<span style={{ color: C.k }}>agents</span> \{"\n"}
+{"  "}-H <span style={{ color: C.s }}>&quot;Authorization: Bearer $NOTEDOCTOR_API_KEY&quot;</span> \{"\n"}
 {"  "}-H <span style={{ color: C.s }}>&quot;Content-Type: application/json&quot;</span> \{"\n"}
 {"  "}-d <span style={{ color: C.s }}>{`'{
-    "payer": "bcbs_tx",
-    "procedure": "72148",
-    "note_id": "note_8f21c",
-    "policy_check": true
+    "messages": [{ "role": "user",
+      "content": "Is a knee MRI covered for Medicare?" }]
   }'`}</span>{"\n\n"}
-<span style={{ color: C.c }}># =&gt; 200 OK</span>{"\n"}
+<span style={{ color: C.c }}># =&gt; 200 OK (abridged)</span>{"\n"}
 <span style={{ color: C.p }}>{"{"}</span>{"\n"}
-{"  "}<span style={{ color: C.k }}>&quot;id&quot;</span><span style={{ color: C.p }}>:</span> <span style={{ color: C.s }}>&quot;run_1a9c02&quot;</span><span style={{ color: C.p }}>,</span>{"\n"}
-{"  "}<span style={{ color: C.k }}>&quot;status&quot;</span><span style={{ color: C.p }}>:</span> <span style={{ color: C.s }}>&quot;complete&quot;</span><span style={{ color: C.p }}>,</span>{"\n"}
-{"  "}<span style={{ color: C.k }}>&quot;readiness&quot;</span><span style={{ color: C.p }}>:</span> <span style={{ color: C.n }}>0.92</span><span style={{ color: C.p }}>,</span>{"\n"}
-{"  "}<span style={{ color: C.k }}>&quot;missing&quot;</span><span style={{ color: C.p }}>:</span> <span style={{ color: C.p }}>[</span><span style={{ color: C.s }}>&quot;conservative_therapy_duration&quot;</span><span style={{ color: C.p }}>]</span>{"\n"}
+{"  "}<span style={{ color: C.k }}>&quot;threadId&quot;</span><span style={{ color: C.p }}>:</span> <span style={{ color: C.s }}>&quot;b1d9f0c2-7e4a-…&quot;</span><span style={{ color: C.p }}>,</span>{"\n"}
+{"  "}<span style={{ color: C.k }}>&quot;messages&quot;</span><span style={{ color: C.p }}>: [ …, {"{"}</span>{"\n"}
+{"    "}<span style={{ color: C.k }}>&quot;role&quot;</span><span style={{ color: C.p }}>:</span> <span style={{ color: C.s }}>&quot;assistant&quot;</span><span style={{ color: C.p }}>,</span>{"\n"}
+{"    "}<span style={{ color: C.k }}>&quot;content&quot;</span><span style={{ color: C.p }}>: {"{"}</span>{"\n"}
+{"      "}<span style={{ color: C.k }}>&quot;priorAuthRequired&quot;</span><span style={{ color: C.p }}>:</span> <span style={{ color: C.s }}>&quot;CONDITIONAL&quot;</span><span style={{ color: C.p }}>,</span>{"\n"}
+{"      "}<span style={{ color: C.k }}>&quot;summary&quot;</span><span style={{ color: C.p }}>: {"{"}</span> <span style={{ color: C.k }}>&quot;determination&quot;</span><span style={{ color: C.p }}>:</span> <span style={{ color: C.s }}>&quot;more_info_needed&quot;</span> <span style={{ color: C.p }}>{"}"}</span>{"\n"}
+{"    "}<span style={{ color: C.p }}>{"}"}</span>{"\n"}
+{"  "}<span style={{ color: C.p }}>{"}"} ]</span>{"\n"}
 <span style={{ color: C.p }}>{"}"}</span>
       </pre>
     </div>
@@ -108,7 +112,7 @@ const apis = [
   {
     name: "Agents",
     scope: "agents",
-    body: "Kick off a screening run against a payer policy and poll for the determination, its rationale, and anything still missing from the note.",
+    body: "Run the coverage research agent over Medicare NCDs, LCDs and LCAs, commercial guidelines and the web. Get back a structured determination: criteria, codes, required documentation and what's missing.",
     icon: (
       <>
         <rect x="3" y="8" width="18" height="12" rx="3" />
@@ -118,20 +122,18 @@ const apis = [
       </>
     ),
     endpoints: [
-      { verb: "POST", endpoint: "/v1/agents/runs" },
-      { verb: "GET", endpoint: "/v1/agents/runs/:id" },
-      { verb: "GET", endpoint: "/v1/agents/runs/:id/events" },
+      { verb: "POST", endpoint: "/api/v1/agents" },
+      { verb: "GET", endpoint: "/api/v1/usage" },
     ],
   },
   {
     name: "Chat",
     scope: "chat",
-    body: "Ask questions over a case in natural language and stream answers back — grounded in the note, the payer policy, and the run's findings.",
+    body: "The same research, answered as readable markdown instead of typed fields. Take a single JSON reply, or add stream: true for a token stream.",
     icon: <path d="M21 12a8 8 0 0 1-8 8H8l-4 3v-5.5A8 8 0 0 1 13 4a8 8 0 0 1 8 8z" />,
     endpoints: [
-      { verb: "POST", endpoint: "/v1/chat/completions" },
-      { verb: "GET", endpoint: "/v1/chat/threads/:id" },
-      { verb: "POST", endpoint: "/v1/chat/threads" },
+      { verb: "POST", endpoint: "/api/v1/chat" },
+      { verb: "GET", endpoint: "/api/v1/me" },
     ],
   },
 ];
@@ -140,27 +142,27 @@ const steps = [
   {
     num: "01",
     title: "Issue a scoped key",
-    body: "Create a Live or Test key from your dashboard, pick its scopes, and copy the secret once.",
+    body: "Create a live or test key on your API Keys page, pick its scopes, and copy the secret. It's shown once.",
   },
   {
     num: "02",
     title: "Send a case",
-    body: "POST the note reference, payer, and procedure code. The run starts immediately.",
+    body: "POST the clinical question to /api/v1/agents: the service, diagnosis, payer and relevant history. No patient identifiers.",
   },
   {
     num: "03",
     title: "Act on the determination",
-    body: "Read the readiness score and the list of gaps, then route the case or fix the note before submission.",
+    body: "Read whether prior auth is required, which criteria are met, and what documentation is missing, then fix the note before you submit.",
   },
 ];
 
 const keyFeatures: React.ReactNode[] = [
-  "Separate Live and Test keys, never interchangeable",
+  "Live and test keys, each fixed to one environment at creation",
   <>
     Per-key scopes limited to <span className="font-mono">agents</span> and <span className="font-mono">chat</span>
   </>,
-  "Rotate with a 24-hour overlap — no downtime",
-  "Instant revoke, plus last-used tracking on every key",
+  "Revoke any key from your API Keys page",
+  "Idempotency keys make retries safe",
 ];
 
 const mockKeys = [
@@ -168,29 +170,29 @@ const mockKeys = [
     name: "Production EHR sync",
     env: "live" as const,
     meta: "Created Jan 12, 2026 by Dr. A. Reyes",
-    token: "nd_live_••••c71b",
+    token: "sk_live_••••c71b",
     scopes: ["agents", "chat"],
   },
   {
     name: "Billing worklist reader",
     env: "live" as const,
     meta: "Created Mar 3, 2026 by S. Okafor",
-    token: "nd_live_••••aa30",
+    token: "sk_live_••••aa30",
     scopes: ["chat"],
   },
   {
-    name: "Sandbox integration tests",
+    name: "Integration tests",
     env: "test" as const,
     meta: "Created Feb 1, 2026 by You",
-    token: "nd_test_••••9930",
+    token: "sk_test_••••9930",
     scopes: ["agents", "chat"],
   },
 ];
 
 const trust = [
   {
-    title: "HIPAA compliant",
-    body: "Covered by your existing BAA. Encrypted in transit and at rest, with no training on your data.",
+    title: "No identifiers needed",
+    body: "Coverage checks need clinical details, not who the patient is. NoteDoctor.AI is not a HIPAA business associate and does not sign BAAs, so leave names, dates of birth and member IDs out.",
     icon: <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" />,
   },
   {
@@ -256,7 +258,7 @@ const mcpHighlights: React.ReactNode[] = [
     <span className="font-mono">agents</span> / <span className="font-mono">chat</span> scopes
   </>,
   "A tool your key cannot use is never listed, so it can't be called and refused",
-  "Test keys work the same way, against the same sandbox",
+  "Test keys work exactly like live keys",
 ];
 
 function McpConnectSample() {
@@ -277,7 +279,7 @@ function McpConnectSample() {
 <span style={{ color: C.c }}># Add the server once — it is remote, so there is nothing to install</span>{"\n"}
 claude mcp add --transport http <span style={{ color: C.k }}>notedoctor</span> \{"\n"}
 {"  "}{MCP_ENDPOINT_URL} \{"\n"}
-{"  "}--header <span style={{ color: C.s }}>&quot;Authorization: Bearer $ND_API_KEY&quot;</span>{"\n\n"}
+{"  "}--header <span style={{ color: C.s }}>&quot;Authorization: Bearer $NOTEDOCTOR_API_KEY&quot;</span>{"\n\n"}
 <span style={{ color: C.c }}># Then just ask, in whatever client you connected</span>{"\n"}
 <span style={{ color: C.p }}>&gt;</span> Does BCBS TX require prior auth for a lumbar MRI{"\n"}
 {"  "}on a patient with 6 weeks of failed conservative therapy?{"\n\n"}
@@ -302,10 +304,9 @@ export default function DevelopersPage() {
         <div className="relative max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center">
           <Reveal immediate>
             <div
-              className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[.12em] uppercase rounded-full px-4 py-1.5 border"
-              style={{ color: "var(--blue-mid)", background: "var(--blue-dim)", borderColor: "rgba(59,130,246,0.2)" }}
+              className="inline-block text-[12px] font-semibold tracking-[.12em] uppercase underline decoration-2 underline-offset-[6px]"
+              style={{ color: "var(--blue-mid)", textDecorationColor: "rgba(59,130,246,0.45)" }}
             >
-              <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--blue)", boxShadow: "0 0 6px var(--blue)" }} />
               Public beta
             </div>
 
@@ -315,8 +316,8 @@ export default function DevelopersPage() {
             </h1>
 
             <p className="text-[17.5px] leading-[1.6] max-w-[60ch]" style={{ color: "var(--muted)" }}>
-              Send a case from your EHR or internal tools and get an authorization-readiness determination back — the same
-              engine our clinical users run, exposed over HTTPS with scoped keys and a full sandbox.
+              Send a case from your EHR or internal tools and get a structured prior authorization determination back — the
+              same research our clinical users run, over HTTPS with scoped API keys.
             </p>
 
             <div
@@ -518,8 +519,8 @@ export default function DevelopersPage() {
               <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
             </svg>
             <span>
-              Send clinical details only — no names, dates of birth or member IDs. A tool call travels into your MCP
-              client&apos;s model context, which is outside your BAA with us.
+              Send clinical details only — no names, dates of birth or member IDs. A tool call also travels into your
+              MCP client&apos;s model context on the way.
             </span>
           </Reveal>
         </div>
@@ -650,7 +651,7 @@ export default function DevelopersPage() {
             <p className="text-[12px] font-semibold tracking-[.12em] uppercase mb-3" style={{ color: "var(--blue-mid)" }}>
               Trust
             </p>
-            <h2 className="text-[clamp(26px,3vw,34px)] font-bold tracking-[-0.022em]">Built for PHI from the first request</h2>
+            <h2 className="text-[clamp(26px,3vw,34px)] font-bold tracking-[-0.022em]">Built to work without patient identifiers</h2>
           </Reveal>
 
           <RevealGroup className="grid grid-cols-1 md:grid-cols-3 gap-[18px] mt-8">
@@ -681,8 +682,8 @@ export default function DevelopersPage() {
               <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
             </svg>
             <span>
-              Build against the sandbox first. Test keys run simulated cases that never contain real PHI and never reach a
-              payer — same request and response shapes as Live.
+              Test keys run the same research as live keys, so treat test traffic like production: clinical details
+              only, never patient identifiers.
             </span>
           </Reveal>
         </div>
