@@ -35,10 +35,9 @@ export default function ApiAnnouncement() {
       <div className="relative max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-14 items-center">
         <Reveal>
           <div
-            className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[.12em] uppercase rounded-full px-4 py-1.5 border"
-            style={{ color: "var(--blue-mid)", background: "var(--blue-dim)", borderColor: "rgba(59,130,246,0.2)" }}
+            className="inline-block text-[12px] font-semibold tracking-[.12em] uppercase underline decoration-2 underline-offset-[6px]"
+            style={{ color: "var(--blue-mid)", textDecorationColor: "rgba(59,130,246,0.45)" }}
           >
-            <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--blue)", boxShadow: "0 0 6px var(--blue)" }} />
             New · Public beta
           </div>
 
@@ -48,8 +47,8 @@ export default function ApiAnnouncement() {
           </h2>
 
           <p className="text-[17px] leading-[1.6] max-w-[52ch]" style={{ color: "var(--muted)" }}>
-            Send a case from your EHR or internal tools and get an authorization-readiness determination back — the same
-            engine your team already uses, over HTTPS with scoped keys and a full sandbox.
+            Send a case from your EHR or internal tools and get a structured prior authorization determination back — the
+            same research your team already uses, over HTTPS with scoped API keys.
           </p>
 
           <div className="flex gap-2.5 items-start mt-5 text-[14px] leading-[1.55]">

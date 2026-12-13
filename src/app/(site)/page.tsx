@@ -1,26 +1,69 @@
-"use client";
+import { JsonLd } from "@/components/JsonLd";
+import { faqs } from "@/components/home/faqs";
+import { pageMetadata, SITE_NAME, SITE_URL } from "@/config/seo";
+import HomeContent from "./HomeContent";
 
-import ApiAnnouncement from "@/components/home/ApiAnnouncement";
-import McpAnnouncement from "@/components/home/McpAnnouncement";
-import Hero from "@/components/home/Hero";
-import Problem from "@/components/home/Problem";
-import DemoVideo from "@/components/home/DemoVideo";
-import HowItHelps from "@/components/home/HowItHelps";
-import FAQ from "@/components/home/FAQ";
-import Contact from "@/components/home/Contact";
+// A server file, so it can export metadata; the page itself stays a client
+// component in HomeContent.
+export const metadata = pageMetadata({
+  title: "NoteDoctor.AI | AI-Powered Prior Authorization Screening",
+  description:
+    "AI prior authorization screening for physicians and health systems: check Medicare and commercial payer requirements before you submit.",
+  path: "/",
+});
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/images/logo/nd_logo.svg`,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      applicationCategory: "BusinessApplication",
+      applicationSubCategory: "Prior authorization screening",
+      operatingSystem: "Web",
+      description:
+        "AI prior authorization screening: checks a request against Medicare NCDs and LCDs and commercial payer guidelines and returns what documentation the payer will expect.",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      // Matches the Pro plan on /pricing. Update both together.
+      offers: {
+        "@type": "Offer",
+        name: "NoteDoctor Pro",
+        price: "25.00",
+        priceCurrency: "USD",
+        url: `${SITE_URL}/pricing/`,
+      },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.text },
+      })),
+    },
+  ],
+};
 
 export default function HomePage() {
   return (
-    <main className="relative z-10">
-      <Hero />
-      {/* Swap for <ApiCallout /> (components/home/ApiCallout) for the compact card treatment. */}
-      <ApiAnnouncement />
-      <McpAnnouncement />
-      <Problem />
-      <DemoVideo cloudName="diyenxuol" publicId="Introvideo_tvoo2t" />
-      <HowItHelps />
-      <FAQ />
-      <Contact />
-    </main>
+    <>
+      <JsonLd data={structuredData} />
+      <HomeContent />
+    </>
   );
 }

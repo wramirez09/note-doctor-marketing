@@ -84,17 +84,9 @@ export default function DemoVideo({ publicId, cloudName }: DemoVideoProps) {
         <div className="relative max-w-[1100px] mx-auto text-center">
           <Reveal>
             <div
-              className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[.12em] uppercase rounded-full px-4 py-1.5 mb-6 border"
-              style={{
-                color: "var(--blue-mid)",
-                background: "var(--blue-dim)",
-                borderColor: "rgba(59,130,246,0.2)",
-              }}
+              className="inline-block text-[12px] font-semibold tracking-[.12em] uppercase underline decoration-2 underline-offset-[6px] mb-6"
+              style={{ color: "var(--blue-mid)", textDecorationColor: "rgba(59,130,246,0.45)" }}
             >
-              <span
-                className="w-1.5 h-1.5 rounded-full"
-                style={{ background: "var(--blue)", boxShadow: "0 0 6px var(--blue)" }}
-              />
               Product Demo
             </div>
           </Reveal>

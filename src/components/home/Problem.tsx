@@ -18,8 +18,8 @@ const cards = [
       </svg>
     ),
     title: "Denials That Don't Hold Up",
-    body: "More than 80% of denials from 2019–2023 were later overturned on appeal — showing denials often result from missing documentation, not medical necessity.",
-    stat: "80% overturned on appeal",
+    body: "More than 80% of appealed denials from 2019–2023 were overturned — a sign that denials often come down to missing documentation, not medical necessity.",
+    stat: "80% of appeals overturned",
   },
   {
     icon: (
@@ -30,7 +30,7 @@ const cards = [
     ),
     title: "Patients Left Waiting",
     body: "Physicians and patients still endure weeks of delays, excessive appeals, and denied treatments.",
-    stat: "#1 cause of physician burnout",
+    stat: "94% say it adds to burnout",
   },
 ];
 
@@ -68,10 +68,15 @@ export default function Problem() {
         </Reveal>
 
         <p className="text-[12px] mt-9 leading-relaxed" style={{ color: "var(--faint)" }}>
-          Source:{" "}
+          Sources:{" "}
           <a href="https://www.kff.org/medicare/issue-brief/nearly-50-million-prior-authorization-requests-were-sent-to-medicare-advantage-insurers-in-2023/"
             target="_blank" rel="noopener noreferrer" style={{ color: "var(--muted)" }}>
             KFF — Medicare Advantage Prior Authorization, 2023
+          </a>
+          {" · "}
+          <a href="https://www.ama-assn.org/press-center/ama-press-releases/ama-survey-prior-authorization-reform-pledge-falls-short-physicians"
+            target="_blank" rel="noopener noreferrer" style={{ color: "var(--muted)" }}>
+            AMA Prior Authorization Physician Survey, 2025
           </a>
         </p>
       </div>

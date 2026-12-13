@@ -9,10 +9,10 @@ export default function Footer() {
       <span>© 2026 NoteDoctor.AI — All rights reserved.</span>
       <div className="flex gap-6">
         {[
-          { label: "Privacy", href: "https://app.NoteDoctor.AI/legal/privacy-policy", external: true },
-          { label: "Terms", href: "https://app.NoteDoctor.AI/legal/terms-of-service", external: true },
+          { label: "Privacy", href: "https://app.notedoctor.ai/legal/privacy-policy", external: true },
+          { label: "Terms", href: "https://app.notedoctor.ai/legal/terms-of-service", external: true },
           { label: "Pricing", href: "/pricing" },
-          { label: "Contact", href: "#contact" },
+          { label: "Contact", href: "/contact" },
         ].map(({ label, href, external }) => (
           <Link
             key={label}

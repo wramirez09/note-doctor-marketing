@@ -6,7 +6,6 @@ import "react-toastify/dist/ReactToastify.css";
 import { Reveal } from "@/components/motion/Reveal";
 
 const trustPoints = [
-  "HIPAA-compliant",
   "No long-term commitment required",
   "Up and running in under a day",
   "Dedicated onboarding support",
