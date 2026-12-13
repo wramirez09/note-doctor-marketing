@@ -16,6 +16,30 @@ const TABS = [
 export default function ForYouContent() {
   const [active, setActive] = useState("healthcare");
 
+  const tabs = (
+    <div
+      role="tablist"
+      aria-label="Choose your role"
+      className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl border border-ink/[0.07] bg-surface"
+    >
+      {TABS.map((t) => (
+        <button
+          key={t.id}
+          type="button"
+          role="tab"
+          aria-selected={active === t.id}
+          onClick={() => setActive(t.id)}
+          className={`px-6 py-2.5 rounded-[9px] text-sm font-medium transition-all cursor-pointer border-none font-sans
+            ${active === t.id
+              ? "bg-blue-500 text-white font-semibold shadow-[0_4px_20px_rgba(59,130,246,0.3)]"
+              : "bg-transparent text-[var(--muted)] hover:text-ink"}`}
+        >
+          {t.label}
+        </button>
+      ))}
+    </div>
+  );
+
   return (
     <main className="relative z-10">
       <section className="relative text-center px-6 pt-24 pb-12 overflow-hidden">
@@ -37,32 +61,16 @@ export default function ForYouContent() {
         </Reveal>
 
         <Reveal immediate delay={0.24}>
-          <p className="text-[17px] leading-[1.7] max-w-[540px] mx-auto mb-12 text-[var(--muted)]">
+          <p className="text-[17px] leading-[1.7] max-w-[540px] mx-auto text-[var(--muted)]">
             Whether you&apos;re a physician, practice administrator, or health system leader — NoteDoctor.AI eliminates prior authorization friction for everyone.
           </p>
         </Reveal>
-
-        <Reveal immediate delay={0.36}>
-          <div className="inline-flex items-center gap-1.5 p-1.5 rounded-2xl border border-ink/[0.07] bg-surface mx-auto">
-            {TABS.map((t) => (
-              <button
-                key={t.id}
-                onClick={() => setActive(t.id)}
-                className={`px-6 py-2.5 rounded-[9px] text-sm font-medium transition-all cursor-pointer border-none font-sans
-                  ${active === t.id
-                    ? "bg-blue-500 text-white font-semibold shadow-[0_4px_20px_rgba(59,130,246,0.3)]"
-                    : "bg-transparent text-[var(--muted)] hover:text-ink"}`}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
-        </Reveal>
       </section>
 
-      {active === "healthcare" && <Problem />}
-      {active === "physicians" && <Physicians />}
-      {active === "systems" && <HealthSystems />}
+      {/* The role switcher sits at the top of the section it switches. */}
+      {active === "healthcare" && <Problem tabs={tabs} />}
+      {active === "physicians" && <Physicians tabs={tabs} />}
+      {active === "systems" && <HealthSystems tabs={tabs} />}
 
       <Contact />
     </main>

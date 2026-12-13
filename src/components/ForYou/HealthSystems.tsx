@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 
 const HourglassIcon = () => (
@@ -72,11 +73,13 @@ const benefits = [
   { icon: ShieldIcon, title: "Protecting Providers", body: "Reduce burnout and boost retention — balanced efficiency that achieves meaningful savings without harming patients or overburdening physicians." },
 ];
 
-export default function HealthSystems() {
+/** `tabs` is the For You role switcher, shown at the top of this section. */
+export default function HealthSystems({ tabs }: { tabs?: ReactNode }) {
   return (
     <>
       <section className="py-20 px-6 bg-canvas-alt">
         <div className="max-w-[1100px] mx-auto">
+          {tabs && <div className="mb-12">{tabs}</div>}
           <Reveal>
             <p className="text-xs font-semibold tracking-[.12em] uppercase text-accent mb-3.5">The Problem for Health Systems</p>
             <h2 className="text-[clamp(26px,3vw,42px)] font-extrabold tracking-[-0.025em] leading-[1.12] mb-3">Prior Auth Is Costing<br />Your System — Every Day</h2>
