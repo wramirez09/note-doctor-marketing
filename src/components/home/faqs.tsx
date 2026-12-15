@@ -8,6 +8,22 @@ import React from "react";
  * Not a client module, so the server page can read it for the JSON-LD.
  */
 export const faqs: { q: string; a: React.ReactNode; text: string }[] = [
+  // Buyer questions first (homepage redesign). Keep the price in step with /pricing.
+  {
+    q: "What do I need to enter?",
+    a: "The clinical details: the service or CPT code, the diagnosis, the payer and plan, and what's already been tried. Leave out names, dates of birth and member IDs — the screening doesn't need them.",
+    text: "The clinical details: the service or CPT code, the diagnosis, the payer and plan, and what's already been tried. Leave out names, dates of birth and member IDs — the screening doesn't need them.",
+  },
+  {
+    q: "Which payers and policies does it check?",
+    a: "Medicare coverage — National Coverage Determinations, Local Coverage Determinations and Local Coverage Articles — and commercial payers' published medical policies.",
+    text: "Medicare coverage — National Coverage Determinations, Local Coverage Determinations and Local Coverage Articles — and commercial payers' published medical policies.",
+  },
+  {
+    q: "How much does it cost?",
+    a: "NoteDoctor Pro is $25 a month, with API and MCP access included. Health systems and high-volume groups can ask about Enterprise plans. Cancel anytime.",
+    text: "NoteDoctor Pro is $25 a month, with API and MCP access included. Health systems and high-volume groups can ask about Enterprise plans. Cancel anytime.",
+  },
   {
     q: "What is prior authorization?",
     a: "Prior authorization is a review process used by health plans and insurance companies to determine whether a requested medical service, procedure, or medication is medically necessary and appropriate based on established clinical guidelines.",

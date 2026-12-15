@@ -1,29 +1,33 @@
 "use client";
 
-import ApiAnnouncement from "@/components/home/ApiAnnouncement";
-import McpAnnouncement from "@/components/home/McpAnnouncement";
-import Hero from "@/components/home/Hero";
-import Problem from "@/components/home/Problem";
-import DemoVideo from "@/components/home/DemoVideo";
-import HowItHelps from "@/components/home/HowItHelps";
-import FAQ from "@/components/home/FAQ";
-import Contact from "@/components/home/Contact";
+import CoverageStrip from "@/components/home-v2/CoverageStrip";
+import Demo from "@/components/home-v2/Demo";
+import Faq from "@/components/home-v2/Faq";
+import FinalCta from "@/components/home-v2/FinalCta";
+import Hero from "@/components/home-v2/Hero";
+import HowItWorks from "@/components/home-v2/HowItWorks";
+import Pricing from "@/components/home-v2/Pricing";
+import Problem from "@/components/home-v2/Problem";
+import Proof from "@/components/home-v2/Proof";
+import Roles from "@/components/home-v2/Roles";
 
+// Homepage redesign ("The Determination"). The arc: show the product's output
+// first, then the problem, how it works, proof, price, and one repeated action
+// (Get started). Developer surfaces live in one Roles tile instead of two bands.
+// The previous sections are still in components/home if you need to roll back.
 export default function HomeContent() {
   return (
     <main className="relative z-10">
-      {/* Clinical buyers first (problem, how it helps, proof), then developers.
-          The top banner already announces MCP, so the developer sections can
-          sit lower. Hero's "See how it works" links to #how, right after Problem. */}
       <Hero />
+      <CoverageStrip />
       <Problem />
-      <HowItHelps />
-      <DemoVideo cloudName="diyenxuol" publicId="Introvideo_tvoo2t" />
-      {/* Swap for <ApiCallout /> (components/home/ApiCallout) for the compact card treatment. */}
-      <ApiAnnouncement />
-      <McpAnnouncement />
-      <FAQ />
-      <Contact />
+      <HowItWorks />
+      <Demo cloudName="diyenxuol" publicId="Introvideo_tvoo2t" />
+      <Proof />
+      <Pricing />
+      <Roles />
+      <Faq />
+      <FinalCta />
     </main>
   );
 }

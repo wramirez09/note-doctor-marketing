@@ -102,11 +102,8 @@ export function HeaderWithMenu() {
               >
                 {/* Real links, not click handlers: crawlers only follow an
                     <a href>, and these are the only links to /for-you. */}
-                <Link
-                  href="/"
-                  className={`${classes.link} ${isActiveLink("/") ? classes.activeLink : ""}`}
-                >
-                  Home
+                <Link href="/#how" className={classes.link}>
+                  How it works
                 </Link>
                 <Link
                   href="/for-you"
@@ -164,32 +161,25 @@ export function HeaderWithMenu() {
                     ))}
                   </Menu.Dropdown>
                 </Menu>
-                <Link href="/#contact" className={classes.link}>
-                  Contact Us
-                </Link>
               </Group>
 
               {/* Right side */}
               <div className="flex items-center gap-3">
                 <div className="hidden lg:flex items-center gap-3">
                   <ThemeSwitcher />
+                  {/* One primary action sitewide: Get started. Log in is a quiet text link. */}
                   <a
                     href="https://app.notedoctor.ai/auth/login"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[13px] font-semibold px-6 py-1.5 rounded-[9px] transition-all hover:-translate-y-0.5 inline-block"
-                    style={{ background: "var(--text)", color: "var(--bg)" }}
+                    className="nd-link-draw inline-flex min-h-[44px] items-center px-2 text-[14px] font-medium no-underline transition-colors hover:text-[var(--text)]"
+                    style={{ color: "rgb(var(--ink-rgb) / 0.8)" }}
                   >
-                    Login
+                    Log in
                   </a>
                   <a
                     href="https://app.notedoctor.ai/auth/sign-up"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white text-[13px] font-semibold px-6 py-1.5 rounded-[9px] transition-all hover:-translate-y-0.5 inline-block"
-                    style={{ background: "var(--blue)", boxShadow: "0 0 32px rgba(59,130,246,0.35)" }}
+                    className="inline-flex min-h-[44px] items-center rounded-[9px] bg-[var(--cta)] px-[18px] text-[14px] font-semibold text-white no-underline shadow-[0_0_32px_rgba(59,130,246,0.35)] transition-all hover:bg-[var(--cta-hover)] motion-safe:hover:-translate-y-0.5"
                   >
-                    Subscribe
+                    Get started
                   </a>
                 </div>
                 <Burger
@@ -219,12 +209,8 @@ export function HeaderWithMenu() {
         <ScrollArea h={`calc(100vh - ${rem(80)})`} mx="-lg">
           <Divider my="lg" />
 
-          <Link
-            href="/"
-            className={`${classes.link} ${isActiveLink("/") ? classes.activeLink : ""}`}
-            onClick={closeDrawer}
-          >
-            Home
+          <Link href="/#how" className={classes.link} onClick={closeDrawer}>
+            How it works
           </Link>
           <Link
             href="/for-you"
@@ -258,7 +244,7 @@ export function HeaderWithMenu() {
             </Link>
           ))}
           <Link href="/#contact" className={classes.link} onClick={closeDrawer}>
-            Contact Us
+            Contact
           </Link>
 
           <Divider my="lg" />
@@ -270,21 +256,16 @@ export function HeaderWithMenu() {
           <Group justify="center" pb="xl" px="lg">
             <a
               href="https://app.notedoctor.ai/auth/login"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[15px] font-semibold px-8 py-3.5 rounded-[9px] transition-all hover:-translate-y-0.5 inline-block"
-              style={{ background: "var(--text)", color: "var(--bg)" }}
+              className="inline-flex min-h-[48px] items-center rounded-[9px] border px-8 text-[15px] font-semibold no-underline"
+              style={{ borderColor: "var(--line-strong)", color: "var(--text)" }}
             >
-              Login
+              Log in
             </a>
             <a
               href="https://app.notedoctor.ai/auth/sign-up"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white text-[15px] font-semibold px-8 py-3.5 rounded-[9px] transition-all hover:-translate-y-0.5 inline-block"
-              style={{ background: "var(--blue)", boxShadow: "0 0 32px rgba(59,130,246,0.35)" }}
+              className="inline-flex min-h-[48px] items-center rounded-[9px] bg-[var(--cta)] px-8 text-[15px] font-semibold text-white no-underline shadow-[0_0_32px_rgba(59,130,246,0.35)]"
             >
-              Subscribe
+              Get started
             </a>
           </Group>
         </ScrollArea>

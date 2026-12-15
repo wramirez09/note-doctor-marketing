@@ -40,6 +40,14 @@
   --warn-dim:  rgba(180, 83, 9, 0.1);
   --shadow-lift: 0 24px 60px rgba(15, 23, 42, 0.12);
   --featured-bg: linear-gradient(145deg, #eaf1ff 0%, #ffffff 100%);
+  /* Redesign tokens. --cta keeps white button labels at 5.2:1 in both themes
+     (white on --blue in Midnight is only 3.7:1). */
+  --cta:         #2563eb;
+  --cta-hover:   #1d4ed8;
+  --line-strong: rgba(15, 23, 42, 0.16);
+  --blue-border: rgba(37, 99, 235, 0.25);
+  --ok-border:   rgba(21, 128, 61, 0.3);
+  --warn-border: rgba(180, 83, 9, 0.3);
 }
 
 .dark,
@@ -74,6 +82,82 @@
   --warn-dim:  rgba(251, 191, 36, 0.12);
   --shadow-lift: 0 24px 60px rgba(0, 0, 0, 0.4);
   --featured-bg: linear-gradient(145deg, #131d35 0%, #0f1522 100%);
+  --cta:         #2563eb;
+  --cta-hover:   #1d4ed8;
+  --line-strong: rgba(255, 255, 255, 0.12);
+  --blue-border: rgba(59, 130, 246, 0.25);
+  --ok-border:   rgba(74, 222, 128, 0.3);
+  --warn-border: rgba(251, 191, 36, 0.3);
+}
+
+/* ── Homepage redesign motion ───────────────────────────────────────────────
+   Everything here is progressive: with JavaScript off or reduced motion on,
+   content renders in its final, visible state. */
+
+/* ScrollReveal sets data-reveal="hidden" only from JS, only for sections
+   still below the fold, and only when motion is allowed. */
+[data-reveal="hidden"] > * {
+  opacity: 0;
+  transform: translateY(14px);
+}
+[data-reveal="shown"] > * {
+  transition: opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-reveal="shown"] > *:nth-child(2) { transition-delay: 70ms; }
+[data-reveal="shown"] > *:nth-child(3) { transition-delay: 140ms; }
+[data-reveal="shown"] > *:nth-child(4) { transition-delay: 210ms; }
+[data-reveal="shown"] > *:nth-child(5) { transition-delay: 280ms; }
+
+/* Nav and footer links: underline draws in on hover. */
+.nd-link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 250ms cubic-bezier(0.2, 0.7, 0.2, 1), color 200ms;
+}
+.nd-link-draw:hover,
+.nd-link-draw:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Parallax, hero only. The product shot sits tipped back and settles flat as
+   it scrolls into view, while the glows behind it drift at a slower rate.
+   Scroll-driven CSS, so no JS and no layout shift; browsers without
+   animation-timeline show everything flat and still. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .nd-tilt {
+      transform-origin: 50% 100%;
+      animation: nd-tilt linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .nd-drift {
+      animation: nd-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 1000px;
+    }
+  }
+}
+@keyframes nd-tilt {
+  from { transform: perspective(1600px) rotateX(9deg) scale(0.96); }
+  to   { transform: none; }
+}
+/* `translate`, not `transform`, so it adds to the glows' own centering. */
+@keyframes nd-drift {
+  to { translate: 0 200px; }
+}
+
+/* A screenshot eases in a touch inside its clipped frame on hover. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .nd-zoom img {
+    transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .nd-zoom:hover img {
+    transform: scale(1.02);
+  }
 }
 
 /* Inherited text color was resolved at <body>, so a scoped panel resets it. */
