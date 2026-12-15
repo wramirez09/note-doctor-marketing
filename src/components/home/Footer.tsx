@@ -24,7 +24,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: "Company",
     links: [
-      { label: "Contact", href: "/#contact" },
+      { label: "Contact", href: "/contact/" },
       { label: "Privacy", href: "https://app.notedoctor.ai/legal/privacy-policy" },
       { label: "Terms", href: "https://app.notedoctor.ai/legal/terms-of-service" },
       { label: "Log in", href: "https://app.notedoctor.ai/auth/login" },

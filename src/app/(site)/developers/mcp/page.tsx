@@ -89,8 +89,9 @@ const tools = [
   { name: "medicare_policy_detail", scopes: ["agents", "chat"], d: "The full record for one policy you already have an identifier for.", when: "Following up on a specific search hit." },
   { name: "commercial_guidelines_search", scopes: ["agents", "chat"], d: "Searches commercial payer medical policy for the guideline governing a service.", when: "The payer is not Medicare." },
   { name: "policy_content_extractor", scopes: ["agents", "chat"], d: "Pulls criteria text out of a payer policy document at a URL.", when: "You already have the policy PDF and want the criteria, not the whole document." },
+  { name: "search · fetch", scopes: ["agents", "chat"], d: "Free-text search across NCDs and commercial guidelines, then one result in full by its id.", when: "You're working in ChatGPT deep research, which uses this pair." },
   { name: "whoami", scopes: [], d: "The org, environment, scopes and rate-limit tier behind the connected key.", when: "Confirming whether you're on a test or live key." },
-  { name: "usage", scopes: [], d: "This key's usage in the current month.", when: "Checking consumption without opening the dashboard." },
+  { name: "usage", scopes: [], d: "Your organization's request totals for the current month, split into agents, chat and MCP. Calling it isn't counted.", when: "Checking consumption without opening the dashboard." },
 ];
 
 function H2({ id, children }: { id: string; children: ReactNode }) {
@@ -179,8 +180,8 @@ export default function McpGuidePage() {
 
             <H2 id="connect">Connect a client</H2>
             <P>
-              Every client needs the same two things: the endpoint URL and an Authorization header carrying your API key.
-              Issue the key from your dashboard first; a test key works everywhere a live key does.
+              A client you configure yourself needs two things: the endpoint URL and an Authorization header carrying your
+              API key. Issue the key from your dashboard first; a test key works everywhere a live key does.
             </P>
             <CodePanel lines={claudeCode} tabs={["claude code"]} className="mt-6" />
             <P className="mt-7">
@@ -188,6 +189,11 @@ export default function McpGuidePage() {
               is yours to choose; it&apos;s what you&apos;ll see the tools grouped under.
             </P>
             <CodePanel lines={clientConfig} title="mcp client config" className="mt-6" />
+            <P className="mt-7">
+              In claude.ai, Claude Desktop and ChatGPT you can skip the key: add NoteDoctor.AI as a custom connector at the
+              same URL and sign in with your NoteDoctor.AI account. A connector works on your own account, with the same
+              tools as a key that has both scopes.
+            </P>
             <InfoNote className="mt-6">
               Raise your tool timeout before your first screening. A full run takes 45–65 seconds, and many clients give up
               at 60. In Claude Code, set <InlineCode>MCP_TOOL_TIMEOUT=300000</InlineCode>. The search tools return in
@@ -196,8 +202,8 @@ export default function McpGuidePage() {
 
             <H2 id="tools">The tools</H2>
             <P>
-              Ten tools in three groups: one that answers a question outright, seven that search the underlying sources,
-              and two that describe the key itself. The chips show the API-key scope each one needs. A tool your key
+              Twelve tools in three groups: one that answers a question outright, nine that search or read the underlying
+              sources, and two that describe the key itself. The chips show the API-key scope each one needs. A tool your key
               isn&apos;t scoped for is never listed, so it can&apos;t be called and refused.
             </P>
             <div className="mt-6 border-t" style={{ borderColor: "var(--border)" }}>
@@ -280,8 +286,8 @@ export default function McpGuidePage() {
             </P>
             <P>
               A key with neither scope is refused at the endpoint rather than handed a tool list it can&apos;t act on. Rate
-              limits, subscription checks and usage reporting are the same ones the REST API applies, so usage shows MCP and
-              REST traffic together.
+              limits and subscription checks are the same ones the REST API applies, and MCP traffic lands in the same
+              monthly usage totals: tool calls under mcp, and a screening run under agents, like any other agent run.
             </P>
             <P>
               Test keys behave exactly like live keys. The environment is a label, so you can tell test and live traffic

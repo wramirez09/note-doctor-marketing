@@ -69,20 +69,20 @@ const apis = [
     name: "Agents",
     scope: "agents",
     body: "Run the coverage research agent over Medicare NCDs, LCDs and LCAs, commercial guidelines and the web. Get back a structured determination: criteria, codes, required documentation and what's missing.",
-    endpoints: [
-      ["POST", "/api/v1/agents"],
-      ["GET", "/api/v1/usage"],
-    ],
+    endpoints: [["POST", "/api/v1/agents"]],
   },
   {
     name: "Chat",
     scope: "chat",
     body: "The same research, answered as readable markdown instead of typed fields. Take a single JSON reply, or add stream: true for a token stream.",
-    endpoints: [
-      ["POST", "/api/v1/chat"],
-      ["GET", "/api/v1/me"],
-    ],
+    endpoints: [["POST", "/api/v1/chat"]],
   },
+];
+
+// Unscoped account endpoints, per the API docs: any key can call them.
+const account = [
+  { method: "GET", endpoint: "/api/v1/me", d: "The calling key's org, environment, scopes and rate-limit tier." },
+  { method: "GET", endpoint: "/api/v1/usage", d: "Your organization's request totals for the current month, by agents, chat and MCP." },
 ];
 
 const steps = [
@@ -96,7 +96,7 @@ const tools = [
   { name: "medicare_multi_search", scopes: ["agents", "chat"], d: "Search NCDs, LCDs and Local Coverage Articles together, the same corpora the agent researches." },
   { name: "commercial_guidelines_search", scopes: ["agents", "chat"], d: "Search commercial payer medical policy for the guideline that governs a service." },
   { name: "policy_content_extractor", scopes: ["agents", "chat"], d: "Pull the criteria text out of a payer policy document you already have a URL for." },
-  { name: "whoami · usage", scopes: [], d: "Confirm which org, environment and scopes a key carries, and its usage this month." },
+  { name: "whoami · usage", scopes: [], d: "Confirm which org, environment and scopes a key carries, and see your organization's request totals for the month." },
 ];
 
 // Sample rows for the key-management mock. Illustrative, not real keys or people.
@@ -177,6 +177,34 @@ export default function DevelopersPage() {
               </Card>
             ))}
           </ScrollReveal>
+          <Card hover={false} className="mt-4 flex flex-wrap items-start gap-x-10 gap-y-5 p-8">
+            <div className="min-w-0 flex-[0_1_260px]">
+              <div className="flex items-center gap-3">
+                <h3 className="m-0 text-[19px] font-bold tracking-[-0.015em]">Account and usage</h3>
+                <ScopeChips scopes={[]} />
+              </div>
+              <p className="mt-2.5 text-[15px] leading-[1.6]" style={{ color: "var(--muted)" }}>
+                Two read-only endpoints every key can call.
+              </p>
+            </div>
+            <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-2">
+              {account.map((e) => (
+                <div
+                  key={e.endpoint}
+                  className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border px-3 py-2.5"
+                  style={{ borderColor: "var(--border)", background: "var(--surface)" }}
+                >
+                  <span className="min-w-[36px] font-mono text-[11px] font-bold tracking-[0.04em]" style={{ color: "var(--blue-mid)" }}>
+                    {e.method}
+                  </span>
+                  <span className="min-w-[124px] font-mono text-[13px]">{e.endpoint}</span>
+                  <span className="min-w-0 flex-[1_1_240px] text-[14px] leading-[1.5]" style={{ color: "var(--muted)" }}>
+                    {e.d}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </Card>
         </div>
       </section>
 

@@ -159,7 +159,7 @@ export function ScopeChips({ scopes }: { scopes: string[] }) {
   if (scopes.length === 0) {
     return (
       <span className="inline-flex rounded-md border px-2 py-[3px] font-mono text-[11.5px] leading-[1.4]" style={{ borderColor: "var(--border)", color: "var(--muted)" }}>
-        no scope
+        any key
       </span>
     );
   }
