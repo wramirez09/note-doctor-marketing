@@ -8,7 +8,6 @@ import {
   Chip,
   CodePanel,
   CtaBand,
-  Eyebrow,
   Grad,
   h1Class,
   h2Class,
@@ -121,7 +120,6 @@ export default function DevelopersPage() {
       <PageHero>
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-[72px]">
           <div className="min-w-0">
-            <Eyebrow pill="Public beta">Developer platform</Eyebrow>
             <h1 className={`${h1Class} max-w-[12ch] text-[clamp(40px,4.6vw,60px)]`}>
               The screening engine, <Grad>as an API.</Grad>
             </h1>

@@ -3,7 +3,6 @@ import { ArrowIcon, GhostCta, PrimaryCta, SectionLabel, SIGN_UP_URL } from "@/co
 import ContactCard from "@/components/redesign/ContactCard";
 import {
   Card,
-  Eyebrow,
   Grad,
   h1Class,
   h2Class,
@@ -50,7 +49,6 @@ export default function ForYouContent() {
   return (
     <main className="relative z-10">
       <PageHero>
-        <Eyebrow>For your role</Eyebrow>
         <h1 className={`${h1Class} max-w-[15ch] text-[clamp(40px,5.2vw,64px)]`}>
           Prior auth, from <Grad>your side of the desk.</Grad>
         </h1>
@@ -151,9 +149,9 @@ export default function ForYouContent() {
           <Shot
             light="/images/product/report-overview-light.webp"
             dark="/images/product/report-overview-dark.webp"
-            width={720}
-            height={386}
-            alt="NoteDoctor.AI report overview for a lumbar spine MRI request: potentially supported by objective neurologic deficit, CPT 72148, ICD-10 M54.16"
+            width={1440}
+            height={772}
+            alt="NoteDoctor.AI report overview for a lumbar spine MRI request: likely supportable with objective neurologic deficit, CPT 72148, ICD-10 M54.16"
             title="NoteDoctor.AI — Report"
             caption="From the app — the overview of a lumbar spine MRI screening."
           />

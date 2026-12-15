@@ -6,7 +6,7 @@ import { proof } from "./proof";
 // A real capture of the app's report view, run on a fictional test case (no patient data).
 // One capture per theme, so the product shot matches the page around it.
 const REPORT_ALT =
-  "NoteDoctor.AI report summary for a lumbar spine MRI request. Verdict: potentially supported by objective neurologic deficit. Determination: conditional. Five steps to strengthen the request before it goes to the payer.";
+  "NoteDoctor.AI report summary for a lumbar spine MRI request. Verdict: likely supportable with objective neurologic deficit; strengthen conservative-care details. Determination: conditional. Five steps to strengthen the request before it goes to the payer.";
 const REPORT_SIZES = "(min-width: 1248px) 1200px, calc(100vw - 48px)";
 
 function LockIcon() {
@@ -35,11 +35,6 @@ export default function Hero() {
       />
 
       <div className="relative mx-auto max-w-[1200px]">
-        <p className="flex items-center gap-2.5 font-mono text-[12px] uppercase tracking-[0.12em]" style={{ color: "var(--blue-mid)" }}>
-          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ background: "var(--blue)", boxShadow: "0 0 6px var(--blue)" }} />
-          AI prior authorization screening
-        </p>
-
         <h1 className="mt-6 text-[clamp(40px,5.2vw,64px)] font-extrabold leading-[1.04] tracking-[-0.035em] [text-wrap:balance]">
           Find the gaps in a prior authorization{" "}
           <span className="block bg-gradient-to-br from-[var(--grad-from)] to-[var(--grad-to)] bg-clip-text text-transparent">

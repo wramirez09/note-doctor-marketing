@@ -21,23 +21,6 @@ export function Grad({ children }: { children: ReactNode }) {
   );
 }
 
-export function Eyebrow({ children, pill }: { children: ReactNode; pill?: string }) {
-  return (
-    <p className="m-0 flex flex-wrap items-center gap-2.5 font-mono text-[12px] uppercase tracking-[0.12em]" style={{ color: "var(--blue-mid)" }}>
-      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ background: "var(--blue)", boxShadow: "0 0 6px var(--blue)" }} />
-      {children}
-      {pill && (
-        <span
-          className="rounded-full border px-2 py-0.5 text-[10.5px] font-semibold tracking-[0.08em]"
-          style={{ borderColor: "var(--blue-border)", background: "var(--blue-dim)" }}
-        >
-          {pill}
-        </span>
-      )}
-    </p>
-  );
-}
-
 /** Top of a subpage: soft glow, then the content. */
 export function PageHero({ children }: { children: ReactNode }) {
   return (

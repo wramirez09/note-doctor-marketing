@@ -3,7 +3,7 @@ import { ScrollReveal } from "./client";
 import { SectionLabel } from "./primitives";
 
 const OVERVIEW_ALT =
-  "NoteDoctor.AI report overview for a lumbar spine MRI request: potentially supported by objective neurologic deficit, commercial guidelines, CPT 72148, ICD-10 M54.16";
+  "NoteDoctor.AI report overview for a lumbar spine MRI request: likely supportable with objective neurologic deficit, commercial guidelines, CPT 72148, ICD-10 M54.16";
 
 const steps = [
   {
@@ -70,16 +70,16 @@ export default function HowItWorks() {
               <Image
                 src="/images/product/report-overview-light.webp"
                 alt={OVERVIEW_ALT}
-                width={720}
-                height={386}
+                width={1440}
+                height={772}
                 loading="lazy"
                 className="block h-auto w-full dark:hidden"
               />
               <Image
                 src="/images/product/report-overview-dark.webp"
                 alt={OVERVIEW_ALT}
-                width={720}
-                height={386}
+                width={1440}
+                height={772}
                 loading="lazy"
                 className="hidden h-auto w-full dark:block"
               />

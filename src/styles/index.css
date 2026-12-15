@@ -122,8 +122,9 @@
   background-size: 100% 1px;
 }
 
-/* Problem timelines: once in view, each line draws left to right and its dots
-   pop in as the line reaches them. Plays once; PlayOnView sets data-play. */
+/* Problem timelines: each line draws left to right and its dots pop in as the
+   line reaches them. Browsers without scroll-driven animations play it once
+   when the rails come into view (PlayOnView sets data-play). */
 .nd-rail-line {
   transform-origin: left center;
 }
@@ -145,6 +146,36 @@
 @keyframes nd-rail-dot {
   0%   { transform: scale(0); opacity: 0; }
   60%  { transform: scale(1.35); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Where scroll-driven animations work, the rails follow the scroll instead:
+   they draw in slowly as you scroll down and run backwards as you scroll up.
+   The short rail ends at its fourth dot, in step with the long one. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .nd-rail { view-timeline-name: --nd-rail; }
+    .nd-rail .nd-rail-line {
+      animation: nd-rail-line linear both;
+      animation-timeline: --nd-rail;
+      animation-range: cover 10% cover 50%;
+    }
+    .nd-rail.nd-rail-short .nd-rail-line { animation-range: cover 10% cover 37%; }
+    .nd-rail .nd-rail-dot {
+      animation: nd-rail-dot-scroll linear both;
+      animation-timeline: --nd-rail;
+      animation-range: cover 10% cover 15%;
+    }
+    .nd-rail li:nth-child(2) > .nd-rail-dot { animation-range: cover 17% cover 22%; }
+    .nd-rail li:nth-child(3) > .nd-rail-dot { animation-range: cover 23% cover 28%; }
+    .nd-rail li:nth-child(4) > .nd-rail-dot { animation-range: cover 30% cover 35%; }
+    .nd-rail li:nth-child(5) > .nd-rail-dot { animation-range: cover 37% cover 42%; }
+    .nd-rail li:nth-child(6) > .nd-rail-dot { animation-range: cover 43% cover 48%; }
+  }
+}
+@keyframes nd-rail-dot-scroll {
+  0%   { transform: scale(0); opacity: 0; }
+  70%  { transform: scale(1.3); opacity: 1; }
   100% { transform: scale(1); opacity: 1; }
 }
 

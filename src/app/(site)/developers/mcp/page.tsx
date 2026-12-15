@@ -8,7 +8,6 @@ import {
   Card,
   CodePanel,
   CtaBand,
-  Eyebrow,
   Grad,
   h1Class,
   InfoNote,
@@ -119,9 +118,6 @@ export default function McpGuidePage() {
             <Link href={DEVELOPERS_URL} className="inline-flex items-center gap-1.5 text-[14px] font-medium no-underline" style={{ color: "var(--muted)" }}>
               ← Developer platform
             </Link>
-            <div className="mt-7">
-              <Eyebrow>MCP guide</Eyebrow>
-            </div>
             <h1 className={`${h1Class} max-w-[13ch] text-[clamp(40px,4.6vw,60px)]`}>
               Coverage answers, <Grad>inside your assistant.</Grad>
             </h1>

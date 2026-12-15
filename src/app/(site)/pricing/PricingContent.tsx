@@ -1,7 +1,7 @@
 import { ScrollReveal } from "@/components/home-v2/client";
 import { ArrowIcon, GhostCta, PrimaryCta, SectionLabel, SIGN_UP_URL } from "@/components/home-v2/primitives";
 import FaqAccordion from "@/components/redesign/FaqAccordion";
-import { Card, CtaBand, Eyebrow, Grad, h1Class, h2Class, MonoLabel, PageHero, TextLink, TickList } from "@/components/redesign/parts";
+import { Card, CtaBand, Grad, h1Class, h2Class, MonoLabel, PageHero, TextLink, TickList } from "@/components/redesign/parts";
 
 // One flat plan; production has no free tier and no per-screening fee. Keep in
 // step with the homepage pricing section and the JSON-LD offer in app/(site)/page.tsx.
@@ -56,7 +56,6 @@ export default function PricingContent() {
   return (
     <main className="relative z-10">
       <PageHero>
-        <Eyebrow>Pricing</Eyebrow>
         <h1 className={`${h1Class} max-w-[14ch] text-[clamp(40px,5.2vw,64px)]`}>
           One plan. <Grad>${PRICE} a month.</Grad>
         </h1>

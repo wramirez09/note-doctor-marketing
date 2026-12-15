@@ -45,7 +45,7 @@ function Rail({ label, steps, accent }: { label: string; steps: Step[]; accent?:
         {label}
       </p>
       <div className="md:grid md:grid-cols-6 md:gap-x-4">
-        <div className={`relative ${accent ? "md:col-span-4" : "md:col-span-6"}`}>
+        <div className={`nd-rail relative ${accent ? "nd-rail-short md:col-span-4" : "md:col-span-6"}`}>
           <span aria-hidden="true" className="nd-rail-line absolute left-0 right-0 top-[6px] hidden h-px md:block" style={{ background: line }} />
           <ol
             className={`relative m-0 flex list-none flex-col gap-6 border-l p-0 pl-6 md:grid md:gap-x-4 md:border-l-0 md:pl-0 ${accent ? "md:grid-cols-4" : "md:grid-cols-6"}`}

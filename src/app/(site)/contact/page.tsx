@@ -2,7 +2,7 @@ import { pageMetadata } from "@/config/seo";
 import { DEVELOPERS_URL } from "@/config/apiLaunch";
 import { ArrowIcon, LOG_IN_URL, PrimaryCta, SIGN_UP_URL } from "@/components/home-v2/primitives";
 import ContactCard from "@/components/redesign/ContactCard";
-import { Callout, CtaBand, Eyebrow, Grad, h1Class, PageHero, TextLink } from "@/components/redesign/parts";
+import { Callout, CtaBand, Grad, h1Class, PageHero, TextLink } from "@/components/redesign/parts";
 
 export const metadata = pageMetadata({
   title: "Contact NoteDoctor.AI | Sales, Support & Partnerships",
@@ -37,7 +37,6 @@ export default function ContactPage() {
       <PageHero>
         <div className="grid items-start gap-14 lg:grid-cols-[1fr_0.9fr] lg:gap-[72px]">
           <div className="min-w-0">
-            <Eyebrow>Contact</Eyebrow>
             <h1 className={`${h1Class} max-w-[14ch] text-[clamp(40px,5.2vw,64px)]`}>
               Talk to the <Grad>NoteDoctor.AI team.</Grad>
             </h1>
