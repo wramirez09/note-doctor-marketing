@@ -13,7 +13,7 @@ export default function Faq() {
   return (
     <section id="faq" className="px-6 py-24" style={{ background: "var(--bg2)" }}>
       <div className="mx-auto max-w-[1100px]">
-        <SectionLabel index="07">Questions</SectionLabel>
+        <SectionLabel>Questions</SectionLabel>
 
         <ScrollReveal className="grid items-start gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
           <div>

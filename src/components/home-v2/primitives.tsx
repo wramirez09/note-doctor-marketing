@@ -4,17 +4,13 @@ import type { ReactNode } from "react";
 export const SIGN_UP_URL = "https://app.notedoctor.ai/auth/sign-up";
 export const LOG_IN_URL = "https://app.notedoctor.ai/auth/login";
 
-/** Section readout: "01 / The problem" with a hairline running to the edge. */
-export function SectionLabel({ index, children }: { index: string; children: ReactNode }) {
+/** Section readout: the label with a hairline running to the edge. */
+export function SectionLabel({ children }: { children: ReactNode }) {
   return (
     <p
       className="mb-10 flex items-center gap-3.5 font-mono text-[12px] uppercase tracking-[0.12em]"
       style={{ color: "var(--blue-mid)" }}
     >
-      <span>{index}</span>
-      <span aria-hidden="true" style={{ color: "var(--muted)" }}>
-        /
-      </span>
       <span>{children}</span>
       <span aria-hidden="true" className="h-px flex-1" style={{ background: "var(--border)" }} />
     </p>

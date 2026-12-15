@@ -2,6 +2,9 @@ import Image from "next/image";
 import { ScrollReveal } from "./client";
 import { SectionLabel } from "./primitives";
 
+const OVERVIEW_ALT =
+  "NoteDoctor.AI report overview for a lumbar spine MRI request: potentially supported by objective neurologic deficit, commercial guidelines, CPT 72148, ICD-10 M54.16";
+
 const steps = [
   {
     num: "01",
@@ -24,7 +27,7 @@ export default function HowItWorks() {
   return (
     <section id="how" className="px-6 py-24">
       <div className="mx-auto max-w-[1100px]">
-        <SectionLabel index="02">How it works</SectionLabel>
+        <SectionLabel>How it works</SectionLabel>
 
         <div className="grid items-start gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <ScrollReveal>
@@ -52,28 +55,37 @@ export default function HowItWorks() {
           {/* Sticky on wide screens so the product stays in view while the steps scroll. */}
           <figure className="m-0 lg:sticky lg:top-28">
             <div
-              className="midnight nd-zoom overflow-hidden rounded-[14px] border"
-              style={{ background: "var(--code-bg)", borderColor: "var(--line-strong)", boxShadow: "0 24px 60px -30px rgba(0,0,0,0.7)" }}
+              className="nd-zoom overflow-hidden rounded-[14px] border"
+              style={{ background: "var(--bg-card)", borderColor: "var(--line-strong)", boxShadow: "var(--shadow-lift)" }}
             >
-              <div className="flex items-center gap-1.5 border-b px-3.5 py-[11px]" style={{ borderColor: "var(--border)", background: "rgba(255,255,255,0.03)" }}>
+              <div className="flex items-center gap-1.5 border-b px-3.5 py-[11px]" style={{ borderColor: "var(--border)" }}>
                 <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
                 <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
                 <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
                 <span className="ml-2 text-[12px]" style={{ color: "var(--muted)" }}>
-                  NoteDoctor.AI — Required Documentation
+                  NoteDoctor.AI — Report
                 </span>
               </div>
+              {/* The same report as the hero, one capture per theme. */}
               <Image
-                src="/images/product/required-docs.webp"
-                alt="NoteDoctor.AI required documentation checklist for a knee arthroscopy request"
-                width={620}
-                height={392}
+                src="/images/product/report-overview-light.webp"
+                alt={OVERVIEW_ALT}
+                width={720}
+                height={386}
                 loading="lazy"
-                className="block h-auto w-full"
+                className="block h-auto w-full dark:hidden"
+              />
+              <Image
+                src="/images/product/report-overview-dark.webp"
+                alt={OVERVIEW_ALT}
+                width={720}
+                height={386}
+                loading="lazy"
+                className="hidden h-auto w-full dark:block"
               />
             </div>
             <figcaption className="mt-3.5 font-mono text-[11.5px] tracking-[0.04em]" style={{ color: "var(--muted)" }}>
-              From the app — required documentation for a knee arthroscopy request.
+              From the app — the overview from the same lumbar spine MRI report.
             </figcaption>
           </figure>
         </div>

@@ -18,7 +18,7 @@ export default function Pricing() {
   return (
     <section id="pricing" className="px-6 py-24" style={{ background: "var(--bg2)" }}>
       <div className="mx-auto max-w-[1100px]">
-        <SectionLabel index="05">Pricing</SectionLabel>
+        <SectionLabel>Pricing</SectionLabel>
 
         <ScrollReveal className="grid items-center gap-14 lg:grid-cols-2 lg:gap-[72px]">
           <div>

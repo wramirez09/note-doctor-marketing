@@ -70,7 +70,7 @@ export default function Proof() {
     return (
       <section className="px-6 py-24">
         <div className="mx-auto max-w-[1100px]">
-          <SectionLabel index="04">Why it holds up</SectionLabel>
+          <SectionLabel>Why it holds up</SectionLabel>
           <ScrollReveal className="grid items-start gap-10 lg:grid-cols-2 lg:gap-[72px]">
             <div>
               <h2 className="m-0 text-[clamp(32px,3.6vw,52px)] font-extrabold leading-[1.08] tracking-[-0.03em] [text-wrap:balance]">
@@ -94,7 +94,7 @@ export default function Proof() {
   return (
     <section className="px-6 py-24">
       <div className="mx-auto max-w-[1100px]">
-        <SectionLabel index="04">From the clinic</SectionLabel>
+        <SectionLabel>From the clinic</SectionLabel>
 
         <ScrollReveal className="grid items-start gap-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-[72px]">
           <figure className="m-0">
@@ -116,11 +116,31 @@ export default function Proof() {
                 </figcaption>
               </>
             ) : (
-              <Placeholder className="text-[14px]">
-                [REAL CLINICIAN QUOTE — one specific sentence about time saved or a denial avoided, with name,
-                credentials, specialty, practice and city. From a current user, with written permission. Set it in
-                components/home-v2/proof.ts.]
-              </Placeholder>
+              // `next dev` only: a sample to design around. Production never renders it.
+              <>
+                <blockquote className="m-0 text-[clamp(24px,2.6vw,36px)] font-semibold leading-[1.3] tracking-[-0.02em]">
+                  “I used to learn what was missing from the denial letter. Now I find out in a minute, while the
+                  patient is still in the room.”
+                </blockquote>
+                <figcaption className="mt-8 flex items-center gap-4">
+                  <span
+                    className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-dashed text-[11px]"
+                    style={{ borderColor: "var(--line-strong)", background: "var(--bg-card)", color: "var(--muted)" }}
+                  >
+                    Photo
+                  </span>
+                  <div>
+                    <div className="text-[15px] font-semibold">Sample clinician, MD</div>
+                    <div className="mt-0.5 text-[14px]" style={{ color: "var(--muted)" }}>
+                      Orthopedic surgery · Example practice
+                    </div>
+                  </div>
+                </figcaption>
+                <Placeholder className="mt-5 inline-flex">
+                  [PLACEHOLDER — replace with a real quote from a current user, with written permission. Set it in
+                  components/home-v2/proof.ts.]
+                </Placeholder>
+              </>
             )}
           </figure>
 

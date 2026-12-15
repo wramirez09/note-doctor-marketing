@@ -1,4 +1,5 @@
-import { ScrollReveal } from "./client";
+import type { CSSProperties } from "react";
+import { PlayOnView, ScrollReveal } from "./client";
 import { SectionLabel } from "./primitives";
 
 const KFF_URL =
@@ -36,28 +37,34 @@ function Rail({ label, steps, accent }: { label: string; steps: Step[]; accent?:
     : { background: "var(--bg2)", borderColor: "var(--line-strong)" };
 
   return (
-    <div className="grid gap-6 border-b py-8 md:grid-cols-[170px_1fr]" style={{ borderColor: "var(--border)" }}>
+    <div
+      className="grid gap-6 border-b py-8 md:grid-cols-[170px_1fr]"
+      style={{ borderColor: "var(--border)", "--rail-ms": accent ? "930ms" : "1400ms" } as CSSProperties}
+    >
       <p className="m-0 font-mono text-[11px] uppercase tracking-[0.12em]" style={{ color: accent ? "var(--blue-mid)" : "var(--muted)" }}>
         {label}
       </p>
       <div className="md:grid md:grid-cols-6 md:gap-x-4">
         <div className={`relative ${accent ? "md:col-span-4" : "md:col-span-6"}`}>
-          <span aria-hidden="true" className="absolute left-0 right-0 top-[6px] hidden h-px md:block" style={{ background: line }} />
+          <span aria-hidden="true" className="nd-rail-line absolute left-0 right-0 top-[6px] hidden h-px md:block" style={{ background: line }} />
           <ol
             className={`relative m-0 flex list-none flex-col gap-6 border-l p-0 pl-6 md:grid md:gap-x-4 md:border-l-0 md:pl-0 ${accent ? "md:grid-cols-4" : "md:grid-cols-6"}`}
             style={{ borderColor: line }}
           >
-            {steps.map((s) => {
+            {steps.map((s, i) => {
               const warn = s.tone === "warn";
               return (
                 <li key={s.label} className="relative">
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[31px] top-1 block h-[13px] w-[13px] rounded-full border md:static md:mb-3.5"
+                    className="nd-rail-dot absolute -left-[31px] top-1 block h-[13px] w-[13px] rounded-full border md:static md:mb-3.5"
                     style={
-                      warn
-                        ? { background: "linear-gradient(var(--warn-dim), var(--warn-dim)), var(--bg2)", borderColor: "var(--warn)" }
-                        : node
+                      {
+                        ...(warn
+                          ? { background: "linear-gradient(var(--warn-dim), var(--warn-dim)), var(--bg2)", borderColor: "var(--warn)" }
+                          : node),
+                        "--i": i,
+                      } as CSSProperties
                     }
                   />
                   <span
@@ -90,7 +97,7 @@ export default function Problem() {
   return (
     <section className="px-6 py-24" style={{ background: "var(--bg2)" }}>
       <div className="mx-auto max-w-[1100px]">
-        <SectionLabel index="01">The problem</SectionLabel>
+        <SectionLabel>The problem</SectionLabel>
 
         <ScrollReveal className="grid items-end gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
           <div>
@@ -119,10 +126,11 @@ export default function Problem() {
           </div>
         </ScrollReveal>
 
-        <div className="mt-[72px] border-t" style={{ borderColor: "var(--border)" }}>
+        {/* Both lines draw once as they come into view; the shorter one finishes first. */}
+        <PlayOnView className="mt-[72px] border-t" style={{ borderColor: "var(--border)" }}>
           <Rail label="Without a screen" steps={without} />
           <Rail label="With NoteDoctor.AI" steps={withScreen} accent />
-        </div>
+        </PlayOnView>
 
         <ScrollReveal className="mt-14 grid gap-px overflow-hidden rounded-2xl sm:grid-cols-2" style={{ background: "var(--border)" }}>
           <div className="px-8 py-7" style={{ background: "var(--bg-card)" }}>

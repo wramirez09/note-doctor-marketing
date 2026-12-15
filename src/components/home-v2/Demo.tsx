@@ -50,7 +50,7 @@ export default function Demo({ cloudName, publicId }: DemoProps) {
 
       <section id="demo" className="px-6 py-24" style={{ background: "var(--bg2)" }}>
         <div className="mx-auto max-w-[1100px]">
-          <SectionLabel index="03">See it run</SectionLabel>
+          <SectionLabel>See it run</SectionLabel>
 
           <ScrollReveal>
             <div className="mb-10 flex flex-wrap items-end justify-between gap-x-12 gap-y-6">

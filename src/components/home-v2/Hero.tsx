@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Magnetic } from "./client";
 import { ArrowIcon, GhostCta, PlayIcon, PrimaryCta, SIGN_UP_URL } from "./primitives";
-import { proof, showPlaceholders } from "./proof";
+import { proof } from "./proof";
 
 // A real capture of the app's report view, run on a fictional test case (no patient data).
 // One capture per theme, so the product shot matches the page around it.
@@ -71,15 +71,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {proof.heroLine ? (
-          <p className="mt-7 text-[14px] font-medium">{proof.heroLine}</p>
-        ) : (
-          showPlaceholders && (
-            <p className="mt-7 inline-flex rounded-lg border border-dashed px-3 py-2 font-mono text-[12px]" style={{ borderColor: "var(--line-strong)", color: "var(--muted)" }}>
-              [REAL PROOF — e.g. “Used by N practices” or screenings run, from app data]
-            </p>
-          )
-        )}
+        {proof.heroLine && <p className="mt-7 text-[14px] font-medium">{proof.heroLine}</p>}
 
         <figure className="m-0 mt-16">
           <div

@@ -28,7 +28,7 @@ export default function Roles() {
   return (
     <section className="px-6 py-24">
       <div className="mx-auto max-w-[1100px]">
-        <SectionLabel index="06">Who it&apos;s for</SectionLabel>
+        <SectionLabel>Who it&apos;s for</SectionLabel>
         <h2 className="m-0 max-w-[20ch] text-[clamp(32px,3.6vw,52px)] font-extrabold leading-[1.08] tracking-[-0.03em] [text-wrap:balance]">
           Built for whoever handles the prior auth.
         </h2>

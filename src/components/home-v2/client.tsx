@@ -53,6 +53,42 @@ export function ScrollReveal({
   );
 }
 
+/**
+ * Sets data-play on its wrapper: "ready" while the block waits below the fold,
+ * "play" once it scrolls into view. CSS keyed to those values runs a one-time
+ * animation. Like ScrollReveal, nothing is hidden without JavaScript or when
+ * the visitor prefers reduced motion.
+ */
+export function PlayOnView({ children, className, style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.85) return;
+
+    el.dataset.play = "ready";
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          el.dataset.play = "play";
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -20% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className={className} style={style}>
+      {children}
+    </div>
+  );
+}
+
 /** Pulls its child a few pixels toward the pointer. Fine pointers only, never under reduced motion. */
 export function Magnetic({ children, strength = 6 }: { children: ReactNode; strength?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
