@@ -38,7 +38,7 @@ function Rail({ label, steps, accent }: { label: string; steps: Step[]; accent?:
 
   return (
     <div
-      className="grid gap-6 border-b py-8 md:grid-cols-[170px_1fr]"
+      className={`grid gap-6 border-b py-8 md:grid-cols-[170px_1fr] ${accent ? "nd-row-b" : ""}`}
       style={{ borderColor: "var(--border)", "--rail-ms": accent ? "930ms" : "1400ms" } as CSSProperties}
     >
       <p className="m-0 font-mono text-[11px] uppercase tracking-[0.12em]" style={{ color: accent ? "var(--blue-mid)" : "var(--muted)" }}>
@@ -84,7 +84,7 @@ function Rail({ label, steps, accent }: { label: string; steps: Step[]; accent?:
           </ol>
         </div>
         {accent && (
-          <p className="m-0 mt-6 font-mono text-[11px] uppercase tracking-[0.08em] md:col-span-2 md:mt-0" style={{ color: "var(--blue-mid)" }}>
+          <p className="nd-tl-note m-0 mt-6 font-mono text-[11px] uppercase tracking-[0.08em] md:col-span-2 md:mt-0" style={{ color: "var(--blue-mid)" }}>
             → the rest of the line is time back
           </p>
         )}
@@ -126,11 +126,16 @@ export default function Problem() {
           </div>
         </ScrollReveal>
 
-        {/* Both lines draw once as they come into view; the shorter one finishes first. */}
-        <PlayOnView className="mt-[72px] border-t" style={{ borderColor: "var(--border)" }}>
-          <Rail label="Without a screen" steps={without} />
-          <Rail label="With NoteDoctor.AI" steps={withScreen} accent />
-        </PlayOnView>
+        {/* The timelines wait for the middle of the screen, then play one after the other. On large
+            screens they hold there (pinned) while they play; see "Problem timelines" in index.css. */}
+        <div className="nd-pin">
+          <div className="nd-pin-stage">
+            <PlayOnView className="nd-rails mt-[72px] border-t" style={{ borderColor: "var(--border)" }}>
+              <Rail label="Without a screen" steps={without} />
+              <Rail label="With NoteDoctor.AI" steps={withScreen} accent />
+            </PlayOnView>
+          </div>
+        </div>
 
         <ScrollReveal className="mt-14 grid gap-px overflow-hidden rounded-2xl sm:grid-cols-2" style={{ background: "var(--border)" }}>
           <div className="px-8 py-7" style={{ background: "var(--bg-card)" }}>

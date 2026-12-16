@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { MCP_ENDPOINT_URL, MCP_GUIDE_URL, DEVELOPERS_URL } from "@/config/apiLaunch";
-import { ScrollReveal } from "./client";
+import { FollowGlow, ScrollReveal } from "./client";
 import { SectionLabel } from "./primitives";
 
 const tileStatic = "relative flex min-h-[300px] flex-col overflow-hidden rounded-2xl border p-9";
@@ -36,11 +36,7 @@ export default function Roles() {
         {/* Bento: 7/5 then 5/7, so the two rows don't line up into a plain grid. */}
         <ScrollReveal className="mt-12 grid gap-4 lg:grid-cols-12">
           <Link href="/for-you/" className={`${tileBase} lg:col-span-7`} style={tile}>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-40 -right-32 h-[420px] w-[420px] rounded-full"
-              style={{ background: "radial-gradient(circle, var(--blue-glow), transparent 70%)" }}
-            />
+            <FollowGlow />
             <Eyebrow>Physicians</Eyebrow>
             <span className="relative mt-4 block max-w-[22ch] text-[28px] font-bold leading-[1.2] tracking-[-0.02em]">
               Know what the payer needs while the patient is still in the room.
