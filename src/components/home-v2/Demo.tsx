@@ -5,15 +5,20 @@ import { useEffect, useRef } from "react";
 import { ScrollReveal } from "./client";
 import { ArrowIcon, PrimaryCta, SectionLabel, SIGN_UP_URL } from "./primitives";
 
-type DemoProps = { cloudName: string; publicId: string };
+// Pass cloudName and publicId to show the video. Without them the frame shows a
+// placeholder and the Cloudinary player isn't loaded. The frame is 16:9, so the
+// video should be too.
+type DemoProps = { cloudName?: string; publicId?: string };
 
 // Same Cloudinary player setup as components/home/DemoVideo; the window type
 // declaration lives there.
 export default function Demo({ cloudName, publicId }: DemoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const playerRef = useRef<{ dispose?: () => void } | null>(null);
+  const hasVideo = Boolean(cloudName && publicId);
 
   useEffect(() => {
+    if (!cloudName || !publicId) return;
     let cancelled = false;
     const init = () => {
       if (cancelled || !videoRef.current || !window.cloudinary) return;
@@ -45,8 +50,12 @@ export default function Demo({ cloudName, publicId }: DemoProps) {
 
   return (
     <>
-      <link rel="stylesheet" href="https://unpkg.com/cloudinary-video-player@2/dist/cld-video-player.min.css" />
-      <Script src="https://unpkg.com/cloudinary-video-player@2/dist/cld-video-player.min.js" strategy="lazyOnload" />
+      {hasVideo && (
+        <>
+          <link rel="stylesheet" href="https://unpkg.com/cloudinary-video-player@2/dist/cld-video-player.min.css" />
+          <Script src="https://unpkg.com/cloudinary-video-player@2/dist/cld-video-player.min.js" strategy="lazyOnload" />
+        </>
+      )}
 
       <section id="demo" className="px-6 py-24" style={{ background: "var(--bg2)" }}>
         <div className="mx-auto max-w-[1100px]">
@@ -70,13 +79,38 @@ export default function Demo({ cloudName, publicId }: DemoProps) {
               style={{ background: "var(--bg-card)", borderColor: "var(--line-strong)", boxShadow: "0 0 60px rgba(59,130,246,0.15)" }}
             >
               {/* Reserve the 16:9 box so the page doesn't jump when the player loads. */}
-              <div className="aspect-video w-full">
-                <video ref={videoRef} className="cld-video-player cld-fluid" playsInline aria-label="NoteDoctor.AI product demo" />
+              <div className="relative aspect-video w-full">
+                {hasVideo ? (
+                  <video ref={videoRef} className="cld-video-player cld-fluid" playsInline aria-label="NoteDoctor.AI product demo" />
+                ) : (
+                  <VideoPlaceholder />
+                )}
               </div>
             </div>
           </ScrollReveal>
         </div>
       </section>
+    </>
+  );
+}
+
+// Stands in for the video until it's ready: the play mark is only a picture
+// (nothing plays yet), and the line under it says so.
+function VideoPlaceholder() {
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border bg-[var(--cta)] text-white shadow-[0_0_32px_rgba(59,130,246,0.35)] sm:h-[84px] sm:w-[84px]"
+        style={{ borderColor: "color-mix(in srgb, var(--blue-mid) 50%, transparent)" }}
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth={1.5} strokeLinejoin="round" className="ml-1 h-6 w-6 sm:h-7 sm:w-7">
+          <path d="M7 4.5v15l12.5-7.5z" />
+        </svg>
+      </span>
+      <p className="absolute inset-x-0 bottom-5 m-0 text-center text-[13px] sm:bottom-7" style={{ color: "var(--muted)" }}>
+        Demo video coming soon
+      </p>
     </>
   );
 }

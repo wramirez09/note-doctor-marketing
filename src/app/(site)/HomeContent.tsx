@@ -22,7 +22,9 @@ export default function HomeContent() {
       <CoverageStrip />
       <Problem />
       <HowItWorks />
-      <Demo cloudName="diyenxuol" publicId="Introvideo_tvoo2t" />
+      {/* Placeholder until the new demo video is ready. The previous video was
+          cloudName="diyenxuol" publicId="Introvideo_tvoo2t"; it didn't fit the 16:9 frame. */}
+      <Demo />
       <Proof />
       <Pricing />
       <Roles />
