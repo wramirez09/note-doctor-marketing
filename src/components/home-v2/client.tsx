@@ -90,41 +90,49 @@ export function PlayOnView({ children, className, style }: { children: ReactNode
 }
 
 /**
- * A soft glow that follows the pointer across its parent card and settles back
- * in the corner when the pointer leaves. Fine pointers only; under reduced
- * motion it stays in the corner.
+ * A soft glow under the pointer, shared by every card in a grid. Each card
+ * holds its own copy, clipped to the card and placed at the same pointer
+ * position, so one glow seems to travel from card to card across the gaps.
+ * When the pointer leaves the grid, a "corner" glow settles back in its card's
+ * corner and a "hidden" one fades out. The card needs position, overflow
+ * hidden and isolation. Fine pointers only; under reduced motion the glows
+ * stay at rest.
  */
-export function FollowGlow() {
+export function FollowGlow({ rest = "corner" }: { rest?: "corner" | "hidden" }) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const glow = ref.current;
     const card = glow?.parentElement;
-    if (!glow || !card) return;
+    const grid = card?.parentElement;
+    if (!glow || !card || !grid) return;
     if (!window.matchMedia("(prefers-reduced-motion: no-preference) and (pointer: fine)").matches) return;
 
     const move = (e: PointerEvent) => {
       const r = card.getBoundingClientRect();
       glow.style.left = `${Math.round(e.clientX - r.left - 210)}px`;
       glow.style.top = `${Math.round(e.clientY - r.top - 210)}px`;
+      glow.style.opacity = "1";
     };
     const leave = () => {
       glow.style.left = "";
       glow.style.top = "";
+      glow.style.opacity = "";
     };
-    card.addEventListener("pointermove", move);
-    card.addEventListener("pointerleave", leave);
+    grid.addEventListener("pointermove", move);
+    grid.addEventListener("pointerleave", leave);
     return () => {
-      card.removeEventListener("pointermove", move);
-      card.removeEventListener("pointerleave", leave);
+      grid.removeEventListener("pointermove", move);
+      grid.removeEventListener("pointerleave", leave);
     };
   }, []);
 
+  const at = rest === "corner" ? "left-[calc(100%-300px)] top-[calc(100%-260px)]" : "left-[calc(50%-210px)] top-[calc(50%-210px)] opacity-0";
   return (
     <span
       ref={ref}
       aria-hidden="true"
-      className="pointer-events-none absolute left-[calc(100%-300px)] top-[calc(100%-260px)] h-[420px] w-[420px] rounded-full transition-[left,top] duration-[350ms] ease-[cubic-bezier(0.2,0.7,0.2,1)]"
+      className={`pointer-events-none absolute -z-10 h-[420px] w-[420px] rounded-full transition-[left,top,opacity] duration-[350ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] ${at}`}
       style={{ background: "radial-gradient(circle, var(--blue-glow), transparent 70%)" }}
     />
   );

@@ -3,7 +3,8 @@ import { MCP_ENDPOINT_URL, MCP_GUIDE_URL, DEVELOPERS_URL } from "@/config/apiLau
 import { FollowGlow, ScrollReveal } from "./client";
 import { SectionLabel } from "./primitives";
 
-const tileStatic = "relative flex min-h-[300px] flex-col overflow-hidden rounded-2xl border p-9";
+// isolate keeps each card's glow (z-index -10) above the card's own background.
+const tileStatic = "relative isolate flex min-h-[300px] flex-col overflow-hidden rounded-2xl border p-9";
 const tileBase = `group ${tileStatic} no-underline transition-[border-color,transform] duration-200 hover:border-[var(--blue-border)] motion-safe:hover:-translate-y-0.5`;
 
 function Eyebrow({ children }: { children: string }) {
@@ -34,6 +35,7 @@ export default function Roles() {
         </h2>
 
         {/* Bento: 7/5 then 5/7, so the two rows don't line up into a plain grid. */}
+        {/* One glow follows the pointer across all four cards; see FollowGlow. */}
         <ScrollReveal className="mt-12 grid gap-4 lg:grid-cols-12">
           <Link href="/for-you/" className={`${tileBase} lg:col-span-7`} style={tile}>
             <FollowGlow />
@@ -49,6 +51,7 @@ export default function Roles() {
           </Link>
 
           <Link href="/for-you/" className={`${tileBase} lg:col-span-5`} style={tile}>
+            <FollowGlow rest="hidden" />
             <Eyebrow>Practice administrators &amp; billing</Eyebrow>
             <span className="mt-4 block text-[24px] font-bold leading-[1.25] tracking-[-0.02em]">
               One checklist per request. Fewer resubmissions.
@@ -60,6 +63,7 @@ export default function Roles() {
           </Link>
 
           <Link href="#contact" className={`${tileBase} lg:col-span-5`} style={tile}>
+            <FollowGlow rest="hidden" />
             <Eyebrow>Health systems</Eyebrow>
             <span className="mt-4 block text-[24px] font-bold leading-[1.25] tracking-[-0.02em]">
               Standardize screening across departments.
@@ -71,6 +75,7 @@ export default function Roles() {
           </Link>
 
           <div className={`${tileStatic} lg:col-span-7`} style={tile}>
+            <FollowGlow rest="hidden" />
             <Eyebrow>Developers</Eyebrow>
             <span className="mt-4 block max-w-[26ch] text-[24px] font-bold leading-[1.25] tracking-[-0.02em]">
               The same engine, as an API or an MCP server.
