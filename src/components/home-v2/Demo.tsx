@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Script from "next/script";
 import { useEffect, useRef } from "react";
 import { ScrollReveal } from "./client";
@@ -94,11 +95,20 @@ export default function Demo({ cloudName, publicId }: DemoProps) {
   );
 }
 
-// Stands in for the video until it's ready: the play mark is only a picture
-// (nothing plays yet), and the line under it says so.
+const card = (pct: number) => `color-mix(in srgb, var(--bg-card) ${pct}%, transparent)`;
+const SCRIM = `linear-gradient(to bottom, transparent 58%, ${card(88)} 100%), radial-gradient(ellipse at center, ${card(74)} 0%, ${card(42)} 45%, ${card(14)} 100%)`;
+
+// Stands in for the video until it's ready: a poster (a 16:9 crop of the real
+// report screen, 2336x1314), a play mark that is only a picture since nothing
+// plays yet, and a line that says so.
 function VideoPlaceholder() {
+  const sizes = "(min-width: 1148px) 1098px, calc(100vw - 50px)";
   return (
     <>
+      <Image src="/images/product/demo-poster-light.webp" alt="" fill sizes={sizes} className="object-cover dark:hidden" />
+      <Image src="/images/product/demo-poster-dark.webp" alt="" fill sizes={sizes} className="hidden object-cover dark:block" />
+      {/* Softens the poster around the play mark and behind the caption, in the card's own colour. */}
+      <span aria-hidden="true" className="absolute inset-0" style={{ background: SCRIM }} />
       <span
         aria-hidden="true"
         className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border bg-[var(--cta)] text-white shadow-[0_0_32px_rgba(59,130,246,0.35)] sm:h-[84px] sm:w-[84px]"
@@ -108,8 +118,13 @@ function VideoPlaceholder() {
           <path d="M7 4.5v15l12.5-7.5z" />
         </svg>
       </span>
-      <p className="absolute inset-x-0 bottom-5 m-0 text-center text-[13px] sm:bottom-7" style={{ color: "var(--muted)" }}>
-        Demo video coming soon
+      <p className="absolute inset-x-0 bottom-4 m-0 flex justify-center sm:bottom-7">
+        <span
+          className="rounded-full border px-3.5 py-1.5 text-[13px] leading-none"
+          style={{ background: "var(--bg-card)", borderColor: "var(--border)", color: "var(--muted)" }}
+        >
+          Demo video coming soon
+        </span>
       </p>
     </>
   );
