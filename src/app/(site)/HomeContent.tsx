@@ -22,9 +22,8 @@ export default function HomeContent() {
       <CoverageStrip />
       <Problem />
       <HowItWorks />
-      {/* Placeholder until the new demo video is ready. The previous video was
-          cloudName="diyenxuol" publicId="Introvideo_tvoo2t"; it didn't fit the 16:9 frame. */}
-      <Demo />
+      {/* 1920x1080 H.264, no sound. Leave videoSrc out to show the "coming soon" poster. */}
+      <Demo videoSrc="https://health.notedoctor.ai/media/notedoctor-demo.mp4" />
       <Proof />
       <Pricing />
       <Roles />
