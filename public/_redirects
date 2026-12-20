@@ -1,0 +1,8 @@
+# Cloudflare Pages redirects (copied to out/ by `next build`).
+# The old per-audience pages were folded into /for-you's tabs.
+/for-physicians        /for-you/  301
+/for-physicians/       /for-you/  301
+/for-healthcare        /for-you/  301
+/for-healthcare/       /for-you/  301
+/for-health-systems    /for-you/  301
+/for-health-systems/   /for-you/  301

@@ -3,8 +3,8 @@ import { Reveal } from "@/components/motion/Reveal";
 
 const stats = [
   { num: "50M+", label: "Medicare Advantage prior auth\nrequests per year" },
-  { num: "80%", label: "Of denials later\noverturned on appeal" },
-  { num: "2hrs", label: "Average physician time\nlost daily to admin" },
+  { num: "80%", label: "Of appealed denials\noverturned" },
+  { num: "13hrs", label: "Physician and staff time\non prior auth each week" },
 ];
 
 export default function Hero() {
@@ -16,9 +16,8 @@ export default function Hero() {
 
       {/* eyebrow */}
       <Reveal immediate>
-        <div className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[.12em] uppercase rounded-full px-4 py-1.5 mb-7 border"
-          style={{ color: "var(--blue-mid)", background: "var(--blue-dim)", borderColor: "rgba(59,130,246,0.2)" }}>
-          <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--blue)", boxShadow: "0 0 6px var(--blue)" }} />
+        <div className="inline-block text-[12px] font-semibold tracking-[.12em] uppercase underline decoration-2 underline-offset-[6px] mb-7"
+          style={{ color: "var(--blue-mid)", textDecorationColor: "rgba(59,130,246,0.45)" }}>
           AI-Powered Prior Authorization
         </div>
       </Reveal>
@@ -69,6 +68,16 @@ export default function Hero() {
           </div>
         ))}
       </Reveal>
+      <p className="text-[12px] mt-4" style={{ color: "var(--muted)" }}>
+        Sources:{" "}
+        <a href="https://www.kff.org/medicare/issue-brief/nearly-50-million-prior-authorization-requests-were-sent-to-medicare-advantage-insurers-in-2023/" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: "var(--muted)" }}>
+          KFF, Medicare Advantage 2023
+        </a>
+        {" · "}
+        <a href="https://www.ama-assn.org/press-center/ama-press-releases/ama-survey-prior-authorization-reform-pledge-falls-short-physicians" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: "var(--muted)" }}>
+          AMA Prior Authorization Physician Survey, 2025
+        </a>
+      </p>
     </section>
   );
 }

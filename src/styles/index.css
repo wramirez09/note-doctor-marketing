@@ -40,6 +40,14 @@
   --warn-dim:  rgba(180, 83, 9, 0.1);
   --shadow-lift: 0 24px 60px rgba(15, 23, 42, 0.12);
   --featured-bg: linear-gradient(145deg, #eaf1ff 0%, #ffffff 100%);
+  /* Redesign tokens. --cta keeps white button labels at 5.2:1 in both themes
+     (white on --blue in Midnight is only 3.7:1). */
+  --cta:         #2563eb;
+  --cta-hover:   #1d4ed8;
+  --line-strong: rgba(15, 23, 42, 0.16);
+  --blue-border: rgba(37, 99, 235, 0.25);
+  --ok-border:   rgba(21, 128, 61, 0.3);
+  --warn-border: rgba(180, 83, 9, 0.3);
 }
 
 .dark,
@@ -74,6 +82,186 @@
   --warn-dim:  rgba(251, 191, 36, 0.12);
   --shadow-lift: 0 24px 60px rgba(0, 0, 0, 0.4);
   --featured-bg: linear-gradient(145deg, #131d35 0%, #0f1522 100%);
+  --cta:         #2563eb;
+  --cta-hover:   #1d4ed8;
+  --line-strong: rgba(255, 255, 255, 0.12);
+  --blue-border: rgba(59, 130, 246, 0.25);
+  --ok-border:   rgba(74, 222, 128, 0.3);
+  --warn-border: rgba(251, 191, 36, 0.3);
+}
+
+/* ── Homepage redesign motion ───────────────────────────────────────────────
+   Everything here is progressive: with JavaScript off or reduced motion on,
+   content renders in its final, visible state. */
+
+/* ScrollReveal sets data-reveal="hidden" only from JS, only for sections
+   still below the fold, and only when motion is allowed. */
+[data-reveal="hidden"] > * {
+  opacity: 0;
+  transform: translateY(14px);
+}
+[data-reveal="shown"] > * {
+  transition: opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-reveal="shown"] > *:nth-child(2) { transition-delay: 70ms; }
+[data-reveal="shown"] > *:nth-child(3) { transition-delay: 140ms; }
+[data-reveal="shown"] > *:nth-child(4) { transition-delay: 210ms; }
+[data-reveal="shown"] > *:nth-child(5) { transition-delay: 280ms; }
+
+/* Nav and footer links: underline draws in on hover. */
+.nd-link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 250ms cubic-bezier(0.2, 0.7, 0.2, 1), color 200ms;
+}
+.nd-link-draw:hover,
+.nd-link-draw:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Problem timelines. Nothing moves until the timeline reaches the middle of
+   the screen; then "Without a screen" draws first while the second row waits,
+   dimmed, and "With NoteDoctor.AI" follows, then its note. Where scroll-driven
+   animations work the sequence follows the scroll, so scrolling back up runs it
+   in reverse, and on large screens the timeline holds in the middle (pinned)
+   while it plays, then lets go. Elsewhere it plays once, in the same order, when
+   the timeline crosses the middle (PlayOnView sets data-play). */
+.nd-rail-line {
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports not (animation-timeline: view()) {
+    [data-play="ready"] .nd-rail-line { transform: scaleX(0); }
+    [data-play="ready"] .nd-rail-dot { transform: scale(0); opacity: 0; }
+    [data-play="ready"] .nd-row-b { opacity: 0.3; }
+    [data-play="ready"] .nd-tl-note { opacity: 0; }
+    [data-play="play"] .nd-rail-line {
+      animation: nd-rail-line var(--rail-ms, 1400ms) cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+    [data-play="play"] .nd-rail-dot {
+      animation: nd-rail-dot 450ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: calc(var(--i, 0) * 230ms);
+    }
+    [data-play="play"] .nd-row-b { animation: nd-row-b 300ms ease-out 1400ms both; }
+    [data-play="play"] .nd-rail-short .nd-rail-line { animation-delay: 1700ms; }
+    [data-play="play"] .nd-rail-short .nd-rail-dot { animation-delay: calc(1700ms + var(--i, 0) * 230ms); }
+    [data-play="play"] .nd-tl-note { animation: nd-note 400ms ease-out 2700ms both; }
+  }
+  @supports (animation-timeline: view()) {
+    .nd-pin { view-timeline-name: --nd-pin; }
+    .nd-pin .nd-rail-line { animation: nd-rail-line linear both; animation-timeline: --nd-pin; }
+    .nd-pin .nd-rail-dot { animation: nd-rail-dot-scroll linear both; animation-timeline: --nd-pin; }
+    .nd-pin .nd-row-b { animation: nd-row-b linear both; animation-timeline: --nd-pin; }
+    .nd-pin .nd-tl-note { animation: nd-note linear both; animation-timeline: --nd-pin; }
+    /* Small screens: no pin. The track is just the timeline, so cover 50% is
+       the timeline centred on screen. */
+    .nd-pin .nd-rail-line { animation-range: cover 50% cover 62%; }
+    .nd-pin .nd-rail-short .nd-rail-line { animation-range: cover 64% cover 72%; }
+    .nd-pin .nd-row-b { animation-range: cover 62% cover 64%; }
+    .nd-pin .nd-tl-note { animation-range: cover 72% cover 76%; }
+    .nd-pin .nd-rail li:nth-child(1) > .nd-rail-dot { animation-range: cover 50% cover 51.6%; }
+    .nd-pin .nd-rail li:nth-child(2) > .nd-rail-dot { animation-range: cover 52% cover 53.6%; }
+    .nd-pin .nd-rail li:nth-child(3) > .nd-rail-dot { animation-range: cover 54% cover 55.6%; }
+    .nd-pin .nd-rail li:nth-child(4) > .nd-rail-dot { animation-range: cover 56% cover 57.6%; }
+    .nd-pin .nd-rail li:nth-child(5) > .nd-rail-dot { animation-range: cover 58% cover 59.6%; }
+    .nd-pin .nd-rail li:nth-child(6) > .nd-rail-dot { animation-range: cover 60% cover 61.6%; }
+    .nd-pin .nd-rail-short li:nth-child(1) > .nd-rail-dot { animation-range: cover 64% cover 65.6%; }
+    .nd-pin .nd-rail-short li:nth-child(2) > .nd-rail-dot { animation-range: cover 66% cover 67.6%; }
+    .nd-pin .nd-rail-short li:nth-child(3) > .nd-rail-dot { animation-range: cover 68% cover 69.6%; }
+    .nd-pin .nd-rail-short li:nth-child(4) > .nd-rail-dot { animation-range: cover 70% cover 71.6%; }
+    /* Large screens: a 60vh stage pins at 20vh, which holds the timeline in the
+       middle of the screen for 150vh of scrolling (track 210vh, so the pin runs
+       from cover 25.81% to 74.19%). */
+    @media (min-width: 1024px) and (min-height: 640px) {
+      .nd-pin { height: 210vh; }
+      .nd-pin-stage {
+        position: sticky;
+        top: 20vh;
+        height: 60vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .nd-pin-stage > .nd-rails { margin-top: 0; }
+      .nd-pin .nd-rail-line { animation-range: cover 27.74% cover 45.16%; }
+      .nd-pin .nd-rail-short .nd-rail-line { animation-range: cover 49.03% cover 60.65%; }
+      .nd-pin .nd-row-b { animation-range: cover 45.16% cover 48.06%; }
+      .nd-pin .nd-tl-note { animation-range: cover 61.61% cover 65.48%; }
+      .nd-pin .nd-rail li:nth-child(1) > .nd-rail-dot { animation-range: cover 27.74% cover 29.68%; }
+      .nd-pin .nd-rail li:nth-child(2) > .nd-rail-dot { animation-range: cover 30.65% cover 32.58%; }
+      .nd-pin .nd-rail li:nth-child(3) > .nd-rail-dot { animation-range: cover 33.55% cover 35.48%; }
+      .nd-pin .nd-rail li:nth-child(4) > .nd-rail-dot { animation-range: cover 36.45% cover 38.39%; }
+      .nd-pin .nd-rail li:nth-child(5) > .nd-rail-dot { animation-range: cover 39.35% cover 41.29%; }
+      .nd-pin .nd-rail li:nth-child(6) > .nd-rail-dot { animation-range: cover 42.26% cover 44.19%; }
+      .nd-pin .nd-rail-short li:nth-child(1) > .nd-rail-dot { animation-range: cover 49.03% cover 50.97%; }
+      .nd-pin .nd-rail-short li:nth-child(2) > .nd-rail-dot { animation-range: cover 51.94% cover 53.87%; }
+      .nd-pin .nd-rail-short li:nth-child(3) > .nd-rail-dot { animation-range: cover 54.84% cover 56.77%; }
+      .nd-pin .nd-rail-short li:nth-child(4) > .nd-rail-dot { animation-range: cover 57.74% cover 59.68%; }
+    }
+  }
+}
+@keyframes nd-rail-line {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes nd-rail-dot {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.35); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes nd-rail-dot-scroll {
+  0%   { transform: scale(0); opacity: 0; }
+  70%  { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes nd-row-b {
+  from { opacity: 0.3; }
+  to   { opacity: 1; }
+}
+@keyframes nd-note {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Parallax, hero only. The product shot sits tipped back and settles flat as
+   it scrolls into view, while the glows behind it drift at a slower rate.
+   Scroll-driven CSS, so no JS and no layout shift; browsers without
+   animation-timeline show everything flat and still. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .nd-tilt {
+      transform-origin: 50% 100%;
+      animation: nd-tilt linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .nd-drift {
+      animation: nd-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 1000px;
+    }
+  }
+}
+@keyframes nd-tilt {
+  from { transform: perspective(1600px) rotateX(9deg) scale(0.96); }
+  to   { transform: none; }
+}
+/* `translate`, not `transform`, so it adds to the glows' own centering. */
+@keyframes nd-drift {
+  to { translate: 0 200px; }
+}
+
+/* A screenshot eases in a touch inside its clipped frame on hover. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .nd-zoom img {
+    transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .nd-zoom:hover img {
+    transform: scale(1.02);
+  }
 }
 
 /* Inherited text color was resolved at <body>, so a scoped panel resets it. */

@@ -19,10 +19,9 @@ export default function ApiCallout() {
 
         <div className="relative">
           <div
-            className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[.12em] uppercase rounded-full px-4 py-1.5 border"
-            style={{ color: "var(--blue-mid)", background: "var(--blue-dim)", borderColor: "rgba(59,130,246,0.2)" }}
+            className="inline-block text-[12px] font-semibold tracking-[.12em] uppercase underline decoration-2 underline-offset-[6px]"
+            style={{ color: "var(--blue-mid)", textDecorationColor: "rgba(59,130,246,0.45)" }}
           >
-            <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--blue)", boxShadow: "0 0 6px var(--blue)" }} />
             New · Public beta
           </div>
 
@@ -31,8 +30,8 @@ export default function ApiCallout() {
           </h2>
 
           <p className="text-[16px] leading-[1.6] max-w-[46ch]" style={{ color: "var(--muted)" }}>
-            Included with every subscription. Issue a scoped key, POST a case, and get a readiness determination back in
-            seconds.
+            Included with every subscription. Issue a scoped key, POST a case, and get a structured prior authorization
+            determination back.
           </p>
 
           <div className="flex flex-wrap gap-3 mt-6">
@@ -62,18 +61,18 @@ export default function ApiCallout() {
         >
           <p style={{ color: "rgba(240,244,255,0.4)" }}>{"# screen a case"}</p>
           <p>
-            <span style={{ color: "#4ade80" }}>POST</span> /v1/agents/runs
+            <span style={{ color: "#4ade80" }}>POST</span> /api/v1/agents
           </p>
-          <p style={{ color: "var(--blue-mid)" }}>{"  Authorization: Bearer $ND_API_KEY"}</p>
+          <p style={{ color: "var(--blue-mid)" }}>{"  Authorization: Bearer $NOTEDOCTOR_API_KEY"}</p>
           <p>
             {"  "}
-            {'{ "payer", "procedure", "note_id" }'}
+            {'{ "messages": [{ "role": "user", "content": "…" }] }'}
           </p>
           <br />
-          <p style={{ color: "rgba(240,244,255,0.4)" }}>{"# => readiness determination"}</p>
+          <p style={{ color: "rgba(240,244,255,0.4)" }}>{"# => prior auth determination"}</p>
           <p>
             {"  "}
-            <span style={{ color: "var(--blue-mid)" }}>&quot;readiness&quot;</span>: <span style={{ color: "#fbbf24" }}>0.92</span>
+            <span style={{ color: "var(--blue-mid)" }}>&quot;priorAuthRequired&quot;</span>: <span style={{ color: "#4ade80" }}>&quot;CONDITIONAL&quot;</span>
           </p>
         </div>
       </div>

@@ -1,65 +1,23 @@
-import About from "@/components/About";
-// import Breadcrumb from "@/components/Common/Breadcrumb";
-import { Metadata } from "next";
-import { Services } from "./services";
-import { Services2 } from "./services2";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-import { StructuredData } from "@/components/StructuredData";
-
+// This page was folded into /for-you's tabs. public/_redirects asks Cloudflare
+// for a 301, but that rule isn't applied on every deploy, so the exported page
+// also redirects with an instant meta refresh (React hoists it into <head>).
+// That works without JavaScript, on any host. Next's redirect() doesn't: in a
+// static export it only redirects from the client-side JavaScript payload.
 export const metadata: Metadata = {
-  title:
-    "AI Platform for Health Systems & Hospitals | NoteDoctor.AI",
-  description:
-    "Support entire health systems with NoteDoctor.AI — AI-powered patient record analytics, trial matching, population insights, operational intelligence & provider tools. Secure, scalable, institution-grade.",
-  openGraph: {
-    type: "website",
-    url: "https://NoteDoctor.AI/about",
-    title:
-      "AI Platform for Health Systems & Hospitals | NoteDoctor.AI",
-    description:
-      "Support entire health systems with NoteDoctor.AI — AI-powered patient record analytics, trial matching, population insights, operational intelligence & provider tools. Secure, scalable, institution-grade.",
-    images: [
-      {
-        url: "https://NoteDoctor.AI/opengraph-image.jpg",
-        width: 1200,
-        height: 630,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title:
-      "About NoteDoctor.AI | Transforming Healthcare with AI-Powered Innovation",
-    description:
-      "Learn about NoteDoctor.AI, a pioneer in AI-driven healthcare solutions. Our mission is to revolutionize medical coding with cutting-edge technology, enhancing accuracy, efficiency, and profitability for healthcare organizations globally.",
-    images: ["https://NoteDoctor.AI/opengraph-image.jpg"],
-  },
+  alternates: { canonical: "/for-you/" },
+  robots: { index: false, follow: true },
 };
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "about page",
-  headline: metadata.title,
-  description: metadata.description,
-  author: [
-    {
-      "@type": "Person",
-      name: "Mitesh Patel",
-    },
-  ],
-  datePublished: "2022-09-14T09:00:00.000Z",
-};
-const AboutPage = () => {
+export default function Page() {
   return (
-    <main>
-      <StructuredData data={structuredData} />
-      {/* <Breadcrumb pageName="For Health Systems" /> */}
-      <About />
-      <Services />
-      {/* <hr style={{ opacity: "15%" }} className="mt-5" /> */}
-      <Services2 />
+    <main className="px-6 py-32 text-center">
+      <meta httpEquiv="refresh" content="0;url=/for-you/" />
+      <p>
+        This page has moved to <Link href="/for-you/">For You</Link>.
+      </p>
     </main>
   );
-};
-
-export default AboutPage;
+}

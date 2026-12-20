@@ -12,7 +12,8 @@ import {
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { DEVELOPERS_URL, MCP_GUIDE_URL } from "@/config/apiLaunch";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 import classes from "./index.module.css";
@@ -56,7 +57,6 @@ export function HeaderWithMenu() {
   const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] =
     useDisclosure(false);
   const pathUrl = usePathname();
-  const router = useRouter();
 
   const isActiveLink = (path: string) => pathUrl === path;
   // Either developer page lights the parent up.
@@ -80,13 +80,10 @@ export function HeaderWithMenu() {
               className={`${classes.group} w-full`}
             >
               {/* Logo + brand name */}
-              <div
-                className="flex items-center gap-2 cursor-pointer py-4"
-                onClick={() => router.push("/")}
-              >
+              <Link href="/" className="flex items-center gap-2 cursor-pointer py-4">
                 <Image
                   src="/images/logo/nd_logo.svg"
-                  alt="logo"
+                  alt=""
                   width={35}
                   height={35}
                   className="header-logo"
@@ -94,7 +91,7 @@ export function HeaderWithMenu() {
                 <span className="text-sm font-semibold tracking-tight" style={{ color: "var(--text)" }}>
                   NoteDoctor.AI
                 </span>
-              </div>
+              </Link>
 
               {/* Centered nav links */}
               <Group
@@ -103,24 +100,23 @@ export function HeaderWithMenu() {
                 visibleFrom="lg"
                 className="absolute left-1/2 -translate-x-1/2"
               >
-                <div
-                  className={`${classes.link} ${isActiveLink("/") ? classes.activeLink : ""}`}
-                  onClick={() => router.push("/")}
-                >
-                  Home
-                </div>
-                <div
+                {/* Real links, not click handlers: crawlers only follow an
+                    <a href>, and these are the only links to /for-you. */}
+                <Link href="/#how" className={classes.link}>
+                  How it works
+                </Link>
+                <Link
+                  href="/for-you"
                   className={`${classes.link} ${isActiveLink("/for-you") ? classes.activeLink : ""}`}
-                  onClick={() => router.push("/for-you")}
                 >
                   For You
-                </div>
-                <div
+                </Link>
+                <Link
+                  href="/pricing"
                   className={`${classes.link} ${isActiveLink("/pricing") ? classes.activeLink : ""}`}
-                  onClick={() => router.push("/pricing")}
                 >
                   Pricing
-                </div>
+                </Link>
                 <Menu
                   trigger="click-hover"
                   openDelay={80}
@@ -149,7 +145,8 @@ export function HeaderWithMenu() {
                     {DEVELOPER_LINKS.map((item) => (
                       <Menu.Item
                         key={item.href}
-                        onClick={() => router.push(item.href)}
+                        component={Link}
+                        href={item.href}
                         styles={{
                           item: {
                             background: isActiveLink(item.href)
@@ -164,35 +161,25 @@ export function HeaderWithMenu() {
                     ))}
                   </Menu.Dropdown>
                 </Menu>
-                <div
-                  className={`${classes.link}`}
-                  onClick={() => router.push("/#contact")}
-                >
-                  Contact Us
-                </div>
               </Group>
 
               {/* Right side */}
               <div className="flex items-center gap-3">
                 <div className="hidden lg:flex items-center gap-3">
                   <ThemeSwitcher />
+                  {/* One primary action sitewide: Get started. Log in is a quiet text link. */}
                   <a
-                    href="https://app.NoteDoctor.AI/auth/login"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[13px] font-semibold px-6 py-1.5 rounded-[9px] transition-all hover:-translate-y-0.5 inline-block"
-                    style={{ background: "var(--text)", color: "var(--bg)" }}
+                    href="https://app.notedoctor.ai/auth/login"
+                    className="nd-link-draw inline-flex min-h-[44px] items-center px-2 text-[14px] font-medium no-underline transition-colors hover:text-[var(--text)]"
+                    style={{ color: "rgb(var(--ink-rgb) / 0.8)" }}
                   >
-                    Login
+                    Log in
                   </a>
                   <a
-                    href="https://app.NoteDoctor.AI/auth/sign-up"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white text-[13px] font-semibold px-6 py-1.5 rounded-[9px] transition-all hover:-translate-y-0.5 inline-block"
-                    style={{ background: "var(--blue)", boxShadow: "0 0 32px rgba(59,130,246,0.35)" }}
+                    href="https://app.notedoctor.ai/auth/sign-up"
+                    className="inline-flex min-h-[44px] items-center rounded-[9px] bg-[var(--cta)] px-[18px] text-[14px] font-semibold text-white no-underline shadow-[0_0_32px_rgba(59,130,246,0.35)] transition-all hover:bg-[var(--cta-hover)] motion-safe:hover:-translate-y-0.5"
                   >
-                    Subscribe
+                    Get started
                   </a>
                 </div>
                 <Burger
@@ -222,33 +209,23 @@ export function HeaderWithMenu() {
         <ScrollArea h={`calc(100vh - ${rem(80)})`} mx="-lg">
           <Divider my="lg" />
 
-          <div
-            className={`${classes.link} ${isActiveLink("/") ? classes.activeLink : ""}`}
-            onClick={() => {
-              router.push("/");
-              closeDrawer();
-            }}
-          >
-            Home
-          </div>
-          <div
+          <Link href="/#how" className={classes.link} onClick={closeDrawer}>
+            How it works
+          </Link>
+          <Link
+            href="/for-you"
             className={`${classes.link} ${isActiveLink("/for-you") ? classes.activeLink : ""}`}
-            onClick={() => {
-              router.push("/for-you");
-              closeDrawer();
-            }}
+            onClick={closeDrawer}
           >
             For You
-          </div>
-          <div
+          </Link>
+          <Link
+            href="/pricing"
             className={`${classes.link} ${isActiveLink("/pricing") ? classes.activeLink : ""}`}
-            onClick={() => {
-              router.push("/pricing");
-              closeDrawer();
-            }}
+            onClick={closeDrawer}
           >
             Pricing
-          </div>
+          </Link>
           {/* No dropdown in the drawer: there is room to just show both, and a
               tap-to-expand would hide the MCP page behind an extra tap. */}
           <div
@@ -257,26 +234,18 @@ export function HeaderWithMenu() {
             Developers
           </div>
           {DEVELOPER_LINKS.map((item) => (
-            <div
+            <Link
               key={item.href}
+              href={item.href}
               className={`${classes.link} ${isActiveLink(item.href) ? classes.activeLink : ""} !pl-8 !py-2 !text-[13px]`}
-              onClick={() => {
-                router.push(item.href);
-                closeDrawer();
-              }}
+              onClick={closeDrawer}
             >
               {item.label}
-            </div>
+            </Link>
           ))}
-          <div
-            className={`${classes.link}`}
-            onClick={() => {
-              router.push("/#contact");
-              closeDrawer();
-            }}
-          >
-            Contact Us
-          </div>
+          <Link href="/#contact" className={classes.link} onClick={closeDrawer}>
+            Contact
+          </Link>
 
           <Divider my="lg" />
 
@@ -286,22 +255,17 @@ export function HeaderWithMenu() {
 
           <Group justify="center" pb="xl" px="lg">
             <a
-              href="https://app.NoteDoctor.AI/auth/login"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[15px] font-semibold px-8 py-3.5 rounded-[9px] transition-all hover:-translate-y-0.5 inline-block"
-              style={{ background: "var(--text)", color: "var(--bg)" }}
+              href="https://app.notedoctor.ai/auth/login"
+              className="inline-flex min-h-[48px] items-center rounded-[9px] border px-8 text-[15px] font-semibold no-underline"
+              style={{ borderColor: "var(--line-strong)", color: "var(--text)" }}
             >
-              Login
+              Log in
             </a>
             <a
-              href="https://app.NoteDoctor.AI/auth/sign-up"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white text-[15px] font-semibold px-8 py-3.5 rounded-[9px] transition-all hover:-translate-y-0.5 inline-block"
-              style={{ background: "var(--blue)", boxShadow: "0 0 32px rgba(59,130,246,0.35)" }}
+              href="https://app.notedoctor.ai/auth/sign-up"
+              className="inline-flex min-h-[48px] items-center rounded-[9px] bg-[var(--cta)] px-8 text-[15px] font-semibold text-white no-underline shadow-[0_0_32px_rgba(59,130,246,0.35)]"
             >
-              Subscribe
+              Get started
             </a>
           </Group>
         </ScrollArea>

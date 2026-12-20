@@ -5,31 +5,29 @@ import "../styles/index.css";
 import "../styles/prism-vsc-dark-plus.css";
 import Script from "next/script";
 import ClientLayout from "./ClientLayout";
+import { pageMetadata, SITE_URL } from "@/config/seo";
 
 // Google Analytics 4 — NoteDoctor.AI_Marketing account/property (G-XR7VW0E6ZF).
 // Loaded only in production so local dev doesn't pollute the property.
 const GA_MEASUREMENT_ID = "G-XR7VW0E6ZF";
 const isProduction = process.env.NODE_ENV === "production";
 
+// Pages set their own title, description and canonical through
+// pageMetadata(). What is here is the fallback, plus metadataBase, which
+// turns every relative URL (canonicals, og:url, and the file-based
+// opengraph-image.jpg / twitter-image.jpg) into an absolute notedoctor.ai one.
+// Without it Next.js resolves them against http://localhost:3000.
 export const metadata: Metadata = {
-  title: "NoteDoctor.AI | AI-Powered Prior Authorization Screening",
-  description:
-    "NoteDoctor.AI streamlines prior authorization screening with AI-driven solutions, helping healthcare providers cut red tape, reduce physician burnout, and deliver patient care without delays.",
-  openGraph: {
-    type: "website",
-    url: "https://NoteDoctor.AI/",
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata({
     title: "NoteDoctor.AI | AI-Powered Prior Authorization Screening",
     description:
-      "NoteDoctor.AI streamlines prior authorization screening with AI-driven solutions, helping healthcare providers cut red tape, reduce physician burnout, and deliver patient care without delays.",
-    images: [{ url: "https://NoteDoctor.AI/images/logo/nd_logo.svg" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "NoteDoctor.AI | AI-Powered Prior Authorization Screening",
-    description:
-      "NoteDoctor.AI streamlines prior authorization screening with AI-driven solutions, helping healthcare providers cut red tape, reduce physician burnout, and deliver patient care without delays.",
-    images: ["https://NoteDoctor.AI/images/logo/nd_logo.svg"],
-  },
+      "AI prior authorization screening for physicians and health systems: check Medicare and commercial payer requirements before you submit.",
+    path: "/",
+  }),
+  // The fallback must not claim to be the homepage on every page that
+  // forgets to set its own canonical.
+  alternates: undefined,
 };
 
 export default function RootLayout({
