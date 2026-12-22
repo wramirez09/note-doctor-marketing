@@ -57,7 +57,7 @@ export default function FreePlanAnnouncement() {
             ))}
           </ul>
           <p className="mt-2 border-t border-ink/10 pt-4 text-sm leading-relaxed text-ink/70">
-            Your allowance resets monthly on your signup date. Unused queries don’t roll over.
+            Your allowance resets once, one month after signup. Unused queries don’t roll over.
           </p>
         </figure>
       </div>
