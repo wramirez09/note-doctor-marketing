@@ -67,9 +67,9 @@ export default function ApiAnnouncement() {
             </svg>
             <span style={{ color: "var(--muted)" }}>
               <b className="font-semibold" style={{ color: "var(--text)" }}>
-                Available now to current subscribers
+                API access is included on every plan.
               </b>{" "}
-              — included with your plan at no extra cost. Issue a key from your dashboard and start building today.
+              On Free, API lookups count toward your monthly query limit.
             </span>
           </div>
 

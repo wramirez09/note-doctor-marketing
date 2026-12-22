@@ -1,6 +1,7 @@
 'use client';
 
 import React from "react";
+import { FREE_OFFER, FREE_SIGNUP_URL, PRO_SIGNUP_URL } from "@/config/freePlan";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 
 
@@ -60,6 +61,12 @@ function UsageExample({ label, calls, cost }: UsageExampleProps) {
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
 export default function PricingContent() {
+  const freeFeatures = [
+    { label: "One shared limit for screenings, follow-ups, API lookups, and MCP lookups", highlight: true },
+    { label: "Monthly resets on your signup anniversary" },
+    { label: "No rollover or automatic charges" },
+  ];
+
   const proFeatures = [
     { label: "AI-driven prior authorization screening", highlight: true },
 
@@ -154,7 +161,7 @@ export default function PricingContent() {
           gap: 24px;
           flex-wrap: wrap;
           padding: 0 24px 80px;
-          max-width: 1000px;
+          max-width: 1200px;
           margin: 0 auto;
           position: relative; z-index: 1;
         }
@@ -170,7 +177,9 @@ export default function PricingContent() {
           background: var(--nd-bg-card);
           border: 1px solid var(--nd-border);
           border-radius: 18px;
-          padding: 40px 36px;
+          display: flex;
+          flex-direction: column;
+          padding: 36px clamp(22px, 2.3vw, 32px);
           flex: 1 1 320px;
           max-width: 420px;
           position: relative;
@@ -204,6 +213,11 @@ export default function PricingContent() {
           font-size: 14px; color: var(--nd-muted); line-height: 1.6; margin-bottom: 32px;
         }
 
+        @media (min-width: 1080px) {
+          .nd-card-desc { min-height: 4.8em; }
+          .nd-price-row { min-height: 48px; align-items: center; }
+        }
+
         /* price */
         .nd-price-row {
           display: flex; align-items: baseline; gap: 4px; margin-bottom: 6px;
@@ -228,6 +242,7 @@ export default function PricingContent() {
 
         /* features */
         .nd-feature-list {
+          flex: 1;
           list-style: none; display: flex; flex-direction: column;
           gap: 14px; margin-bottom: 36px; padding: 0;
         }
@@ -323,14 +338,37 @@ export default function PricingContent() {
           </Reveal>
           <Reveal immediate delay={0.24}>
             <p>
-              One straightforward plan — a flat monthly base plus pay-as-you-go
-              usage. Only pay for what you actually use.
+              Try NoteDoctor.AI free. Upgrade to Pro for ongoing screening
+              or talk to us about your health system’s needs.
             </p>
           </Reveal>
         </section>
 
         {/* CARDS */}
         <RevealGroup immediate delay={0.3} className="nd-cards-wrap">
+
+          <RevealItem className="nd-card-slot">
+            <div className="nd-card">
+              <div className="nd-card-label">New plan</div>
+              <div className="nd-card-name">NoteDoctor Free</div>
+              <div className="nd-card-desc">
+                Check requests against payer guidelines with {FREE_OFFER} from signup.
+              </div>
+              <div>
+                <div className="nd-price-row">
+                  <div className="nd-price-dollar">$0</div>
+                  <div className="nd-price-period">/ month</div>
+                </div>
+                <div className="nd-price-usage">
+                  <div className="nd-dot" />
+                  No credit card required
+                </div>
+              </div>
+              <div className="nd-divider" />
+              <FeatureList items={freeFeatures} />
+              <a href={FREE_SIGNUP_URL} className="nd-btn-ghost">Create free account</a>
+            </div>
+          </RevealItem>
 
           {/* Pro */}
           <RevealItem className="nd-card-slot">
@@ -339,8 +377,7 @@ export default function PricingContent() {
               <div className="nd-card-label">Core Plan</div>
               <div className="nd-card-name">NoteDoctor Pro</div>
               <div className="nd-card-desc">
-                Everything you need to screen prior authorizations, catch denials
-                before they happen, and keep patients moving.
+                Screen requests throughout the month with no monthly query limit.
               </div>
 
               <div>
@@ -356,7 +393,7 @@ export default function PricingContent() {
 
               <div className="nd-divider" />
               <FeatureList items={proFeatures} />
-              <a href="https://app.notedoctor.ai/auth/sign-up" target="_blank" rel="noopener noreferrer" className="nd-btn-primary">Subscribe — $25 / mo</a>
+              <a href={PRO_SIGNUP_URL} target="_blank" rel="noopener noreferrer" className="nd-btn-primary">Subscribe — $25 / mo</a>
             </div>
           </RevealItem>
 
@@ -371,7 +408,7 @@ export default function PricingContent() {
               </div>
 
               <div>
-                <div className="nd-price-row" style={{ marginBottom: 14 }}>
+                <div className="nd-price-row">
                   <div className="nd-price-dollar" style={{ fontSize: 38 }}>Custom</div>
                 </div>
                 <div className="nd-price-usage">
@@ -391,7 +428,7 @@ export default function PricingContent() {
         {/* USAGE EXPLAINER */}
         <div className="nd-usage-explainer">
           <Reveal className="nd-usage-box">
-            <h2>How usage pricing works</h2>
+            <h2>How Pro usage pricing works</h2>
             <p>
               Each time NoteDoctor.AI runs an AI screening — analyzing a note,
               checking payer criteria, or flagging a documentation gap — that

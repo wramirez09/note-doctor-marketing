@@ -53,7 +53,7 @@ const checkItems = [
 const metrics = [
   { num: "13 hrs", label: "saved per physician per week", sub: "That's more than 600 hours a year back in your hands." },
   { num: "40%", label: "of denials are technically incorrect", sub: "We help you win those back — before they're ever denied." },
-  { num: "$0.02", label: "per AI screening call", sub: "Less than the cost of a stamp. Starts at $25/mo flat." },
+  { num: "$0.02", label: "per AI screening call", sub: "Pro costs $25 a month plus usage. Start with the Free plan." },
 ];
 
 /** `tabs` is the For You role switcher, shown at the top of this section. */

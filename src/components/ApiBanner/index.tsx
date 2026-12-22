@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BANNER_DISMISS_KEY, MCP_GUIDE_URL } from "@/config/apiLaunch";
+import { FREE_OFFER } from "@/config/freePlan";
+
+const BANNER_DISMISS_KEY = "nd-free-plan-banner-dismissed-v1";
 
 const BANNER_HEIGHT = 44;
 
@@ -78,25 +80,21 @@ export default function ApiBanner() {
   return (
     <div
       className="hidden sm:flex fixed left-0 top-0 z-[1000] w-full items-center justify-center gap-3.5 px-6 text-[14px] text-white flex-wrap"
-      style={{ height: BANNER_HEIGHT, background: "linear-gradient(90deg,#2f86d5,#238dd2 60%,#1c79b8)" }}
+      style={{ height: BANNER_HEIGHT, background: "linear-gradient(90deg,#1d4ed8,#2563eb 60%,#1d4ed8)" }}
     >
       <span className="text-[10.5px] font-bold tracking-[.08em] uppercase rounded-full px-2.5 py-1" style={{ background: "rgba(255,255,255,0.2)" }}>
         New
       </span>
 
-      <span className="max-sm:hidden">
-        <b className="font-bold">NoteDoctor.AI now speaks MCP</b> — connect Claude, Cursor or any MCP client to the
-        screening engine.
-      </span>
-      <span className="sm:hidden">
-        <b className="font-bold">NoteDoctor.AI now speaks MCP</b>
+      <span>
+        <b className="font-bold">Free plan</b> · {FREE_OFFER}
       </span>
 
       <Link
-        href={MCP_GUIDE_URL}
+        href="#free-plan"
         className="inline-flex items-center gap-1.5 font-bold text-white underline underline-offset-[3px] whitespace-nowrap"
       >
-        See how
+        See details
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5">
           <path d="M5 12h14M13 6l6 6-6 6" />
         </svg>

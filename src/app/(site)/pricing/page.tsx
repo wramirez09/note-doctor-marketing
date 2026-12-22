@@ -1,3 +1,4 @@
+import { FREE_OFFER } from "@/config/freePlan";
 import { pageMetadata } from "@/config/seo";
 import PricingContent from "./PricingContent";
 
@@ -6,7 +7,7 @@ import PricingContent from "./PricingContent";
 export const metadata = pageMetadata({
   title: "Pricing | NoteDoctor.AI Prior Authorization Screening",
   description:
-    "NoteDoctor Pro is $25 a month plus $0.02 per AI screening call, with API and MCP access included. Enterprise plans for health systems.",
+    `Start free with ${FREE_OFFER}. Compare NoteDoctor Free, Pro ($25 a month plus $0.02 per AI screening call), and Enterprise.`,
   path: "/pricing/",
 });
 

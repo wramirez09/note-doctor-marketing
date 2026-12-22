@@ -1,3 +1,4 @@
+import { FREE_SIGNUP_URL } from "@/config/freePlan";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 
@@ -44,11 +45,11 @@ export default function Hero() {
       </Reveal>
 
       <Reveal immediate delay={0.36} className="flex items-center justify-center gap-4 flex-wrap">
-        <Link href="#contact"
+        <a href={FREE_SIGNUP_URL}
           className="text-white text-[15px] font-semibold px-8 py-3.5 rounded-[9px] transition-all hover:-translate-y-0.5"
           style={{ background: "var(--blue)", boxShadow: "0 0 32px rgba(59,130,246,0.35)" }}>
-          Get Started Today
-        </Link>
+          Start free
+        </a>
         <Link href="#how"
           className="text-[15px] font-medium px-6 py-3.5 rounded-[9px] border transition-all hover:bg-ink/5"
           style={{ color: "var(--text)", borderColor: "var(--border)" }}>

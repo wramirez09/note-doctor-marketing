@@ -329,10 +329,9 @@ export default function DevelopersPage() {
               </span>
               <span style={{ color: "var(--muted)" }}>
                 <b className="font-semibold" style={{ color: "var(--text)" }}>
-                  Now available to current subscribers
+                  API access is included on every plan.
                 </b>{" "}
-                — API access is included with your existing plan at no extra cost. Issue a key from your dashboard and
-                start building today.
+                On Free, API lookups count toward your monthly query limit. Create a key in your dashboard to get started.
               </span>
             </div>
 

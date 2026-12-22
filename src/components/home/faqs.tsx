@@ -1,4 +1,7 @@
 import React from "react";
+import { FREE_MONTHS, FREE_OFFER } from "@/config/freePlan";
+
+const freePlanAnswer = `You get ${FREE_OFFER} from signup. Screenings, follow-up questions, API lookups, and MCP lookups each count as one query when they start. Your allowance resets on your monthly signup anniversary. Unused queries don’t roll over. After ${FREE_MONTHS} months, you’ll need to upgrade to keep screening. You won’t be charged automatically.`;
 
 /**
  * The homepage FAQ. `a` is what the accordion shows; `text` is the same
@@ -8,6 +11,11 @@ import React from "react";
  * Not a client module, so the server page can read it for the JSON-LD.
  */
 export const faqs: { q: string; a: React.ReactNode; text: string }[] = [
+  {
+    q: "How does the Free plan work?",
+    a: freePlanAnswer,
+    text: freePlanAnswer,
+  },
   {
     q: "What is prior authorization?",
     a: "Prior authorization is a review process used by health plans and insurance companies to determine whether a requested medical service, procedure, or medication is medically necessary and appropriate based on established clinical guidelines.",

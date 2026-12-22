@@ -15,6 +15,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DEVELOPERS_URL, MCP_GUIDE_URL } from "@/config/apiLaunch";
+import { FREE_SIGNUP_URL } from "@/config/freePlan";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 import classes from "./index.module.css";
 
@@ -183,13 +184,13 @@ export function HeaderWithMenu() {
                     Login
                   </a>
                   <a
-                    href="https://app.notedoctor.ai/auth/sign-up"
+                    href={FREE_SIGNUP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-white text-[13px] font-semibold px-6 py-1.5 rounded-[9px] transition-all hover:-translate-y-0.5 inline-block"
                     style={{ background: "var(--blue)", boxShadow: "0 0 32px rgba(59,130,246,0.35)" }}
                   >
-                    Subscribe
+                    Sign up free
                   </a>
                 </div>
                 <Burger
@@ -278,13 +279,13 @@ export function HeaderWithMenu() {
               Login
             </a>
             <a
-              href="https://app.notedoctor.ai/auth/sign-up"
+              href={FREE_SIGNUP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="text-white text-[15px] font-semibold px-8 py-3.5 rounded-[9px] transition-all hover:-translate-y-0.5 inline-block"
               style={{ background: "var(--blue)", boxShadow: "0 0 32px rgba(59,130,246,0.35)" }}
             >
-              Subscribe
+              Sign up free
             </a>
           </Group>
         </ScrollArea>
