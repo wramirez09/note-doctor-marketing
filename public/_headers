@@ -1,0 +1,5 @@
+/promo/*
+  X-Robots-Tag: noindex
+
+/promo/files/*
+  Content-Disposition: attachment
