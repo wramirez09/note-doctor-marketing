@@ -7,7 +7,7 @@ import { FREE_OFFER } from "@/config/freePlan";
 
 const BANNER_DISMISS_KEY = "nd-free-plan-banner-dismissed-v1";
 
-const BANNER_HEIGHT = 44;
+const BANNER_HEIGHT = 40;
 
 /** Matches the `hidden sm:flex` below — the bar does not render under 640px. */
 const SM_QUERY = "(min-width: 640px)";
@@ -78,24 +78,28 @@ export default function ApiBanner() {
   if (!visible) return null;
 
   return (
+    // Quiet on purpose: a bright full-width bar out-shouted the page's primary
+    // action. It still sits first, but reads as news, not a call to action.
     <div
-      className="hidden sm:flex fixed left-0 top-0 z-[1000] w-full items-center justify-center gap-3.5 px-6 text-[14px] text-white flex-wrap"
-      style={{ height: BANNER_HEIGHT, background: "linear-gradient(90deg,#1d4ed8,#2563eb 60%,#1d4ed8)" }}
+      className="hidden sm:flex fixed left-0 top-0 z-[1000] w-full items-center justify-center gap-3 border-b px-6 text-[13px] flex-wrap"
+      style={{ height: BANNER_HEIGHT, background: "var(--bg2)", borderColor: "var(--border)", color: "var(--muted)" }}
     >
-      <span className="text-[10.5px] font-bold tracking-[.08em] uppercase rounded-full px-2.5 py-1" style={{ background: "rgba(255,255,255,0.2)" }}>
+      <span
+        className="rounded-full border px-2 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-[.08em]"
+        style={{ background: "var(--blue-dim)", borderColor: "var(--blue-border)", color: "var(--blue-mid)" }}
+      >
         New
       </span>
 
-      <span>
-        <b className="font-bold">Free plan</b> · {FREE_OFFER}
-      </span>
+      <span>Free plan · {FREE_OFFER}</span>
 
       <Link
         href="#free-plan"
-        className="inline-flex items-center gap-1.5 font-bold text-white underline underline-offset-[3px] whitespace-nowrap"
+        className="inline-flex items-center gap-1 whitespace-nowrap font-semibold no-underline"
+        style={{ color: "var(--blue-mid)" }}
       >
         See details
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5">
           <path d="M5 12h14M13 6l6 6-6 6" />
         </svg>
       </Link>
@@ -104,7 +108,8 @@ export default function ApiBanner() {
         type="button"
         onClick={dismiss}
         aria-label="Dismiss announcement"
-        className="ml-2 grid place-items-center w-[22px] h-[22px] rounded-md opacity-75 transition-opacity hover:opacity-100"
+        className="ml-1 grid h-7 w-7 place-items-center rounded-md transition-colors hover:text-[var(--text)]"
+        style={{ color: "var(--muted)" }}
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-3.5 h-3.5">
           <path d="M18 6 6 18M6 6l12 12" />

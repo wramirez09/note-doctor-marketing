@@ -1,7 +1,5 @@
 import React from "react";
-import { FREE_MONTHS, FREE_OFFER } from "@/config/freePlan";
-
-const freePlanAnswer = `You get ${FREE_OFFER} from signup. Screenings, follow-up questions, API lookups, and MCP lookups each count as one query when they start. Your allowance resets on your monthly signup anniversary. Unused queries don’t roll over. After ${FREE_MONTHS} months, you’ll need to upgrade to keep screening. You won’t be charged automatically.`;
+import { FREE_PLAN_FAQ } from "@/config/freePlan";
 
 /**
  * The homepage FAQ. `a` is what the accordion shows; `text` is the same
@@ -11,10 +9,22 @@ const freePlanAnswer = `You get ${FREE_OFFER} from signup. Screenings, follow-up
  * Not a client module, so the server page can read it for the JSON-LD.
  */
 export const faqs: { q: string; a: React.ReactNode; text: string }[] = [
+  // Buyer questions first (homepage redesign). Keep the price in step with /pricing.
   {
-    q: "How does the Free plan work?",
-    a: freePlanAnswer,
-    text: freePlanAnswer,
+    q: "What do I need to enter?",
+    a: "The clinical details: the service or CPT code, the diagnosis, the payer and plan, and what's already been tried. Leave out names, dates of birth and member IDs — the screening doesn't need them.",
+    text: "The clinical details: the service or CPT code, the diagnosis, the payer and plan, and what's already been tried. Leave out names, dates of birth and member IDs — the screening doesn't need them.",
+  },
+  {
+    q: "Which payers and policies does it check?",
+    a: "Medicare coverage — National Coverage Determinations, Local Coverage Determinations and Local Coverage Articles — and commercial payers' published medical policies.",
+    text: "Medicare coverage — National Coverage Determinations, Local Coverage Determinations and Local Coverage Articles — and commercial payers' published medical policies.",
+  },
+  { ...FREE_PLAN_FAQ, text: FREE_PLAN_FAQ.a },
+  {
+    q: "How much does it cost?",
+    a: "Start free without a credit card. NoteDoctor Pro is $25 a month plus $0.02 per AI screening call. Health systems and high-volume groups can ask about Enterprise plans. Cancel anytime.",
+    text: "Start free without a credit card. NoteDoctor Pro is $25 a month plus $0.02 per AI screening call. Health systems and high-volume groups can ask about Enterprise plans. Cancel anytime.",
   },
   {
     q: "What is prior authorization?",

@@ -1,458 +1,185 @@
-'use client';
+import { FREE_OFFER, FREE_PLAN_FAQ, PRO_SIGNUP_URL } from "@/config/freePlan";
+import { ScrollReveal } from "@/components/home-v2/client";
+import { ArrowIcon, GhostCta, PrimaryCta, SectionLabel, SIGN_UP_URL } from "@/components/home-v2/primitives";
+import FaqAccordion from "@/components/redesign/FaqAccordion";
+import { Card, CtaBand, Grad, h1Class, h2Class, MonoLabel, PageHero, TextLink, TickList } from "@/components/redesign/parts";
 
-import React from "react";
-import { FREE_OFFER, FREE_SIGNUP_URL, PRO_SIGNUP_URL } from "@/config/freePlan";
-import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
+// Keep in step with the homepage pricing section and the JSON-LD offer in app/(site)/page.tsx.
+const PRICE = 25;
 
+const proFeatures = [
+  "AI-driven prior authorization screening",
+  "Denial-risk flags before submission",
+  "Clinical documentation gap detection",
+  "PDF export",
+  "API and MCP access",
+];
 
+const enterpriseFeatures = [
+  "Everything in Pro",
+  "Higher rate limits and usage caps for high-volume teams",
+  "EHR integration",
+  "Dedicated account management",
+  "SLA guarantees",
+  "Volume pricing",
+];
 
-// ─── Sub-components ──────────────────────────────────────────────────────────
+const included = [
+  { t: "AI prior authorization screening", d: "Checks each request against Medicare NCDs, LCDs and LCAs and the payer's own medical policy." },
+  { t: "Denial-risk flags", d: "See which criteria a request doesn't meet yet, before it goes to the payer." },
+  { t: "Documentation gap detection", d: "A checklist of what the payer expects and what the note is still missing." },
+  { t: "PDF export", d: "Attach the screening to the chart or the submission packet." },
+  { t: "API and MCP access", d: "Screen from your EHR, internal tools, Claude or Cursor with a scoped key." },
+];
 
-function CheckIcon() {
-  return (
-    <span className="nd-check">
-      <svg viewBox="0 0 10 10" width={10} height={10}>
-        <polyline
-          points="1.5,5 4,7.5 8.5,2.5"
-          stroke="var(--nd-blue-mid)"
-          strokeWidth="1.5"
-          fill="none"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </span>
-  );
-}
-
-interface FeatureListProps {
-  items: { label: string; highlight?: boolean }[];
-}
-function FeatureList({ items }: FeatureListProps) {
-  return (
-    <ul className="nd-feature-list">
-      {items.map((item, i) => (
-        <li key={i}>
-          <CheckIcon />
-          <div>
-            {item.highlight ? <span>{item.label}</span> : item.label}
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-interface UsageExampleProps {
-  label: string;
-  calls: string;
-  cost: string;
-}
-function UsageExample({ label, calls, cost }: UsageExampleProps) {
-  return (
-    <div className="nd-usage-ex">
-      <div className="nd-ex-label">{label}</div>
-      <div className="nd-ex-calls">{calls}</div>
-      <div className="nd-ex-cost">{cost}</div>
-    </div>
-  );
-}
-
-// ─── Main Page ────────────────────────────────────────────────────────────────
+const faqs = [
+  FREE_PLAN_FAQ,
+  {
+    q: "How does Pro billing work?",
+    a: `Pro costs $${PRICE} a month plus $0.02 per AI screening call. For example, 250 calls add $5 to your monthly bill, for a total of $30.`,
+  },
+  { q: "Can I cancel anytime?", a: "Yes. There's no long-term contract. All prices are in USD." },
+  {
+    q: "Is API and MCP access extra?",
+    a: "Both Free and Pro include API and MCP access. On Free, lookups count toward your monthly query limit. On Pro, standard usage charges apply.",
+  },
+  {
+    q: "What does Enterprise add?",
+    a: "Higher rate limits and usage caps, EHR integration, dedicated account management, SLA guarantees and volume pricing, for high-volume practices and health systems.",
+  },
+  {
+    q: "Do I need to send patient identifiers?",
+    a: "No. Screenings need clinical details only: the service, diagnosis, payer and history. Leave out names, dates of birth and member IDs. NoteDoctor.AI is not a HIPAA business associate and does not sign BAAs.",
+  },
+];
 
 export default function PricingContent() {
-  const freeFeatures = [
-    { label: "One shared limit for screenings, follow-ups, API lookups, and MCP lookups", highlight: true },
-    { label: "Monthly resets on your signup anniversary" },
-    { label: "No rollover or automatic charges" },
-  ];
-
-  const proFeatures = [
-    { label: "AI-driven prior authorization screening", highlight: true },
-
-    { label: "Denial risk flagging before submission", highlight: true },
-    { label: "Clinical documentation gap detection", highlight: true },
-    { label: "PDF export", highlight: true },
-    { label: "API and MCP access", highlight: true },
-  ];
-
-  const enterpriseFeatures = [
-    { label: "Everything in Pro, plus:" },
-    { label: "Higher rate limits and usage caps for high-volume teams", highlight: true },
-  ];
-
-  const usageExamples = [
-    { label: "Light usage", calls: "250 calls", cost: "$5.00 in usage" },
-    { label: "Moderate usage", calls: "1,000 calls", cost: "$20.00 in usage" },
-    { label: "Active practice", calls: "5,000 calls", cost: "$100.00 in usage" },
-  ];
-
   return (
-    <>
-      <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
-        /* Aliases of the sitewide theme tokens (styles/index.css), so the page
-           follows Classic / Midnight. Set on .nd-root rather than :root so they
-           resolve against the active theme class. */
-        .nd-root {
-          --nd-bg:        var(--bg);
-          --nd-bg-card:   var(--bg-card);
-          --nd-bg-card2:  var(--bg2);
-          --nd-border:    var(--border);
-          --nd-blue:      var(--blue);
-          --nd-blue-glow: var(--blue-glow);
-          --nd-blue-mid:  var(--blue-mid);
-          --nd-text:      var(--text);
-          --nd-muted:     var(--muted);
-          --nd-faint:     var(--faint);
-        }
-
-        .nd-root {
-          font-family: 'Inter', sans-serif;
-          background: var(--nd-bg);
-          color: var(--nd-text);
-          min-height: 100vh;
-          overflow-x: hidden;
-          position: relative;
-        }
-
-        /* dot grid */
-        .nd-root::before {
-          content: '';
-          position: fixed;
-          inset: 0;
-          background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
-          background-size: 32px 32px;
-          pointer-events: none;
-          z-index: 0;
-        }
-
-        /* ── HERO ── */
-        .nd-hero {
-          text-align: center;
-          padding: 88px 24px 64px;
-          position: relative;
-          z-index: 1;
-        }
-        .nd-eyebrow {
-          display: inline-block;
-          font-size: 12px; font-weight: 600; letter-spacing: .12em;
-          text-transform: uppercase;
-          color: var(--nd-blue-mid);
-          margin-bottom: 20px;
-        }
-        .nd-hero h1 {
-          font-size: clamp(36px, 5vw, 58px);
-          font-weight: 700; line-height: 1.12;
-          letter-spacing: -.02em;
-          margin-bottom: 20px;
-        }
-        .nd-hero h1 span { color: var(--nd-blue-mid); }
-        .nd-hero p {
-          font-size: 17px; color: var(--nd-muted); line-height: 1.65;
-          max-width: 520px; margin: 0 auto;
-        }
-
-        /* ── CARDS ── */
-        .nd-cards-wrap {
-          display: flex;
-          justify-content: center;
-          gap: 24px;
-          flex-wrap: wrap;
-          padding: 0 24px 80px;
-          max-width: 1200px;
-          margin: 0 auto;
-          position: relative; z-index: 1;
-        }
-        /* Scroll-reveal wrapper: it carries the animation transform so the
-           card's own hover lift below isn't overridden, and takes the card's
-           flex sizing; the card stretches to fill it. */
-        .nd-card-slot {
-          display: flex;
-          flex: 1 1 320px;
-          max-width: 420px;
-        }
-        .nd-card {
-          background: var(--nd-bg-card);
-          border: 1px solid var(--nd-border);
-          border-radius: 18px;
-          display: flex;
-          flex-direction: column;
-          padding: 36px clamp(22px, 2.3vw, 32px);
-          flex: 1 1 320px;
-          max-width: 420px;
-          position: relative;
-          transition: transform .25s, box-shadow .25s;
-        }
-        .nd-card:hover {
-          transform: translateY(-4px);
-          box-shadow: var(--shadow-lift);
-        }
-        .nd-card.nd-featured {
-          border-color: var(--nd-blue);
-          box-shadow: 0 0 0 1px var(--nd-blue), 0 12px 48px var(--nd-blue-glow);
-          background: var(--featured-bg);
-        }
-        .nd-badge {
-          position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
-          background: var(--nd-blue);
-          color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .08em;
-          text-transform: uppercase; padding: 4px 14px; border-radius: 20px;
-          white-space: nowrap;
-        }
-        .nd-card-label {
-          font-size: 12px; font-weight: 600; letter-spacing: .1em;
-          text-transform: uppercase; color: var(--nd-muted);
-          margin-bottom: 12px;
-        }
-        .nd-card-name {
-          font-size: 22px; font-weight: 700; margin-bottom: 8px;
-        }
-        .nd-card-desc {
-          font-size: 14px; color: var(--nd-muted); line-height: 1.6; margin-bottom: 32px;
-        }
-
-        @media (min-width: 1080px) {
-          .nd-card-desc { min-height: 4.8em; }
-          .nd-price-row { min-height: 48px; align-items: center; }
-        }
-
-        /* price */
-        .nd-price-row {
-          display: flex; align-items: baseline; gap: 4px; margin-bottom: 6px;
-        }
-        .nd-price-dollar { font-size: 48px; font-weight: 700; line-height: 1; }
-        .nd-price-period { font-size: 15px; color: var(--nd-muted); }
-        .nd-price-usage {
-          display: flex; align-items: center; gap: 8px;
-          font-size: 14px; color: var(--nd-muted);
-          padding: 10px 14px;
-          background: var(--surface);
-          border: 1px solid var(--nd-border);
-          border-radius: 8px;
-          margin-top: 14px;
-        }
-        .nd-price-usage strong { color: var(--nd-text); }
-        .nd-dot {
-          width: 6px; height: 6px; border-radius: 50%;
-          background: var(--nd-blue); flex-shrink: 0;
-        }
-        .nd-divider { height: 1px; background: var(--nd-border); margin: 28px 0; }
-
-        /* features */
-        .nd-feature-list {
-          flex: 1;
-          list-style: none; display: flex; flex-direction: column;
-          gap: 14px; margin-bottom: 36px; padding: 0;
-        }
-        .nd-feature-list li {
-          display: flex; align-items: flex-start; gap: 10px;
-          font-size: 14px; line-height: 1.5; color: var(--nd-muted);
-        }
-        .nd-feature-list li span { color: var(--nd-text); }
-        .nd-check {
-          width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px;
-          background: rgba(59,130,246,0.15);
-          border-radius: 50%;
-          display: inline-flex; align-items: center; justify-content: center;
-        }
-
-        /* buttons */
-        .nd-btn-primary {
-          display: block; width: 100%; text-align: center;
-          background: var(--nd-blue); color: #fff;
-          font-size: 15px; font-weight: 600;
-          padding: 14px; border-radius: 9px;
-          text-decoration: none; border: none; cursor: pointer;
-          transition: background .2s, transform .15s;
-        }
-        .nd-btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
-        .nd-btn-ghost {
-          display: block; width: 100%; text-align: center;
-          background: transparent; color: var(--nd-text);
-          font-size: 15px; font-weight: 600;
-          padding: 14px; border-radius: 9px;
-          text-decoration: none;
-          border: 1px solid var(--nd-border);
-          cursor: pointer;
-          transition: border-color .2s, background .2s;
-        }
-        .nd-btn-ghost:hover { border-color: var(--nd-blue); background: var(--nd-blue-glow); }
-
-        /* ── USAGE EXPLAINER ── */
-        .nd-usage-explainer {
-          max-width: 740px; margin: 0 auto 80px;
-          padding: 0 24px;
-          position: relative; z-index: 1;
-        }
-        .nd-usage-box {
-          background: var(--nd-bg-card2);
-          border: 1px solid var(--nd-border);
-          border-radius: 16px;
-          padding: 36px 40px;
-        }
-        .nd-usage-box h2 {
-          font-size: 20px; font-weight: 700; margin-bottom: 8px;
-        }
-        .nd-usage-box p {
-          font-size: 14px; color: var(--nd-muted); line-height: 1.65; margin-bottom: 28px;
-        }
-        .nd-usage-examples {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-          gap: 16px;
-        }
-        .nd-usage-ex {
-          background: var(--surface);
-          border: 1px solid var(--nd-border);
-          border-radius: 10px;
-          padding: 18px 20px;
-        }
-        .nd-ex-label { font-size: 12px; color: var(--nd-muted); margin-bottom: 6px; }
-        .nd-ex-calls { font-size: 22px; font-weight: 700; margin-bottom: 2px; }
-        .nd-ex-cost  { font-size: 13px; color: var(--nd-blue-mid); font-weight: 500; }
-
-        /* ── FOOTER NOTE ── */
-        .nd-footer-note {
-          text-align: center;
-          font-size: 13px; color: var(--nd-faint);
-          padding: 0 24px 60px;
-          position: relative; z-index: 1;
-        }
-        .nd-footer-note a { color: var(--nd-muted); text-decoration: underline; }
-      `}</style>
-
-      <main className="nd-root">
-
-        {/* HERO */}
-        <section className="nd-hero">
-          <Reveal immediate>
-            <span className="nd-eyebrow">Pricing</span>
-          </Reveal>
-          <Reveal immediate delay={0.12}>
-            <h1>
-              Simple pricing.<br />
-              <span>No surprises.</span>
-            </h1>
-          </Reveal>
-          <Reveal immediate delay={0.24}>
-            <p>
-              Try NoteDoctor.AI free. Upgrade to Pro for ongoing screening
-              or talk to us about your health system’s needs.
-            </p>
-          </Reveal>
-        </section>
-
-        {/* CARDS */}
-        <RevealGroup immediate delay={0.3} className="nd-cards-wrap">
-
-          <RevealItem className="nd-card-slot">
-            <div className="nd-card">
-              <div className="nd-card-label">New plan</div>
-              <div className="nd-card-name">NoteDoctor Free</div>
-              <div className="nd-card-desc">
-                Check requests against payer guidelines with {FREE_OFFER} from signup.
-              </div>
-              <div>
-                <div className="nd-price-row">
-                  <div className="nd-price-dollar">$0</div>
-                  <div className="nd-price-period">/ month</div>
-                </div>
-                <div className="nd-price-usage">
-                  <div className="nd-dot" />
-                  No credit card required
-                </div>
-              </div>
-              <div className="nd-divider" />
-              <FeatureList items={freeFeatures} />
-              <a href={FREE_SIGNUP_URL} className="nd-btn-ghost">Create free account</a>
-            </div>
-          </RevealItem>
-
-          {/* Pro */}
-          <RevealItem className="nd-card-slot">
-            <div className="nd-card nd-featured">
-              <div className="nd-badge">Most Popular</div>
-              <div className="nd-card-label">Core Plan</div>
-              <div className="nd-card-name">NoteDoctor Pro</div>
-              <div className="nd-card-desc">
-                Screen requests throughout the month with no monthly query limit.
-              </div>
-
-              <div>
-                <div className="nd-price-row">
-                  <div className="nd-price-dollar">$25</div>
-                  <div className="nd-price-period">/ month</div>
-                </div>
-                <div className="nd-price-usage">
-                  <div className="nd-dot" />
-                  <div>+ <strong>$0.02</strong> per AI screening call</div>
-                </div>
-              </div>
-
-              <div className="nd-divider" />
-              <FeatureList items={proFeatures} />
-              <a href={PRO_SIGNUP_URL} target="_blank" rel="noopener noreferrer" className="nd-btn-primary">Subscribe — $25 / mo</a>
-            </div>
-          </RevealItem>
-
-          {/* Enterprise */}
-          <RevealItem className="nd-card-slot">
-            <div className="nd-card">
-              <div className="nd-card-label">For Health Systems</div>
-              <div className="nd-card-name">Enterprise</div>
-              <div className="nd-card-desc">
-                High-volume practices and health systems with custom integration
-                and dedicated support needs.
-              </div>
-
-              <div>
-                <div className="nd-price-row">
-                  <div className="nd-price-dollar" style={{ fontSize: 38 }}>Custom</div>
-                </div>
-                <div className="nd-price-usage">
-                  <div className="nd-dot" style={{ background: "var(--nd-blue-mid)" }} />
-                  <div>Volume pricing on AI calls available</div>
-                </div>
-              </div>
-
-              <div className="nd-divider" />
-              <FeatureList items={enterpriseFeatures} />
-              <a href="/contact/" className="nd-btn-ghost">Contact Sales</a>
-            </div>
-          </RevealItem>
-
-        </RevealGroup>
-
-        {/* USAGE EXPLAINER */}
-        <div className="nd-usage-explainer">
-          <Reveal className="nd-usage-box">
-            <h2>How Pro usage pricing works</h2>
-            <p>
-              Each time NoteDoctor.AI runs an AI screening — analyzing a note,
-              checking payer criteria, or flagging a documentation gap — that
-              counts as one AI call at{" "}
-              <strong style={{ color: "var(--nd-text)" }}>$0.02</strong>. Your
-              monthly bill is your $25 base plus however many calls you run.
-              Scale up or down with no commitment.
-            </p>
-            <div className="nd-usage-examples">
-              {usageExamples.map((ex) => (
-                <UsageExample key={ex.label} {...ex} />
-              ))}
-            </div>
-          </Reveal>
-        </div>
-
-        {/* FOOTER NOTE */}
-        <p className="nd-footer-note">
-          All prices in USD. Cancel anytime.
-          &nbsp;·&nbsp;{" "}
-          <a href="/contact/">Contact us</a>
+    <main className="relative z-10">
+      <PageHero>
+        <h1 className={`${h1Class} max-w-[14ch] text-[clamp(40px,5.2vw,64px)]`}>
+          Start free. <Grad>Grow with Pro.</Grad>
+        </h1>
+        <p className="mt-7 max-w-[52ch] text-[18px] leading-[1.6] sm:text-[19px]" style={{ color: "var(--muted)" }}>
+          Choose Free to try screening, Pro for ongoing use, or Enterprise for your health system.
         </p>
 
-      </main>
-    </>
+        <Card className="mt-12 flex flex-wrap items-center justify-between gap-6 p-7 sm:p-10">
+          <div className="max-w-[62ch]">
+            <MonoLabel accent>New plan</MonoLabel>
+            <h2 className="mt-3 text-[26px] font-bold leading-tight tracking-[-0.015em]">NoteDoctor Free · $0</h2>
+            <p className="mt-2.5 text-[15.5px] leading-relaxed" style={{ color: "var(--muted)" }}>
+              Get {FREE_OFFER} from signup. Screenings, follow-ups, API lookups and MCP lookups share that limit.
+              No credit card required.
+            </p>
+          </div>
+          <PrimaryCta href={SIGN_UP_URL}>Start free <ArrowIcon /></PrimaryCta>
+        </Card>
+
+        <div className="mt-6 grid items-stretch gap-6 lg:grid-cols-2">
+          <div
+            className="flex min-w-0 flex-col rounded-[20px] border p-8 sm:p-10"
+            style={{ borderColor: "var(--blue)", background: "var(--featured-bg)", boxShadow: "0 0 0 1px var(--blue), 0 12px 48px var(--blue-glow)" }}
+          >
+            <MonoLabel accent>Core plan</MonoLabel>
+            <h2 className="mt-3 text-[26px] font-bold leading-[1.25] tracking-[-0.015em]">NoteDoctor Pro</h2>
+            <p className="mt-2.5 text-[15.5px] leading-[1.6]" style={{ color: "var(--muted)" }}>
+              Everything you need to screen prior authorizations, catch denials before they happen, and keep patients moving.
+            </p>
+            <p className="m-0 mt-7 flex items-baseline gap-1.5">
+              <span className="text-[72px] font-extrabold leading-none tracking-[-0.045em]">${PRICE}</span>
+              <span className="text-[16px]" style={{ color: "var(--muted)" }}>
+                / month
+              </span>
+            </p>
+            <p className="mt-2 text-[15px] font-medium">+ $0.02 per AI screening call</p>
+            <div className="mt-7 border-t pt-6" style={{ borderColor: "var(--border)" }}>
+              <TickList className="" items={proFeatures} />
+            </div>
+            <div className="mt-auto pt-8">
+              <PrimaryCta href={PRO_SIGNUP_URL} block>
+                Choose Pro
+                <ArrowIcon />
+              </PrimaryCta>
+              <p className="mt-3.5 text-center text-[13px]" style={{ color: "var(--muted)" }}>
+                All prices in USD. Cancel anytime.
+              </p>
+            </div>
+          </div>
+
+          <Card className="flex flex-col p-8 sm:p-10">
+            <MonoLabel>For health systems</MonoLabel>
+            <h2 className="mt-3 text-[26px] font-bold leading-[1.25] tracking-[-0.015em]">Enterprise</h2>
+            <p className="mt-2.5 text-[15.5px] leading-[1.6]" style={{ color: "var(--muted)" }}>
+              High-volume practices and health systems with custom integration and dedicated support needs.
+            </p>
+            <p className="m-0 mt-7 text-[56px] font-extrabold leading-[1.05] tracking-[-0.04em]">Custom</p>
+            <div className="mt-7 border-t pt-6" style={{ borderColor: "var(--border)" }}>
+              <TickList className="" items={enterpriseFeatures} />
+            </div>
+            <div className="mt-auto pt-8">
+              <GhostCta href="/contact/" className="flex w-full">
+                Contact sales
+              </GhostCta>
+              <p className="mt-3.5 text-center text-[13px]" style={{ color: "var(--muted)" }}>
+                We reply within one business day.
+              </p>
+            </div>
+          </Card>
+        </div>
+      </PageHero>
+
+      <section className="px-6 py-24" style={{ background: "var(--bg2)" }}>
+        <div className="mx-auto max-w-[1100px]">
+          <SectionLabel>In every plan</SectionLabel>
+          <h2 className={`${h2Class} max-w-[22ch]`}>Everything it takes to get a request right the first time.</h2>
+          <ScrollReveal className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {included.map((f) => (
+              <Card key={f.t} className="p-[26px]">
+                <h3 className="m-0 text-[18px] font-bold leading-[1.3] tracking-[-0.015em]">{f.t}</h3>
+                <p className="mt-2.5 text-[15px] leading-[1.6]" style={{ color: "var(--muted)" }}>
+                  {f.d}
+                </p>
+              </Card>
+            ))}
+          </ScrollReveal>
+        </div>
+      </section>
+
+      <section className="px-6 py-24">
+        <div className="mx-auto max-w-[1100px]">
+          <SectionLabel>Questions</SectionLabel>
+          <div className="grid items-start gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
+            <div>
+              <h2 className="m-0 text-[clamp(32px,3.6vw,44px)] font-extrabold leading-[1.08] tracking-[-0.03em] [text-wrap:balance]">
+                Pricing questions
+              </h2>
+              <p className="mt-5 text-[16px] leading-[1.65]" style={{ color: "var(--muted)" }}>
+                What&apos;s included, how billing works, and when Enterprise makes sense.
+              </p>
+              <p className="mt-5">
+                <TextLink href="/contact/">Anything else? Talk to us</TextLink>
+              </p>
+            </div>
+            <FaqAccordion items={faqs} />
+          </div>
+        </div>
+      </section>
+
+      <CtaBand
+        title={
+          <>
+            Screen your next prior auth <Grad>before it goes out.</Grad>
+          </>
+        }
+        body={`Get ${FREE_OFFER} from signup. No credit card required.`}
+      >
+        <PrimaryCta href={SIGN_UP_URL} size="lg">
+          Start free
+          <ArrowIcon />
+        </PrimaryCta>
+        <TextLink href="/contact/">Need volume pricing? Contact sales</TextLink>
+      </CtaBand>
+    </main>
   );
 }
