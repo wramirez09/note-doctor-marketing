@@ -1,4 +1,10 @@
+"use client";
+
 import Image from "next/image";
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
+import lightReport from "../../../public/images/product/report-summary-light.webp";
+import darkReport from "../../../public/images/product/report-summary-dark.webp";
 import { Magnetic } from "./client";
 import { ArrowIcon, GhostCta, PlayIcon, PrimaryCta, SIGN_UP_URL } from "./primitives";
 import { proof } from "./proof";
@@ -7,7 +13,34 @@ import { proof } from "./proof";
 // One capture per theme, so the product shot matches the page around it.
 const REPORT_ALT =
   "NoteDoctor.AI report summary for a lumbar spine MRI request. Verdict: likely supportable with objective neurologic deficit; strengthen conservative-care details. Determination: conditional. Five steps to strengthen the request before it goes to the payer.";
-const REPORT_SIZES = "(min-width: 1248px) 1200px, calc(100vw - 48px)";
+
+function HeroReport() {
+  const { resolvedTheme } = useTheme();
+  // Keep the server-rendered image visible while the saved theme is restored.
+  const [report, setReport] = useState(lightReport);
+  const desired = resolvedTheme === "dark" ? darkReport : lightReport;
+
+  useEffect(() => {
+    if (report === desired) return;
+
+    let current = true;
+    const next = new window.Image();
+    next.src = desired.src;
+    next.decode().then(
+      () => {
+        if (current) setReport(desired);
+      },
+      () => {
+        // Leave the visible screenshot in place if the replacement fails.
+      },
+    );
+    return () => {
+      current = false;
+    };
+  }, [desired, report]);
+
+  return <Image src={report} alt={REPORT_ALT} priority className="block h-auto w-full" />;
+}
 
 function LockIcon() {
   return (
@@ -19,8 +52,6 @@ function LockIcon() {
 }
 
 export default function Hero() {
-  // overflow-clip, not overflow-hidden: hidden would make the section a scroll
-  // container, and the product shot's scroll-driven tilt would never move.
   return (
     <section className="relative overflow-clip px-6 py-20 lg:py-24">
       <div
@@ -70,7 +101,7 @@ export default function Hero() {
 
         <figure className="m-0 mt-16">
           <div
-            className="nd-tilt nd-zoom overflow-hidden rounded-[14px] border"
+            className="nd-zoom overflow-hidden rounded-[14px] border"
             style={{
               background: "var(--bg-card)",
               borderColor: "var(--line-strong)",
@@ -94,24 +125,7 @@ export default function Hero() {
               </span>
               <span aria-hidden="true" className="w-[52px] flex-none" />
             </div>
-            <Image
-              src="/images/product/report-summary-light.webp"
-              alt={REPORT_ALT}
-              width={2600}
-              height={1316}
-              sizes={REPORT_SIZES}
-              priority
-              className="block h-auto w-full dark:hidden"
-            />
-            <Image
-              src="/images/product/report-summary-dark.webp"
-              alt={REPORT_ALT}
-              width={2600}
-              height={1316}
-              sizes={REPORT_SIZES}
-              loading="lazy"
-              className="hidden h-auto w-full dark:block"
-            />
+            <HeroReport />
           </div>
           <figcaption className="mt-3.5 flex flex-wrap justify-between gap-x-6 gap-y-1.5 font-mono text-[11.5px] tracking-[0.04em]" style={{ color: "var(--muted)" }}>
             <span>From the app — report summary for a lumbar spine MRI request, commercial guidelines.</span>

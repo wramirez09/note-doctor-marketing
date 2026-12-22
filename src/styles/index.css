@@ -226,28 +226,15 @@
   to   { opacity: 1; transform: none; }
 }
 
-/* Parallax, hero only. The product shot sits tipped back and settles flat as
-   it scrolls into view, while the glows behind it drift at a slower rate.
-   Scroll-driven CSS, so no JS and no layout shift; browsers without
-   animation-timeline show everything flat and still. */
+/* Keep the screenshot on a stable layer. Only the background glows drift. */
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .nd-tilt {
-      transform-origin: 50% 100%;
-      animation: nd-tilt linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
+  @supports (animation-timeline: scroll(root)) {
     .nd-drift {
       animation: nd-drift linear both;
       animation-timeline: scroll(root);
       animation-range: 0 1000px;
     }
   }
-}
-@keyframes nd-tilt {
-  from { transform: perspective(1600px) rotateX(9deg) scale(0.96); }
-  to   { transform: none; }
 }
 /* `translate`, not `transform`, so it adds to the glows' own centering. */
 @keyframes nd-drift {
