@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-export const SIGN_UP_URL = "https://app.notedoctor.ai/auth/sign-up";
+export { FREE_SIGNUP_URL as SIGN_UP_URL } from "@/config/freePlan";
 export const LOG_IN_URL = "https://app.notedoctor.ai/auth/login";
 
 /** Section readout: the label with a hairline running to the edge. */

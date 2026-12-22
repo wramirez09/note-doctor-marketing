@@ -51,7 +51,7 @@ export default function Hero() {
             <div className="flex flex-wrap items-center gap-3">
               <Magnetic>
                 <PrimaryCta href={SIGN_UP_URL}>
-                  Get started
+                  Start free
                   <ArrowIcon />
                 </PrimaryCta>
               </Magnetic>
@@ -61,7 +61,7 @@ export default function Hero() {
               </GhostCta>
             </div>
             <p className="mt-3.5 text-[13.5px]" style={{ color: "var(--muted)" }}>
-              $25 a month. Cancel anytime.
+              <a href="#free-plan" className="underline underline-offset-4">See the Free plan</a> · No credit card required.
             </p>
           </div>
         </div>

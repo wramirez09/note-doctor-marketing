@@ -1,9 +1,9 @@
+import { FREE_OFFER, PRO_SIGNUP_URL } from "@/config/freePlan";
 import Link from "next/link";
 import { ScrollReveal } from "./client";
-import { PrimaryCta, SectionLabel, SIGN_UP_URL, Tick } from "./primitives";
+import { PrimaryCta, SectionLabel, Tick } from "./primitives";
 
 // Keep in step with /pricing (PricingContent) and the JSON-LD offer in app/(site)/page.tsx.
-// One flat plan; production has no free tier.
 const PRICE = 25;
 
 const included = [
@@ -23,11 +23,13 @@ export default function Pricing() {
         <ScrollReveal className="grid items-center gap-14 lg:grid-cols-2 lg:gap-[72px]">
           <div>
             <h2 className="m-0 text-[clamp(32px,3.6vw,52px)] font-extrabold leading-[1.08] tracking-[-0.03em] [text-wrap:balance]">
-              One plan. Everything included.
+              Start free. Upgrade when you need more.
             </h2>
             <p className="mt-6 max-w-[46ch] text-[17px] leading-[1.65]" style={{ color: "var(--muted)" }}>
-              NoteDoctor Pro is a flat ${PRICE} a month, with API and MCP access included.
+              Get {FREE_OFFER} from signup. Upgrade to Pro for ongoing screening.
+              Both plans include API and MCP access.
             </p>
+            <Link href="/pricing/" className="mt-4 inline-block font-semibold text-accent">Compare plans →</Link>
             <div className="mt-9 max-w-[46ch] border-t pt-6" style={{ borderColor: "var(--border)" }}>
               <p className="m-0 font-mono text-[11px] uppercase tracking-[0.12em]" style={{ color: "var(--muted)" }}>
                 For health systems
@@ -65,8 +67,8 @@ export default function Pricing() {
               ))}
             </ul>
 
-            <PrimaryCta href={SIGN_UP_URL} block className="mt-7">
-              Get started
+            <PrimaryCta href={PRO_SIGNUP_URL} block className="mt-7">
+              Choose Pro
             </PrimaryCta>
             <p className="mt-3.5 text-center text-[13px]" style={{ color: "var(--muted)" }}>
               All prices in USD. Cancel anytime.

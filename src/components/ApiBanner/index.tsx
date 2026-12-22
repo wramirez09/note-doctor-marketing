@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BANNER_DISMISS_KEY, MCP_GUIDE_URL } from "@/config/apiLaunch";
+import { FREE_OFFER } from "@/config/freePlan";
+
+const BANNER_DISMISS_KEY = "nd-free-plan-banner-dismissed-v1";
 
 const BANNER_HEIGHT = 40;
 
@@ -89,14 +91,14 @@ export default function ApiBanner() {
         New
       </span>
 
-      <span>NoteDoctor.AI now works inside Claude, Cursor and any MCP client.</span>
+      <span>Free plan · {FREE_OFFER}</span>
 
       <Link
-        href={MCP_GUIDE_URL}
+        href="#free-plan"
         className="inline-flex items-center gap-1 whitespace-nowrap font-semibold no-underline"
         style={{ color: "var(--blue-mid)" }}
       >
-        See how
+        See details
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5">
           <path d="M5 12h14M13 6l6 6-6 6" />
         </svg>

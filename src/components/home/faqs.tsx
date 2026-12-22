@@ -1,4 +1,5 @@
 import React from "react";
+import { FREE_PLAN_FAQ } from "@/config/freePlan";
 
 /**
  * The homepage FAQ. `a` is what the accordion shows; `text` is the same
@@ -19,10 +20,11 @@ export const faqs: { q: string; a: React.ReactNode; text: string }[] = [
     a: "Medicare coverage — National Coverage Determinations, Local Coverage Determinations and Local Coverage Articles — and commercial payers' published medical policies.",
     text: "Medicare coverage — National Coverage Determinations, Local Coverage Determinations and Local Coverage Articles — and commercial payers' published medical policies.",
   },
+  { ...FREE_PLAN_FAQ, text: FREE_PLAN_FAQ.a },
   {
     q: "How much does it cost?",
-    a: "NoteDoctor Pro is $25 a month, with API and MCP access included. Health systems and high-volume groups can ask about Enterprise plans. Cancel anytime.",
-    text: "NoteDoctor Pro is $25 a month, with API and MCP access included. Health systems and high-volume groups can ask about Enterprise plans. Cancel anytime.",
+    a: "Start free without a credit card. NoteDoctor Pro is $25 a month, with API and MCP access included. Health systems and high-volume groups can ask about Enterprise plans. Cancel anytime.",
+    text: "Start free without a credit card. NoteDoctor Pro is $25 a month, with API and MCP access included. Health systems and high-volume groups can ask about Enterprise plans. Cancel anytime.",
   },
   {
     q: "What is prior authorization?",

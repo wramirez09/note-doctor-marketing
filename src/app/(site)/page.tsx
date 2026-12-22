@@ -1,3 +1,4 @@
+import { FREE_OFFER, FREE_SIGNUP_URL } from "@/config/freePlan";
 import { JsonLd } from "@/components/JsonLd";
 import { faqs } from "@/components/home/faqs";
 import { pageMetadata, SITE_NAME, SITE_URL } from "@/config/seo";
@@ -8,7 +9,7 @@ import HomeContent from "./HomeContent";
 export const metadata = pageMetadata({
   title: "NoteDoctor.AI | AI-Powered Prior Authorization Screening",
   description:
-    "AI prior authorization screening for physicians and health systems: check Medicare and commercial payer requirements before you submit.",
+    `Check Medicare and commercial payer requirements before you submit a prior authorization request. Start free with ${FREE_OFFER}.`,
   path: "/",
 });
 
@@ -39,14 +40,23 @@ const structuredData = {
       description:
         "AI prior authorization screening: checks a request against Medicare NCDs and LCDs and commercial payer guidelines and returns what documentation the payer will expect.",
       publisher: { "@id": `${SITE_URL}/#organization` },
-      // Matches the Pro plan on /pricing. Update both together.
-      offers: {
-        "@type": "Offer",
-        name: "NoteDoctor Pro",
-        price: "25.00",
-        priceCurrency: "USD",
-        url: `${SITE_URL}/pricing/`,
-      },
+      offers: [
+        {
+          "@type": "Offer",
+          name: "NoteDoctor Free",
+          description: `${FREE_OFFER} from signup. No credit card required.`,
+          price: "0.00",
+          priceCurrency: "USD",
+          url: FREE_SIGNUP_URL,
+        },
+        {
+          "@type": "Offer",
+          name: "NoteDoctor Pro",
+          price: "25.00",
+          priceCurrency: "USD",
+          url: `${SITE_URL}/pricing/`,
+        },
+      ],
     },
     {
       "@type": "FAQPage",

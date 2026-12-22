@@ -15,6 +15,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DEVELOPERS_URL, MCP_GUIDE_URL } from "@/config/apiLaunch";
+import { FREE_SIGNUP_URL } from "@/config/freePlan";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 import classes from "./index.module.css";
 
@@ -167,7 +168,7 @@ export function HeaderWithMenu() {
               <div className="flex items-center gap-3">
                 <div className="hidden lg:flex items-center gap-3">
                   <ThemeSwitcher />
-                  {/* One primary action sitewide: Get started. Log in is a quiet text link. */}
+                  {/* One primary action sitewide: Start free. Log in is a quiet text link. */}
                   <a
                     href="https://app.notedoctor.ai/auth/login"
                     className="nd-link-draw inline-flex min-h-[44px] items-center px-2 text-[14px] font-medium no-underline transition-colors hover:text-[var(--text)]"
@@ -176,10 +177,10 @@ export function HeaderWithMenu() {
                     Log in
                   </a>
                   <a
-                    href="https://app.notedoctor.ai/auth/sign-up"
+                    href={FREE_SIGNUP_URL}
                     className="inline-flex min-h-[44px] items-center rounded-[9px] bg-[var(--cta)] px-[18px] text-[14px] font-semibold text-white no-underline shadow-[0_0_32px_rgba(59,130,246,0.35)] transition-all hover:bg-[var(--cta-hover)] motion-safe:hover:-translate-y-0.5"
                   >
-                    Get started
+                    Start free
                   </a>
                 </div>
                 <Burger
@@ -262,10 +263,10 @@ export function HeaderWithMenu() {
               Log in
             </a>
             <a
-              href="https://app.notedoctor.ai/auth/sign-up"
+              href={FREE_SIGNUP_URL}
               className="inline-flex min-h-[48px] items-center rounded-[9px] bg-[var(--cta)] px-8 text-[15px] font-semibold text-white no-underline shadow-[0_0_32px_rgba(59,130,246,0.35)]"
             >
-              Get started
+              Start free
             </a>
           </Group>
         </ScrollArea>

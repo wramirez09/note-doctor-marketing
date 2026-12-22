@@ -1,10 +1,10 @@
+import { FREE_OFFER, FREE_PLAN_FAQ, PRO_SIGNUP_URL } from "@/config/freePlan";
 import { ScrollReveal } from "@/components/home-v2/client";
 import { ArrowIcon, GhostCta, PrimaryCta, SectionLabel, SIGN_UP_URL } from "@/components/home-v2/primitives";
 import FaqAccordion from "@/components/redesign/FaqAccordion";
 import { Card, CtaBand, Grad, h1Class, h2Class, MonoLabel, PageHero, TextLink, TickList } from "@/components/redesign/parts";
 
-// One flat plan; production has no free tier and no per-screening fee. Keep in
-// step with the homepage pricing section and the JSON-LD offer in app/(site)/page.tsx.
+// Keep in step with the homepage pricing section and the JSON-LD offer in app/(site)/page.tsx.
 const PRICE = 25;
 
 const proFeatures = [
@@ -33,6 +33,7 @@ const included = [
 ];
 
 const faqs = [
+  FREE_PLAN_FAQ,
   {
     q: `Is everything included in the $${PRICE} plan?`,
     a: "Yes. NoteDoctor Pro includes AI prior authorization screening, denial-risk flags, documentation gap detection, PDF export, and API and MCP access.",
@@ -57,14 +58,25 @@ export default function PricingContent() {
     <main className="relative z-10">
       <PageHero>
         <h1 className={`${h1Class} max-w-[14ch] text-[clamp(40px,5.2vw,64px)]`}>
-          One plan. <Grad>${PRICE} a month.</Grad>
+          Start free. <Grad>Grow with Pro.</Grad>
         </h1>
         <p className="mt-7 max-w-[52ch] text-[18px] leading-[1.6] sm:text-[19px]" style={{ color: "var(--muted)" }}>
-          Screening, denial-risk flags, documentation checks, PDF export, and API and MCP access, all in NoteDoctor Pro.
-          Cancel anytime.
+          Choose Free to try screening, Pro for ongoing use, or Enterprise for your health system.
         </p>
 
-        <div className="mt-16 grid items-stretch gap-6 lg:grid-cols-2">
+        <Card className="mt-12 flex flex-wrap items-center justify-between gap-6 p-7 sm:p-10">
+          <div className="max-w-[62ch]">
+            <MonoLabel accent>New plan</MonoLabel>
+            <h2 className="mt-3 text-[26px] font-bold leading-tight tracking-[-0.015em]">NoteDoctor Free · $0</h2>
+            <p className="mt-2.5 text-[15.5px] leading-relaxed" style={{ color: "var(--muted)" }}>
+              Get {FREE_OFFER} from signup. Screenings, follow-ups, API lookups and MCP lookups share that limit.
+              No credit card required.
+            </p>
+          </div>
+          <PrimaryCta href={SIGN_UP_URL}>Start free <ArrowIcon /></PrimaryCta>
+        </Card>
+
+        <div className="mt-6 grid items-stretch gap-6 lg:grid-cols-2">
           <div
             className="flex min-w-0 flex-col rounded-[20px] border p-8 sm:p-10"
             style={{ borderColor: "var(--blue)", background: "var(--featured-bg)", boxShadow: "0 0 0 1px var(--blue), 0 12px 48px var(--blue-glow)" }}
@@ -84,8 +96,8 @@ export default function PricingContent() {
               <TickList className="" items={proFeatures} />
             </div>
             <div className="mt-auto pt-8">
-              <PrimaryCta href={SIGN_UP_URL} block>
-                Get started
+              <PrimaryCta href={PRO_SIGNUP_URL} block>
+                Choose Pro
                 <ArrowIcon />
               </PrimaryCta>
               <p className="mt-3.5 text-center text-[13px]" style={{ color: "var(--muted)" }}>
@@ -159,10 +171,10 @@ export default function PricingContent() {
             Screen your next prior auth <Grad>before it goes out.</Grad>
           </>
         }
-        body={`NoteDoctor Pro is $${PRICE} a month. Cancel anytime.`}
+        body={`Get ${FREE_OFFER} from signup. No credit card required.`}
       >
         <PrimaryCta href={SIGN_UP_URL} size="lg">
-          Get started
+          Start free
           <ArrowIcon />
         </PrimaryCta>
         <TextLink href="/contact/">Need volume pricing? Contact sales</TextLink>

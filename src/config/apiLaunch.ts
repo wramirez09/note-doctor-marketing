@@ -1,6 +1,6 @@
 /**
  * Shared links for the API launch announcement surfaces
- * (homepage section, sitewide banner, card callout, /developers page).
+ * (homepage section, card callout, /developers page).
  */
 
 // Where the "Get an API key" buttons land. Keys are issued from the app
@@ -20,6 +20,3 @@ export const MCP_ENDPOINT_URL = "https://app.notedoctor.ai/api/mcp";
 
 // The "leveraging MCP" guide in this site.
 export const MCP_GUIDE_URL = "/developers/mcp";
-
-// Bump the suffix to re-show the sitewide banner to everyone who dismissed it.
-export const BANNER_DISMISS_KEY = "nd-api-banner-dismissed-v2";

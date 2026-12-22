@@ -1,3 +1,4 @@
+import { FREE_OFFER } from "@/config/freePlan";
 import { Magnetic, ScrollReveal } from "./client";
 import { ArrowIcon, PrimaryCta, SIGN_UP_URL } from "./primitives";
 import ContactCard from "@/components/redesign/ContactCard";
@@ -19,12 +20,12 @@ export default function FinalCta() {
             </span>
           </h2>
           <p className="mt-6 max-w-[44ch] text-[18px] leading-[1.6]" style={{ color: "var(--muted)" }}>
-            NoteDoctor Pro is $25 a month. Cancel anytime.
+            Get {FREE_OFFER} from signup. No credit card required.
           </p>
           <div className="mt-9">
             <Magnetic>
               <PrimaryCta href={SIGN_UP_URL} size="lg">
-                Get started
+                Start free
                 <ArrowIcon />
               </PrimaryCta>
             </Magnetic>
