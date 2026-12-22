@@ -142,7 +142,7 @@ export default function ForYouContent() {
                 <ArrowIcon />
               </PrimaryCta>
               <span className="text-[13.5px]" style={{ color: "var(--muted)" }}>
-                Start free without a credit card.
+                $25 a month. Cancel anytime.
               </span>
             </div>
           </div>

@@ -35,13 +35,13 @@ const included = [
 const faqs = [
   FREE_PLAN_FAQ,
   {
-    q: "How does Pro billing work?",
-    a: `Pro costs $${PRICE} a month plus $0.02 per AI screening call. For example, 250 calls add $5 to your monthly bill, for a total of $30.`,
+    q: `Is everything included in the $${PRICE} plan?`,
+    a: "Yes. NoteDoctor Pro includes AI prior authorization screening, denial-risk flags, documentation gap detection, PDF export, and API and MCP access.",
   },
   { q: "Can I cancel anytime?", a: "Yes. There's no long-term contract. All prices are in USD." },
   {
     q: "Is API and MCP access extra?",
-    a: "Both Free and Pro include API and MCP access. On Free, lookups count toward your monthly query limit. On Pro, standard usage charges apply.",
+    a: "No. Every NoteDoctor Pro plan can issue scoped API keys and connect Claude, Cursor or any MCP client at no extra cost.",
   },
   {
     q: "What does Enterprise add?",
@@ -92,7 +92,6 @@ export default function PricingContent() {
                 / month
               </span>
             </p>
-            <p className="mt-2 text-[15px] font-medium">+ $0.02 per AI screening call</p>
             <div className="mt-7 border-t pt-6" style={{ borderColor: "var(--border)" }}>
               <TickList className="" items={proFeatures} />
             </div>

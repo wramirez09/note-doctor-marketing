@@ -52,7 +52,6 @@ const structuredData = {
         {
           "@type": "Offer",
           name: "NoteDoctor Pro",
-          description: "$25 a month plus $0.02 per AI screening call.",
           price: "25.00",
           priceCurrency: "USD",
           url: `${SITE_URL}/pricing/`,

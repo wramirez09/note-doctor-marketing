@@ -57,7 +57,6 @@ export default function Pricing() {
                 / month
               </span>
             </p>
-            <p className="mt-2 text-[15px] font-medium">+ $0.02 per AI screening call</p>
 
             <ul className="m-0 mt-7 flex list-none flex-col gap-3 border-t p-0 pt-6" style={{ borderColor: "var(--border)" }}>
               {included.map((item) => (

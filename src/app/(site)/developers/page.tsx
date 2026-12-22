@@ -128,8 +128,8 @@ export default function DevelopersPage() {
               It&apos;s the same research our clinical users run, over HTTPS with scoped API keys.
             </p>
             <InfoNote>
-              API access is included on every plan. On Free, API lookups count toward your monthly query limit.
-              Create a key in your dashboard to get started.
+              API access is included with NoteDoctor Pro at no extra cost. Issue a key from your dashboard and start
+              building today.
             </InfoNote>
             <div className="mt-8 flex flex-wrap gap-3">
               <PrimaryCta href={API_KEYS_URL}>

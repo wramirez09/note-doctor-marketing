@@ -83,7 +83,7 @@ export default function ContactPage() {
             Or skip the call and <Grad>start screening.</Grad>
           </>
         }
-        body="Start free without a credit card. Upgrade when you need more queries."
+        body="NoteDoctor Pro is $25 a month. Cancel anytime."
       >
         <PrimaryCta href={SIGN_UP_URL} size="lg">
           Get started

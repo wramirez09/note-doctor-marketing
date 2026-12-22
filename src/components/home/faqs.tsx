@@ -23,8 +23,8 @@ export const faqs: { q: string; a: React.ReactNode; text: string }[] = [
   { ...FREE_PLAN_FAQ, text: FREE_PLAN_FAQ.a },
   {
     q: "How much does it cost?",
-    a: "Start free without a credit card. NoteDoctor Pro is $25 a month plus $0.02 per AI screening call. Health systems and high-volume groups can ask about Enterprise plans. Cancel anytime.",
-    text: "Start free without a credit card. NoteDoctor Pro is $25 a month plus $0.02 per AI screening call. Health systems and high-volume groups can ask about Enterprise plans. Cancel anytime.",
+    a: "Start free without a credit card. NoteDoctor Pro is $25 a month, with API and MCP access included. Health systems and high-volume groups can ask about Enterprise plans. Cancel anytime.",
+    text: "Start free without a credit card. NoteDoctor Pro is $25 a month, with API and MCP access included. Health systems and high-volume groups can ask about Enterprise plans. Cancel anytime.",
   },
   {
     q: "What is prior authorization?",
